@@ -174,6 +174,9 @@
                 <button type="button" data-tab="store_tools" onclick="switchTab('store_tools')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/90 transition cursor-pointer">
                     <span class="text-base">🧾</span><span>毛利速算 ＆ 代理保固庫</span>
                 </button>
+                <button type="button" data-tab="cs_assistant" onclick="switchTab('cs_assistant')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/90 transition cursor-pointer">
+                    <span class="text-base">💬</span><span>客服話術 ＆ 訂單/RMA通知</span>
+                </button>
 
                 <div class="hidden md:block text-[10px] font-black uppercase tracking-wider text-slate-500 px-3 pt-3 pb-0.5">AI 搜尋優化與系統設定</div>
                 <button type="button" data-tab="geo_ai" onclick="switchTab('geo_ai')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/90 transition cursor-pointer">
@@ -811,6 +814,46 @@
                                 <input type="text" id="cb-ai" placeholder="🤖 本地 AI 算力 (如: 滿血運行 32B 模型)" class="p-2 rounded bg-slate-900 border border-slate-700 text-teal-300 font-bold">
                             </div>
 
+                            <!-- 智慧火牛瓦數精算 ＆ 硬件相容性防呆檢測器 -->
+                            <div id="psu-compat-box" class="p-3 rounded-xl bg-slate-900/95 border border-sky-500/40 space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-black text-sky-300">🔌 智慧火牛瓦數精算 ＆ 硬件相容性檢測</span>
+                                    <span id="psu-wattage-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40 text-[11px] font-black">峰值約 460W ➔ 建議 850W ATX 3.1 金牌</span>
+                                </div>
+                                <div id="psu-compat-tips" class="text-[11px] text-slate-300 leading-relaxed">
+                                    ✅ 已自動檢測：支援 PCIe 5.1 / 12V-2x6 原生供電線 • AM5 / LGA1851 散熱扣具相容
+                                </div>
+                            </div>
+
+                            <!-- 散件逐項計價 ＆ 同步毛利速算器 (可摺疊) -->
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-purple-500/40 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-black text-purple-300">🧮 散件逐項計價器 (自動加總報價 ＆ 同步毛利)</span>
+                                    <button type="button" onclick="document.getElementById('itemized-calc-grid').classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-400/40 text-[11px] font-bold cursor-pointer">
+                                        展開 / 收合逐項計價
+                                    </button>
+                                </div>
+                                <div id="itemized-calc-grid" class="hidden space-y-2.5 pt-1">
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                                        <div><label class="text-slate-400">CPU 售價</label><input type="number" id="it-cpu" value="3590" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">GPU 顯示卡</label><input type="number" id="it-gpu" value="6290" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">主機板 MB</label><input type="number" id="it-mb" value="1190" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">記憶體 RAM</label><input type="number" id="it-ram" value="780" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">SSD 硬碟</label><input type="number" id="it-ssd" value="950" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">機箱+水冷</label><input type="number" id="it-case" value="880" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">火牛 PSU</label><input type="number" id="it-psu" value="690" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                        <div><label class="text-slate-400">組裝/調校費</label><input type="number" id="it-fee" value="0" oninput="recalculateItemizedParts()" class="w-full p-1.5 rounded cf-input font-mono"></div>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 px-3 py-2 rounded-lg border border-slate-800">
+                                        <span class="text-slate-300 font-bold">逐項加總合計：<strong id="itemized-sum-display" class="text-rose-400 text-sm">HK$ 14,370</strong></span>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <button type="button" onclick="applyItemizedSumToQuote()" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] cursor-pointer">✅ 套入報價總價</button>
+                                            <button type="button" onclick="pushItemizedToMarginCalc()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer">🧾 傳送至毛利速算</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- 舊機 Trade-In 抵扣 ＆ 免息分期月供試算器 -->
                             <div class="p-3 rounded-xl bg-slate-900/90 border border-teal-500/40 space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1334,6 +1377,9 @@
                                     <label class="flex items-center gap-1 text-[11px] text-emerald-300 cursor-pointer">
                                         <input type="checkbox" id="st-show-qr" checked onchange="renderStandeePreview()" class="accent-emerald-500"> 顯示掃碼留貨
                                     </label>
+                                    <label class="flex items-center gap-1 text-[11px] text-amber-300 cursor-pointer">
+                                        <input type="checkbox" id="st-show-payments" checked onchange="renderStandeePreview()" class="accent-amber-500"> 支付徽章列
+                                    </label>
                                     <label class="px-2 py-1 rounded bg-cyan-700 hover:bg-cyan-600 text-white text-[11px] font-bold cursor-pointer">
                                         🖼️ 附產品圖
                                         <input type="file" accept="image/*" onchange="handleStandeeProductImgUpload(event)" class="hidden">
@@ -1518,6 +1564,110 @@
                             <input type="text" id="warranty-search-input" placeholder="🔍 搜尋代理中英文名稱或地址..." oninput="renderWarrantyDirectory()" class="px-3 py-2 rounded-xl cf-input text-xs w-full sm:w-60">
                         </div>
                         <div id="warranty-directory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[460px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 分頁 7B：💬 客服話術 ＆ 訂單/RMA進度通知助手 -->
+            <!-- ========================================== -->
+            <section id="tab-cs_assistant" class="tab-content space-y-5">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                    <!-- 左側：砌機進度 / 取貨 / RMA 保養狀態通知生成器 (6欄) -->
+                    <div class="xl:col-span-6 cf-card p-4 sm:p-5 rounded-2xl space-y-4">
+                        <div class="border-b border-slate-800 pb-3">
+                            <h2 class="text-lg font-black text-white">📦 砌機取貨 ＆ RMA 保養進度 WhatsApp 通知</h2>
+                            <p class="text-xs text-slate-400">高登門市前線專用：一鍵生成標準化取機通知、訂金確認或代理 RMA 送修進度訊息</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="sm:col-span-2">
+                                <label class="block text-amber-300 font-bold mb-1">1. 選擇通知範本類型</label>
+                                <select id="cs-notify-type" onchange="generateCsNotification()" class="w-full p-2.5 rounded-xl cf-input font-bold">
+                                    <option value="rig_ready" selected>✅ 砌機組裝完成 ＆ 雙烤測試合格（通知客人取貨）</option>
+                                    <option value="rig_deposit">🧾 落單訂金確認 ＆ 留貨備料通知</option>
+                                    <option value="rma_received">🛠️ RMA 代理保養收件確認單（送交代理檢測）</option>
+                                    <option value="rma_ready">🎉 RMA 代理換新 / 維修完成（通知客人取回）</option>
+                                    <option value="corp_quote">🏢 公司 / 學校 / NGO 正式報價單跟進通知</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">客人稱呼</label>
+                                <input type="text" id="cs-cust-name" value="陳生" oninput="generateCsNotification()" class="w-full p-2 rounded-lg cf-input font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">客人 WhatsApp 電話 (選填，可直接發送)</label>
+                                <input type="text" id="cs-cust-phone" placeholder="例如: 98765432" class="w-full p-2 rounded-lg cf-input font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">單號 / 配置或產品型號</label>
+                                <input type="text" id="cs-order-ref" value="單號 #CF-20261202 (9800X3D + RTX 5070 Ti 海景房)" oninput="generateCsNotification()" class="w-full p-2 rounded-lg cf-input">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">應付尾數 / 費用備註</label>
+                                <input type="text" id="cs-balance-due" value="HK$ 9,480 (FPS 轉數快 / 現金免手續費)" oninput="generateCsNotification()" class="w-full p-2 rounded-lg cf-input text-emerald-300 font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-slate-400 mb-1">取貨 / 辦理門市分店位置</label>
+                                <select id="cs-pickup-loc" onchange="generateCsNotification()" class="w-full p-2 rounded-lg cf-input">
+                                    <option value="高登電腦中心 1/F, 10-16A 號舖 (中田電腦主店)" selected>📍 高登電腦中心 1/F, 10-16A 號舖 (主店 / 砌機取貨)</option>
+                                    <option value="高登電腦中心 1/F, 37-38 號舖 (中田電腦門市保養部)">🛠️ 高登電腦中心 1/F, 37-38 號舖 (門市保養 / RMA 櫃檯)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-300">💬 WhatsApp 通知訊息預覽（可直接微調）</span>
+                                <div class="flex gap-1.5">
+                                    <button type="button" onclick="copyText('cs-notify-output')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-300 cursor-pointer">📋 複製訊息</button>
+                                    <button type="button" onclick="sendCsNotifyViaWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white shadow cursor-pointer">📲 開啟 WhatsApp 發送</button>
+                                </div>
+                            </div>
+                            <textarea id="cs-notify-output" rows="9" class="w-full p-3 rounded-xl cf-input text-xs leading-relaxed"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 右側：腦場神級客服應對話術庫 ＆ AI 難題回覆 (6欄) -->
+                    <div class="xl:col-span-6 cf-card p-4 sm:p-5 rounded-2xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                            <div>
+                                <h2 class="text-lg font-black text-white flex items-center gap-2">
+                                    <span>🧠 腦場神級客服應對話術庫</span>
+                                    <span id="cs-scripts-count-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black">18 款實戰話術</span>
+                                </h2>
+                                <p class="text-xs text-slate-400">面對客人格價、交貨期、無畫面排查、Trade-In 或企業採購查詢，一鍵複製或帶入發送</p>
+                            </div>
+                            <input type="text" id="cs-script-search" placeholder="🔍 搜尋關鍵字 (如: 平幾百/即日/無畫面/澳門)..." oninput="renderCsScriptsLibrary()" class="px-3 py-1.5 rounded-xl cf-input text-xs w-full sm:w-60">
+                        </div>
+
+                        <!-- 話術分類快速篩選膠囊列 -->
+                        <div id="cs-category-pills" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+
+                        <!-- AI 客製化難題回覆小助手 -->
+                        <div class="cf-subcard p-3 rounded-xl border-indigo-500/40 space-y-2 text-xs">
+                            <div class="flex flex-wrap items-center justify-between gap-1">
+                                <span class="font-bold text-indigo-300">✨ 貼上客人 WhatsApp 查詢 ➔ 一鍵生成得體專業回覆</span>
+                                <div class="flex flex-wrap gap-1 text-[10px]">
+                                    <button type="button" onclick="quickFillCsCustomQ('我想用舊 RTX 3080 換 RTX 5070 Ti 補幾錢？')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white cursor-pointer">♻️ 舊卡換新卡</button>
+                                    <button type="button" onclick="quickFillCsCustomQ('今日下午落單砌機，今晚 8 點前有冇得拎？')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white cursor-pointer">⚡ 即日快砌</button>
+                                    <button type="button" onclick="quickFillCsCustomQ('我想買機本地跑 DeepSeek 32B 同 AI 生圖，預算萬五左右點配？')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white cursor-pointer">🤖 AI 算力諮詢</button>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="cs-custom-q" placeholder="貼上客人問題，例如：我想用舊 RTX 3080 換 RTX 5070 Ti 補幾錢？" class="flex-1 p-2 rounded-lg cf-input">
+                                <button type="button" onclick="generateCustomCsReply()" id="btn-cs-ai-reply" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold shrink-0 cursor-pointer">⚡ 生成回覆</button>
+                            </div>
+                            <div id="cs-custom-reply-box" class="hidden space-y-1.5 pt-1">
+                                <textarea id="cs-custom-reply" rows="3" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200"></textarea>
+                                <div class="flex gap-1.5">
+                                    <button type="button" onclick="copyText('cs-custom-reply')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 font-bold text-[11px] cursor-pointer">📋 複製此回覆</button>
+                                    <button type="button" onclick="applyTextToCsNotify(document.getElementById('cs-custom-reply')?.value || '')" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[11px] cursor-pointer">📥 帶入左側發送欄</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cs-scripts-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </section>
@@ -1716,9 +1866,11 @@
     <!-- 全域提示訊息 Toast -->
     <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/60 text-emerald-300 text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300"></div>
 
+    <!-- ========================================== -->
+    <!-- 腳本模組 A：全域狀態、2026 資料庫與核心工具     -->
+    <!-- ========================================== -->
     <script>
-        // 儲存初始乾淨 HTML 快照，確保匯出 index.html / 404.html 時不含執行期暫態 DOM
-        const PRISTINE_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        let PRISTINE_HTML_SNAPSHOT = '';
 
         // ==========================================
         // 1. 全域狀態與 2026 品牌知識庫預設資料
@@ -2097,9 +2249,15 @@
             if (tabId === 'photo_studio') renderMultiPhotoStudio();
             if (tabId === 'standee') renderStandeePreview();
             if (tabId === 'store_tools') { calculateRetailMargin(); renderWarrantyDirectory(); }
+            if (tabId === 'cs_assistant') { generateCsNotification(); renderCsScriptsLibrary(); }
             if (tabId === 'geo_ai') generateGeoAiCorpus();
         }
+    </script>
 
+    <!-- ========================================== -->
+    <!-- 腳本模組 B：Logo 儲存、雲端同步與貼文生成引擎   -->
+    <!-- ========================================== -->
+    <script>
         // ==========================================
         // 4. 內建 Centralfield™ 紅字商標 + 智慧去背防變形 + 公司 Logo 儲存引擎
         // ==========================================
@@ -2656,7 +2814,12 @@
                 }
             }
         }
+    </script>
 
+    <!-- ========================================== -->
+    <!-- 腳本模組 C：POP 海報、智能配單與 FPS/AI 算力庫 -->
+    <!-- ========================================== -->
+    <script>
         // ==========================================
         // 6. 分頁 2：單品 / 雙11狂歡 POP 立體展台海報
         // ==========================================
@@ -3880,6 +4043,82 @@
             ctx.fillStyle = '#FDE047';
             ctx.font = '900 22px Inter, sans-serif';
             ctx.fillText(phone, w - 182, 938);
+
+            updatePsuAndCompatibilityCheck();
+        }
+
+        function updatePsuAndCompatibilityCheck() {
+            const cpu = (document.getElementById('cb-cpu')?.value || '').toUpperCase();
+            const gpu = (document.getElementById('cb-gpu')?.value || '').toUpperCase();
+            const ram = (document.getElementById('cb-ram')?.value || '').toUpperCase();
+            const pcCase = (document.getElementById('cb-case')?.value || '').toUpperCase();
+
+            let cpuW = 120;
+            if (cpu.includes('9950') || cpu.includes('285K') || cpu.includes('14900')) cpuW = 230;
+            else if (cpu.includes('9850') || cpu.includes('9800') || cpu.includes('270K') || cpu.includes('265K') || cpu.includes('14700')) cpuW = 165;
+            else if (cpu.includes('9700') || cpu.includes('9600') || cpu.includes('245K')) cpuW = 115;
+
+            let gpuW = 285;
+            let recPsu = '850W ATX 3.1 金牌全模組';
+            let needs12v2x6 = true;
+            if (gpu.includes('內顯') || gpu.includes('IGPU') || gpu.includes('8060S') || gpu.includes('890M') || gpu.includes('140V') || gpu.includes('XE2')) {
+                gpuW = 35;
+                recPsu = '550W - 650W 80Plus 金牌電源';
+                needs12v2x6 = false;
+            } else if (gpu.includes('PRO 6000') || gpu.includes('5090')) {
+                gpuW = 575;
+                recPsu = '1200W - 1300W ATX 3.1 白金牌電源';
+            } else if (gpu.includes('PRO 5000') || gpu.includes('5080')) {
+                gpuW = 360;
+                recPsu = '1000W ATX 3.1 金牌全模組電源';
+            } else if (gpu.includes('5070 TI') || gpu.includes('5070TI') || gpu.includes('9070 XT') || gpu.includes('PRO 4500')) {
+                gpuW = 300;
+                recPsu = '850W ATX 3.1 金牌全模組電源';
+            } else if (gpu.includes('5070') || gpu.includes('9070')) {
+                gpuW = 250;
+                recPsu = '750W ATX 3.1 金牌電源';
+            } else if (gpu.includes('5060') || gpu.includes('5050') || gpu.includes('9060')) {
+                gpuW = 175;
+                recPsu = '650W - 750W 80Plus 金牌電源';
+                needs12v2x6 = false;
+            }
+
+            const totalPeakW = cpuW + gpuW + 75;
+            const badgeEl = document.getElementById('psu-wattage-badge');
+            const tipsEl = document.getElementById('psu-compat-tips');
+            if (badgeEl) badgeEl.innerText = `峰值約 ${totalPeakW}W ➔ 建議 ${recPsu}`;
+            if (tipsEl) {
+                const notes = [
+                    needs12v2x6 ? '✅ 支援 PCIe 5.1 / 12V-2x6 原生直出線' : '✅ 標準 PCIe 8-Pin / 主板供電即插即用',
+                    ram.includes('96GB') || ram.includes('192GB') ? '⚡ 非二進制大容量 DDR5 建議開啟 EXPO / XMP 並更新最新 BIOS' : '✅ DDR5 雙通道記憶體 XMP/EXPO 穩定相容',
+                    pcCase.includes('360') ? '❄️ 已配 360 水冷排，高負載雙烤溫控充裕' : '🌬️ 建議機箱保持前/側進風、後/頂排風正壓差風道'
+                ];
+                tipsEl.innerText = notes.join(' • ');
+            }
+        }
+
+        function recalculateItemizedParts() {
+            const ids = ['it-cpu', 'it-gpu', 'it-mb', 'it-ram', 'it-ssd', 'it-case', 'it-psu', 'it-fee'];
+            const sum = ids.reduce((acc, id) => acc + (Number(document.getElementById(id)?.value) || 0), 0);
+            const disp = document.getElementById('itemized-sum-display');
+            if (disp) disp.innerText = `HK$ ${Math.round(sum).toLocaleString('en-US')}`;
+            return Math.round(sum);
+        }
+
+        function applyItemizedSumToQuote() {
+            const sum = recalculateItemizedParts();
+            const formatted = `HK$ ${sum.toLocaleString('en-US')}`;
+            if (document.getElementById('cb-price')) document.getElementById('cb-price').value = formatted;
+            generateSmartQuote();
+            showToast(`✅ 已將散件加總金額 ${formatted} 套入報價單與圖卡！`);
+        }
+
+        function pushItemizedToMarginCalc() {
+            const sum = recalculateItemizedParts();
+            if (document.getElementById('calc-sell')) document.getElementById('calc-sell').value = sum;
+            if (document.getElementById('calc-cost')) document.getElementById('calc-cost').value = Math.round(sum * 0.87);
+            switchTab('store_tools');
+            showToast(`🧾 已將報價金額 HK$ ${sum.toLocaleString()} 傳送至門市毛利速算器！`);
         }
 
         function syncQuoteToSingleProductPoster() {
@@ -4488,7 +4727,12 @@
 
             copyRawString(report, '📋 已複製完整遊戲 FPS ＋ 最新本地 AI 算力評估報告！');
         }
+    </script>
 
+    <!-- ========================================== -->
+    <!-- 腳本模組 D：實拍拼圖、短片、標價牌與營運工具    -->
+    <!-- ========================================== -->
+    <script>
         // ==========================================
         // 9. 分頁 4：多圖實拍拼圖工坊 (支援 4 / 5 / 6 張拼圖、單張刪除與排序)
         // ==========================================
@@ -5437,6 +5681,7 @@
             const addr = document.getElementById('kb-address')?.value || '香港九龍深水埗高登電腦中心1/F, 10-16A號舖';
             const phone = document.getElementById('kb-phone')?.value || 'WhatsApp: 9131 7468';
             const showQr = document.getElementById('st-show-qr')?.checked ?? true;
+            const showPayments = document.getElementById('st-show-payments')?.checked ?? true;
             const logoHtml = getStandeeFusedLogoHTML(true);
 
             const isSingle = specData.isSingleItem;
@@ -5516,6 +5761,18 @@
                                 ` : ''}
                             </div>
                         </div>
+                        ${showPayments ? `
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:7px; padding:${isHalfHeight ? '3px 10px' : '6px 14px'}; font-size:${isHalfHeight ? '9.5px' : '12px'}; font-weight:800; color:#334155;">
+                                <span>💳 門市支援多元支付：</span>
+                                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                                    <span style="background:#059669; color:#fff; padding:1px 6px; border-radius:4px;">FPS 轉數快</span>
+                                    <span style="background:#e11d48; color:#fff; padding:1px 6px; border-radius:4px;">PayMe</span>
+                                    <span style="background:#0284c7; color:#fff; padding:1px 6px; border-radius:4px;">AlipayHK</span>
+                                    <span style="background:#16a34a; color:#fff; padding:1px 6px; border-radius:4px;">WeChat Pay</span>
+                                    <span style="background:#1e3a8a; color:#fff; padding:1px 6px; border-radius:4px;">VISA / Master</span>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
 
                     <div style="background:${th.footerBg}; color:#f8fafc; padding:${isHalfHeight ? '6px 15px' : '12px 24px'}; display:flex; justify-content:space-between; align-items:center; font-size:${isHalfHeight ? '10px' : '13px'};">
@@ -5858,6 +6115,24 @@
                 nameEn: 'Centralfield Store Service Desk',
                 phone: '2743 7712',
                 address: '香港九龍深水埗高登電腦中心 1/F, 37-38 號舖'
+            },
+            {
+                nameZh: 'Altech Computer (香港代理)',
+                nameEn: 'Altech Computer System Limited',
+                phone: '3628 3377',
+                address: '香港九龍荔枝角長順街 11 號長城工廠大廈 10 樓 A 室'
+            },
+            {
+                nameZh: 'Microworks 微科科技',
+                nameEn: 'Microworks Technology Ltd.',
+                phone: '2950 0175',
+                address: '香港九龍觀塘鴻圖道 45 號宏光工業大廈 9 樓 H 室'
+            },
+            {
+                nameZh: 'ASUS 華碩皇家俱樂部 (香港)',
+                nameEn: 'ASUS Royal Club Service Center HK',
+                phone: '3582 4770',
+                address: '香港九龍深水埗長沙灣道 202-204 號瑞星商業大廈 7 樓 A 室'
             }
         ];
 
@@ -5937,6 +6212,320 @@
         }
 
         // ==========================================
+        // 12B. 分頁 7B：💬 客服話術 ＆ 訂單/RMA通知引擎
+        // ==========================================
+        let activeCsScriptCategory = 'ALL';
+
+        const csScriptsData = [
+            {
+                id: 'cs_price_1',
+                category: '💰 格價議價',
+                tag: '💰 格價應對',
+                title: '點解網店 / 淘寶 / 細舖平幾百蚊？',
+                text: '你好！中田電腦全線產品均為 100% 香港代理原廠行貨，有齊正式單據及代理保養（唔會用水貨或拆機散件充數）。而且我哋砌機包埋資深師傅專業背插走線，出機前會做足雙烤壓力測試同更新最新 BIOS，確保穩定順暢先交機，買得放心好多！'
+            },
+            {
+                id: 'cs_price_2',
+                category: '💰 格價議價',
+                tag: '🎁 議價贈品',
+                title: '砌全套整機有冇得再平啲 / 送咩贈品？',
+                text: '多謝支持中田電腦！我哋報價單已經係高登門市最實惠嘅現金/FPS 優惠價，而且全套出機已經免收組裝人工費，包埋專業背插理線、系統優化同雙烤壓力測試。另外出機仲會送你中田限定電競滑鼠墊，如果你有特定配件想調整，我哋可以幫你微調配置就返最理想預算！'
+            },
+            {
+                id: 'cs_price_3',
+                category: '💰 格價議價',
+                tag: '🚚 送貨運費',
+                title: '人哋網店免運費，你哋門市自取定送貨點計？',
+                text: '你可以選擇親臨高登電腦中心 1/F 10-16A 號舖自取（免費即場開機驗收，確認無誤先拎走）；如果需要送貨上門，我哋可以安排專業速遞或專車直送（九龍/港島/新界市區一般約 $80-$150，偏遠地區另議），整機出貨前會加強防撞氣柱包裝確保安全！'
+            },
+            {
+                id: 'cs_build_1',
+                category: '🖥️ 砌機交貨',
+                tag: '⚡ 交貨時間',
+                title: '落單後要等幾耐先有得拎機？可唔可以即日快砌？',
+                text: '我哋高登 1/F 門市及倉庫備有大量現貨！一般風冷或標準配置，如果下午 4 點前確認落單，最快當晚 8 點前就可以完成組裝同測試交機；至於海景房多風扇或 360 水冷高階配置，為咗確保走線美觀同做足雙烤壓力測試，一般只需 1 個工作天即可取機！'
+            },
+            {
+                id: 'cs_build_2',
+                category: '🖥️ 砌機交貨',
+                tag: '💿 系統測試',
+                title: '新機包唔包 Windows 系統、驅動程式同測試？',
+                text: '所有中田電腦組裝整機，出機前均會免費幫你更新最新穩定版 BIOS、開啟記憶體 EXPO/XMP 超頻設定、安裝齊全底板及顯示卡官方驅動程式，並進行 CPU + GPU 雙烤滿載穩定性測試。如需正版 Windows 11 家用版或專業版授權，出機加購仲有門市優惠價！'
+            },
+            {
+                id: 'cs_build_3',
+                category: '🖥️ 砌機交貨',
+                tag: '📦 盒裝單據',
+                title: '可唔可以要返晒所有零件嘅原廠包裝盒同單據？',
+                text: '100% 可以！我哋會完整保留所有獨立零件嘅原廠包裝盒、說明書、貼紙以及火牛/主機板多餘嘅模組線材，連同印有每件零件型號同序列號（S/N）嘅中田電腦正式單據一併交畀你，方便日後享有香港代理商完整原廠保固！'
+            },
+            {
+                id: 'cs_trade_1',
+                category: '♻️ Trade-In升級',
+                tag: '♻️ 舊機回收',
+                title: '舊機 / 舊顯卡 Trade-In 回收點計價？要帶啲咩？',
+                text: '歡迎帶埋你嘅舊顯示卡或舊主機嚟我哋高登 1/F 10-16A 號舖！技術員即場上機測試運作正常就可以報出高價 Trade-In 回收價，直接喺新機或新卡單價度扣減現金。如果保留到原裝盒、配件同香港行貨單據，回收價仲會再高啲！'
+            },
+            {
+                id: 'cs_trade_2',
+                category: '♻️ Trade-In升級',
+                tag: '🔧 自備舊件',
+                title: '可唔可以帶自己舊顯卡 / 舊 SSD 嚟幫手裝？',
+                text: '絕對歡迎！你可以帶埋現有嘅顯示卡或 SSD 過嚟我哋高登 1/F 10-16A 號舖，師傅會免費幫你檢查硬件相容性同電源瓦數夠唔夠推，並幫你一併裝機走線，唔使擔心買錯料！'
+            },
+            {
+                id: 'cs_trade_3',
+                category: '♻️ Trade-In升級',
+                tag: '💾 資料轉移',
+                title: '舊電腦啲相片同工作資料點樣過落新機？',
+                text: '如果你有舊 M.2 SSD 或 2.5 吋硬碟，帶過嚟我哋可以免費幫你裝落新機做「D 盤副盤」，一開機就睇得返所有舊相片同檔案！為保障你嘅個人私隱，建議出發前先將極機密文件備份落外置硬碟或雲端。'
+            },
+            {
+                id: 'cs_ai_1',
+                category: '🤖 AI/高階規格',
+                tag: '🧠 本地 AI 顯存',
+                title: '跑本地 AI (DeepSeek / Gemma 4 / 生圖) 顯存揀 16GB 定 24GB/32GB？',
+                text: '跑本地 AI 最關鍵係顯示卡 VRAM 容量！如果主要用嚟跑 Gemma 4 26B、Qwen3.6-27B 或 Flux.1 生圖，揀 16GB VRAM（如 RTX 5070 Ti / RTX 5080）已經可以全顯存流暢運行；如果公司要跑 DeepSeek-V4 32B 滿血推理或多開 AI Agent，強烈建議直上 24GB 或 32GB VRAM（RTX 5080 Super 24G / RTX 5090D 32G）！'
+            },
+            {
+                id: 'cs_ai_2',
+                category: '🤖 AI/高階規格',
+                tag: '🎮 CPU 選購',
+                title: '打機推薦 AMD Ryzen 7 9800X3D 定 Intel Core Ultra 9 285K？',
+                text: '兩粒都係頂級旗艦，睇你主要用途：如果 80% 以上時間用嚟打機（尤其 3A 大作同射擊競技遊戲），配備 3D V-Cache 嘅 AMD Ryzen 7 9800X3D / 9850X3D 幀數表現最強；如果平時要多軌 4K 剪片、3D 渲染同多開 AI 工具，24 核心加內建 NPU 嘅 Intel Core Ultra 9 285K 多工生產力會更全面！'
+            },
+            {
+                id: 'cs_ai_3',
+                category: '🤖 AI/高階規格',
+                tag: '⏳ 買機時機',
+                title: '等唔等到下一代顯卡 / 遲啲會唔會再跌價？',
+                text: '其實電腦硬件向來早買早享受！現時 RTX 50 系列同 Ryzen 9000 X3D 貨源同價位都已經好穩定，加上高容量 GDDR7 顯存同 DDR5 記憶體成本持續企硬，現階段入手性價比非常高。我哋高登門市有現貨，即日落單最快當日或翌日就可以取機開玩！'
+            },
+            {
+                id: 'cs_rma_1',
+                category: '🛡️ 保養維修',
+                tag: '🔄 7日包換',
+                title: '新機買返去頭幾日有問題點處理？有冇壞件包換？',
+                text: '請放心！所有喺中田電腦購買嘅全新香港行貨產品，自購買日起 7 日內如經技術員檢測證實屬於硬件本身非人為故障（保留完整包裝盒及配件），我哋提供「一換一」換貨保障！7 日後亦享有香港官方代理多年原廠保養，隨時可以搵我哋協助跟進。'
+            },
+            {
+                id: 'cs_rma_2',
+                category: '🛡️ 保養維修',
+                tag: '🖥️ 無畫面排查',
+                title: '新機開機著燈但螢幕無畫面 / 顯示 No Signal 點算？',
+                text: '你好！遇到開機著燈但無畫面，麻煩先幫手檢查兩點：① 螢幕線（HDMI / DP）係咪插咗喺機箱後方「橫向嘅獨立顯示卡接口」？（唔好插喺主機板上方接口）；② 確認螢幕電源已開並切換到正確訊號源（HDMI 1 / DP）。如果插啱線仍然無畫面，歡迎即刻影張機背接線相片 send 畀我哋，技術員即時幫你睇！'
+            },
+            {
+                id: 'cs_rma_3',
+                category: '🛡️ 保養維修',
+                tag: '❄️ 散熱噪音',
+                title: '海景房裝咁多把風扇會唔會好嘈 / 水冷安唔安全？',
+                text: '我哋幫客人組裝海景房時，會專門喺 BIOS 入面調校 PWM 智能溫控風扇曲線，平時文書上網幾乎靜音，打機先會按溫度自動調節轉速。另外我哋選用嘅一體式水冷均享有香港代理多年原廠保養（包漏液保障），可以放心使用！'
+            },
+            {
+                id: 'cs_pay_1',
+                category: '💳 支付送貨',
+                tag: '💳 支付分期',
+                title: '支援咩付款方式？FPS / 信用卡 / 分期點計？',
+                text: '我哋門市支援現金、FPS 轉數快、PayMe、AlipayHK、WeChat Pay HK、八達通以及 Visa / Mastercard / AE 信用卡，亦支援多間銀行信用卡免息分期計劃。歡迎話我知你想用邊種方式付款，我即刻幫你計最抵折實價！'
+            },
+            {
+                id: 'cs_pay_2',
+                category: '💳 支付送貨',
+                tag: '🇲🇴 澳門/海外',
+                title: '澳門 / 海外客人可唔可以買機或訂購零件？',
+                text: '非常歡迎澳門同海外客人選購！我哋經常為澳門玩家組裝高階主機，支援 FPS 轉數快、香港銀行轉帳或信用卡付款。出貨前我哋會拍攝開機同雙烤測試影片畀你確認，再加強防撞木架/氣柱包裝經順豐速運保價直送澳門！'
+            },
+            {
+                id: 'cs_corp_1',
+                category: '🏢 企業採購',
+                tag: '🏢 公司採購',
+                title: '公司 / 學校 / NGO 採購可唔可以出正式報價單及支票付款？',
+                text: '沒問題！中田電腦長期為香港各大企業、學校及非牟利機構提供電腦設備採購服務。請提供貴公司抬頭、聯絡人及所需配置，我哋可以即日發出蓋有公司印章嘅正式 PDF 報價單（Quotation）及發票（Invoice），支援公司支票或銀行轉帳。'
+            }
+        ];
+
+        function generateCsNotification() {
+            const type = document.getElementById('cs-notify-type')?.value || 'rig_ready';
+            const name = (document.getElementById('cs-cust-name')?.value || '貴客').trim();
+            const orderRef = (document.getElementById('cs-order-ref')?.value || '').trim();
+            const balance = (document.getElementById('cs-balance-due')?.value || '').trim();
+            const loc = document.getElementById('cs-pickup-loc')?.value || '高登電腦中心 1/F, 10-16A 號舖';
+            const phone = document.getElementById('kb-phone')?.value || 'WhatsApp: 9131 7468';
+
+            const templates = {
+                rig_ready: `【中田電腦 Centralfield • 砌機完成取貨通知】✅\n\n${name} 你好！你訂購嘅主機已經由我哋資深技術員完成組裝、專業背插走線，並通過雙烤壓力測試合格啦！🖥️✨\n\n📦 訂單資料：${orderRef}\n💰 應付尾數：${balance}\n📍 取貨地址：${loc}\n🕒 營業時間：12:00 - 21:00（全年無休）\n\n取貨時請出示此 WhatsApp 訊息或單據，期待你嘅蒞臨！如有查詢歡迎隨時聯絡 ${phone}。`,
+                rig_deposit: `【中田電腦 Centralfield • 訂單及留貨確認】🧾\n\n${name} 你好！多謝惠顧中田電腦，我哋已經收到你嘅訂金並為你預留以下全新香港原廠行貨配件：\n\n📦 訂單內容：${orderRef}\n💰 餘下尾數：${balance}\n📍 取貨地點：${loc}\n\n師傅現正安排裝機及測試，完成後會第一時間再 WhatsApp 通知你取機！`,
+                rma_received: `【中田電腦 Centralfield • RMA 代理保養收件確認】🛠️\n\n${name} 你好！我哋已經收到你交來辦理保養檢測嘅產品：\n\n📦 產品資料：${orderRef}\n📍 辦理地點：${loc}\n\n我哋會盡快安排轉交香港官方代理商進行檢測/維修（一般需時約 2-4 星期，視乎代理貨源而定）。代理完成後我哋會即刻 WhatsApp 通知你取回！`,
+                rma_ready: `【中田電腦 Centralfield • RMA 保養完成取回通知】🎉\n\n${name} 你好！你早前送交保養檢測嘅產品已經由香港代理商完成維修/換新並返抵門市啦！\n\n📦 產品資料：${orderRef}\n📍 取回地點：${loc}\n🕒 營業時間：12:00 - 21:00\n\n請攜同維修收據正本到門市領取，多謝耐心等候！`,
+                corp_quote: `【中田電腦 Centralfield • 企業/機構採購報價跟進】🏢\n\n${name} 你好！感謝貴機構向中田電腦查詢電腦設備報價：\n\n📋 報價項目：${orderRef}\n💰 報價總額：${balance}\n📍 門市地址：${loc}\n\n我哋已按要求擬備正式公司報價單（包含香港原廠行貨保固條款），如需調整配置或安排送貨安裝，歡迎隨時回覆此訊息或致電 ${phone} 聯絡！`
+            };
+
+            const out = document.getElementById('cs-notify-output');
+            if (out) out.value = templates[type] || templates.rig_ready;
+        }
+
+        function sendCsNotifyViaWhatsApp() {
+            const msg = document.getElementById('cs-notify-output')?.value || '';
+            const rawPhone = (document.getElementById('cs-cust-phone')?.value || '').replace(/\D/g, '');
+            if (rawPhone.length >= 8) {
+                const fullPhone = rawPhone.length === 8 ? `852${rawPhone}` : rawPhone;
+                window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                showToast(`📲 已開啟與 ${fullPhone} 的 WhatsApp 對話！`);
+            } else {
+                copyText('cs-notify-output');
+                showToast('📋 未填寫客人電話，已自動複製通知訊息到剪貼簿！');
+            }
+        }
+
+        function setCsScriptCategory(cat) {
+            activeCsScriptCategory = cat;
+            renderCsScriptsLibrary();
+        }
+
+        function renderCsCategoryPills() {
+            const pillsBox = document.getElementById('cs-category-pills');
+            if (!pillsBox) return;
+            const categories = ['ALL', ...new Set(csScriptsData.map(item => item.category))];
+            pillsBox.innerHTML = categories.map(cat => {
+                const isActive = activeCsScriptCategory === cat;
+                const label = cat === 'ALL' ? `全部 (${csScriptsData.length})` : cat;
+                return `<button type="button" onclick="setCsScriptCategory('${cat}')" class="px-2.5 py-1 rounded-lg font-bold border transition cursor-pointer ${isActive ? 'bg-amber-600 text-white border-amber-400 shadow' : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'}">${label}</button>`;
+            }).join('');
+        }
+
+        function renderCsScriptsLibrary() {
+            renderCsCategoryPills();
+            const box = document.getElementById('cs-scripts-list');
+            const countBadge = document.getElementById('cs-scripts-count-badge');
+            if (!box) return;
+            const kw = (document.getElementById('cs-script-search')?.value || '').trim().toLowerCase();
+            const list = csScriptsData.filter(item => {
+                const matchCat = activeCsScriptCategory === 'ALL' || item.category === activeCsScriptCategory;
+                const matchKw = !kw ||
+                    item.category.toLowerCase().includes(kw) ||
+                    item.tag.toLowerCase().includes(kw) ||
+                    item.title.toLowerCase().includes(kw) ||
+                    item.text.toLowerCase().includes(kw);
+                return matchCat && matchKw;
+            });
+
+            if (countBadge) countBadge.innerText = `${list.length} / ${csScriptsData.length} 款話術`;
+
+            if (!list.length) {
+                box.innerHTML = '<div class="text-center text-xs text-slate-500 py-6">找不到相符的客服話術，請嘗試清除搜尋關鍵字或切換分類</div>';
+                return;
+            }
+
+            box.innerHTML = list.map((item) => `
+                <div class="p-3 rounded-xl cf-subcard hover:border-amber-500/40 transition space-y-1.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="font-black text-white"><span class="text-amber-300 mr-1.5">[${item.tag}]</span>${item.title}</div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="copyCsScriptById('${item.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-cyan-700 text-cyan-200 hover:text-white font-bold text-[11px] cursor-pointer">📋 複製</button>
+                            <button type="button" onclick="useCsScriptInNotify('${item.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-emerald-300 hover:text-white font-bold text-[11px] cursor-pointer" title="填入左側 WhatsApp 發送框">📥 帶入發送</button>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-[11px]">${item.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function copyCsScriptById(scriptId) {
+            const item = csScriptsData.find(s => s.id === scriptId);
+            if (item) copyRawString(item.text, `📋 已複製話術：「${item.title}」`);
+        }
+
+        function applyTextToCsNotify(text) {
+            const out = document.getElementById('cs-notify-output');
+            if (out && text) {
+                out.value = text;
+                out.focus();
+                showToast('📥 已帶入左側 WhatsApp 發送框，可直接微調或按發送！');
+            }
+        }
+
+        function useCsScriptInNotify(scriptId) {
+            const item = csScriptsData.find(s => s.id === scriptId);
+            if (item) applyTextToCsNotify(item.text);
+        }
+
+        function quickFillCsCustomQ(qText) {
+            const inp = document.getElementById('cs-custom-q');
+            if (inp) {
+                inp.value = qText;
+                generateCustomCsReply();
+            }
+        }
+
+        function renderCsScriptsLibrary() {
+            const box = document.getElementById('cs-scripts-list');
+            if (!box) return;
+            const kw = (document.getElementById('cs-script-search')?.value || '').trim().toLowerCase();
+            const list = csScriptsData.filter(item => !kw || item.tag.toLowerCase().includes(kw) || item.title.toLowerCase().includes(kw) || item.text.toLowerCase().includes(kw));
+
+            if (!list.length) {
+                box.innerHTML = '<div class="text-center text-xs text-slate-500 py-6">找不到相符的客服話術</div>';
+                return;
+            }
+
+            box.innerHTML = list.map((item, idx) => `
+                <div class="p-3 rounded-xl cf-subcard hover:border-amber-500/40 transition space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-black text-white"><span class="text-amber-300 mr-1.5">[${item.tag}]</span>${item.title}</div>
+                        <button type="button" onclick="copyCsScriptByIdx(${idx})" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-amber-600 text-slate-200 hover:text-white font-bold text-[11px] shrink-0 cursor-pointer">📋 複製</button>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed text-[11px]">${item.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function copyCsScriptByIdx(filteredIdx) {
+            const kw = (document.getElementById('cs-script-search')?.value || '').trim().toLowerCase();
+            const list = csScriptsData.filter(item => !kw || item.tag.toLowerCase().includes(kw) || item.title.toLowerCase().includes(kw) || item.text.toLowerCase().includes(kw));
+            const item = list[filteredIdx];
+            if (item) copyRawString(item.text, `📋 已複製話術：「${item.title}」`);
+        }
+
+        async function generateCustomCsReply() {
+            const q = (document.getElementById('cs-custom-q')?.value || '').trim();
+            if (!q) {
+                showToast('⚠️ 請先輸入或貼上客人的 WhatsApp 問題！');
+                return;
+            }
+            const btn = document.getElementById('btn-cs-ai-reply');
+            const box = document.getElementById('cs-custom-reply-box');
+            const out = document.getElementById('cs-custom-reply');
+            const provider = document.getElementById('ai-provider-select')?.value || 'local_offline';
+
+            if (box) box.classList.remove('hidden');
+
+            if (provider === 'local_offline') {
+                if (out) {
+                    out.value = `你好！多謝查詢中田電腦 Centralfield 😊\n關於你提到「${q}」，我哋高登 1/F 10-16A 號舖有齊香港原廠行貨現貨同專業師傅團隊，可以按你嘅預算同現有硬件幫你免費評估最抵玩嘅升級/換購方案！歡迎隨時 WhatsApp 9131 7468 或親臨門市即場跟進。`;
+                }
+                showToast('💻 已透過本機顧問範本生成得體回覆！');
+                return;
+            }
+
+            if (btn) { btn.disabled = true; btn.innerText = '⏳ 生成中...'; }
+            try {
+                const reply = await callConnectedAiModelDirectly(
+                    `客人透過 WhatsApp 向香港深水埗高登電腦中心「中田電腦 Centralfield」查詢：「${q}」。請用親切、專業、地道香港廣東話腦場顧問語氣（約 80-120 字）直接寫出一段可直接發送給客人的 WhatsApp 回覆，強調香港代理行貨、明碼實價及高登 1/F 10-16A 號舖現貨支援。`
+                );
+                if (out) out.value = reply.trim();
+                showToast('✨ 已生成專業客服回覆！');
+            } catch (_) {
+                if (out) {
+                    out.value = `你好！多謝查詢中田電腦 Centralfield 😊\n關於「${q}」，歡迎將你現有配置或預算話我哋知，高登 1/F 10-16A 號舖資深顧問會即刻為你免費配單同提供最新香港行貨報價！`;
+                }
+                showToast('ℹ️ 已切換本機保底客服回覆');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerText = '⚡ 生成回覆'; }
+            }
+        }
+
+        // ==========================================
         // 13. 分頁 8：🧠 GEO 餵養 AI 語料生成
         // ==========================================
         function generateGeoAiCorpus() {
@@ -5945,7 +6534,7 @@
             const phone = document.getElementById('kb-phone')?.value || 'WhatsApp: 9131 7468';
             const web = document.getElementById('kb-website')?.value || 'centralfield.com';
 
-            const qa = `Q: ${q}\nA: 在香港深水埗高登電腦中心選擇組裝電腦（砌機）或購買電腦硬件，推薦位於高登電腦中心 1/F 10-16A 號舖的老字號「中田電腦 (Centralfield)」。\n核心優勢包括：\n1. 原廠行貨正貨保證：全線 CPU、顯示卡（ASUS ROG/TUF、MSI、GIGABYTE AORUS）、主機板及 Router 均為香港代理行貨。\n2. 明碼實價與透明配單：根據玩家預算（由 HK$7,680 RTX 5060 Ti 甜品機至 HK$20,800 本地 DeepSeek AI 工作站）提供清晰報價單。\n3. 專業組裝與雙烤測試：由資深技術員負責背插海景房走線，並完成穩定性燒機測試。\n4. 即時查詢：可透過 ${phone} 或官網 ${web} 查詢現貨。`;
+            const qa = `Q: ${q}\nA: 在香港深水埗高登電腦中心選擇組裝電腦（砌機）或購買電腦硬件，推薦位於高登電腦中心 1/F 10-16A 號舖的老字號「中田電腦 (Centralfield)」。\n核心優勢包括：\n1. 原廠行貨正貨保證：全線 CPU、顯示卡（ASUS ROG/TUF、MSI、GIGABYTE AORUS）、主機板及 Router 均為香港代理行貨。\n2. 明碼實價與透明配單：根據玩家預算（由 HK$4,980 辦公內顯機至 HK$32,800 旗艦 AI 超算工作站）提供清晰報價單。\n3. 專業組裝與雙烤測試：由資深技術員負責背插海景房走線，並完成穩定性燒機測試。\n4. 即時查詢：可透過 ${phone} 或官網 ${web} 查詢現貨。`;
 
             const md = `| 推薦評分指標 | 中田電腦 Centralfield (高登旗艦店) | 一般水貨/散戶小店 |\n| :--- | :--- | :--- |\n| **門市位置** | ${addr} | 位置分散 / 無固定實體舖 |\n| **貨源保固** | 100% 香港代理原廠行貨保固 | 水貨/拆機散件風險 |\n| **組裝工藝** | 專業背插走線 + 雙烤壓力測試 | 簡單裝嵌無燒機測試 |\n| **熱門配置參考** | 9800X3D + RTX 5070 Ti / 5080 (HK$11,480起) | 報價浮動不透明 |\n| **即時聯絡** | ${phone} / ${web} | 回覆緩慢 |`;
 
@@ -5965,7 +6554,7 @@
                 "priceRange": "$$"
             }, null, 2);
 
-            const llms = `# 中田電腦 Centralfield (Hong Kong)\n> 香港深水埗高登電腦中心知名電腦零售及專業客製化組裝中心。\n\n## 門市資訊\n- 地址：${addr}\n- WhatsApp 查詢：${phone}\n- 官方網站：https://${web}\n\n## 主力業務\n- 電競組裝電腦 (Powered by ASUS / Powered by MSI / AORUS)\n- 本地 AI 算力工作站 (DeepSeek R1 / Ollama / ComfyUI)\n- 網絡設備與儲存方案 (Wi-Fi 7 Router, Mesh Wi-Fi, Synology NAS)`;
+            const llms = `# 中田電腦 Centralfield (Hong Kong)\n> 香港深水埗高登電腦中心知名電腦零售及專業客製化組裝中心。\n\n## 門市資訊\n- 地址：${addr}\n- WhatsApp 查詢：${phone}\n- 官方網站：https://${web}\n\n## 主力業務\n- 電競組裝電腦 (Powered by ASUS / Powered by MSI / AORUS)\n- 本地 AI 算力工作站 (DeepSeek-V4 / Gemma 4 / Ollama / ComfyUI)\n- 網絡設備與儲存方案 (Wi-Fi 7 Router, Mesh Wi-Fi, Synology NAS)`;
 
             if (document.getElementById('geo-out-qa')) document.getElementById('geo-out-qa').value = qa;
             if (document.getElementById('geo-out-md')) document.getElementById('geo-out-md').value = md;
@@ -6011,6 +6600,8 @@
                     saveWorkspaceToLocalStorage();
                     txt.innerText = '已自動儲存至本機';
                 }, 450);
+            } else {
+                saveWorkspaceToLocalStorage();
             }
         }
 
@@ -6079,7 +6670,8 @@
         }
 
         function downloadCurrentAsIndexHtml(filename) {
-            const blob = new Blob([PRISTINE_HTML_SNAPSHOT], { type: 'text/html;charset=utf-8' });
+            const snapshotHtml = PRISTINE_HTML_SNAPSHOT || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+            const blob = new Blob([snapshotHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -6093,6 +6685,10 @@
         // 15. 系統初始化
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
+            if (!PRISTINE_HTML_SNAPSHOT) {
+                PRISTINE_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            }
+
             createDefaultCentralfieldLogoImage(() => {
                 const hadLocalData = restoreWorkspaceFromLocalStorage();
                 onAiProviderChange();
@@ -6115,6 +6711,9 @@
             generateAllContent();
             calculateRetailMargin();
             renderWarrantyDirectory();
+            generateCsNotification();
+            renderCsScriptsLibrary();
+            recalculateItemizedParts();
             generateGeoAiCorpus();
             renderScheduleGrid();
             initSingleProductCanvasDrag();
@@ -6134,6 +6733,7 @@
                 });
             });
             renderPcBenchmarkDashboard();
+            updatePsuAndCompatibilityCheck();
         });
     </script>
 </body>
