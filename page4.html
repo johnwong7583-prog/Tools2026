@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中田現貨同型號競爭對手比價系統 v27.0｜100%雙向對稱規格鎖定與9店DOM精準抓價引擎</title>
+  <title>中田現貨同型號競爭對手比價系統 v29.0｜零錨點實時搜價與多容量變體鎖定引擎</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -119,26 +119,36 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">中田現貨同型號競爭對手比價系統</h1>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">v27.0 100%雙向規格鎖定版</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200">v29.0 零錨點實時搜價與變體鎖定版</span>
               <span id="timestampBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                <span id="timestampText">查價基準：2026-11-22 02:01 (HKT)</span>
+                <span id="timestampText">查價基準：2026-12-01 21:30 (HKT)</span>
               </span>
-              <span id="liveSyncStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>100%雙向對稱規格鎖已啟動</span>
+              <span id="liveSyncStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                <span>無錨點偏差 + 多容量變體鎖已啟動</span>
               </span>
               <span id="modifiedCounterBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
                 <span id="modifiedCounterText">已修訂 0 項</span>
               </span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">
-              雙向版本字尾對稱鎖定 • 9店原生DOM結構化抓價 • 異常波動自動進入隔離審核區 • 全局 <kbd class="px-1 bg-slate-100 border border-slate-300 rounded text-[11px]">Ctrl+V</kbd> 自動校準
+              消除舊價提示詞錨點偏差 • 強制去快取代理抓取 • 同頁多容量/套裝變體精準鎖定 • 價格來源可信度標記（實時核實 vs 基準快照）
             </p>
           </div>
         </div>
 
         <!-- Primary Action Buttons -->
         <div class="no-print flex flex-wrap items-center gap-2">
+          <!-- 0. Direct Gemini AI Live Search & Strategy Group -->
+          <div class="inline-flex rounded-xl shadow-xs overflow-hidden">
+            <button type="button" id="aiBatchTop6Btn" data-action="ai-batch-top6" title="調用 Gemini + Google Search 實時檢索本頁前 6 項全港 9 店最新現貨價" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold bg-violet-600 text-white hover:bg-violet-700 active:scale-[0.99] transition">
+              <span>🤖 AI 核價本頁前6項</span>
+            </button>
+            <button type="button" data-action="open-ai-advisor" title="開啟 Gemini AI 比價顧問與批量核價控制台" class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold bg-violet-800 text-violet-100 hover:bg-violet-900 border-l border-violet-500/40 transition">
+              <span>🧠 AI 策略顧問</span>
+            </button>
+          </div>
+
           <!-- 1. Dedicated Centralfield Sync + Full 9-Store Sync Group -->
           <div class="inline-flex rounded-xl shadow-xs overflow-hidden">
             <button type="button" id="syncCfOnlyBtn" data-action="sync-centralfield-only" title="專項爬取中田 /custom/ 報價總表及 7 大分類最新現貨價" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.99] transition">
@@ -398,7 +408,7 @@
               <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-400 inline-block"></span>
               <span>綠底粗體 = 本行最低價；同價會一併標示</span>
             </span>
-            <span><strong class="text-slate-700">雙擊</strong>價格格即時改價 • 點 <strong class="text-emerald-700">🔍 搜全店</strong> 核實實價</span>
+            <span><strong class="text-slate-700">雙擊</strong>價格格即時改價 • 點 <strong class="text-violet-700">🤖 AI搜9店</strong> 調用 Gemini 實時核價</span>
           </div>
         </div>
       </div>
@@ -497,16 +507,22 @@
       <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">全港九店官網現貨價一覽（支援一鍵實時搜價、點「查官網」核對或直接校準）</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">全港九店官網現貨價一覽（支援 Gemini AI 聯網核價、點「查官網」核對或直接校準）</h4>
             <p class="text-[11px] text-slate-400">輸入最新港元價格或點「無貨」留空（—），儲存後即時重算最低價</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="modalGeminiSearchBtn" data-action="ai-search-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition shadow-xs">
+              <span>🤖 Gemini 實時搜 9 店</span>
+            </button>
             <button type="button" id="modalSearchAll9Btn" data-action="search-all-stores-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-xs">
-              <span>🔍 一鍵搜全港 9 店實價</span>
+              <span>🔍 DOM 搜全店</span>
             </button>
             <span id="modalOverallDiffBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
           </div>
         </div>
+
+        <!-- Gemini Grounding Verification & Citations Box -->
+        <div id="modalAiGroundingBox" class="hidden p-3.5 rounded-xl bg-violet-50/80 border border-violet-200 text-xs space-y-2"></div>
 
         <div id="modalStoresList" class="space-y-2"></div>
 
@@ -629,13 +645,24 @@
           </div>
 
           <!-- Optional Remote JSON / Google Sheets CSV Endpoint -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <label class="block text-xs font-bold text-slate-700">自訂遠端報價源 URL（選填，支援 JSON 或公開 Google Sheets CSV 連結）：</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="url" id="remoteFeedUrlInput" placeholder="https://example.com/latest-prices.json 或 Google Sheets CSV 匯出網址" class="flex-1 text-xs px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button type="button" data-action="save-remote-url" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-900 transition shrink-0">
-                儲存連結並同步
-              </button>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Gemini API 金鑰（選填，若於獨立瀏覽器離線開啟需要聯網核價時填入，留空則自動使用內建環境通道）：</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" id="customGeminiKeyInput" placeholder="AIzaSy...（自動儲存於本機瀏覽器）" class="flex-1 text-xs font-mono px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <button type="button" data-action="save-gemini-key" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-700 text-white hover:bg-violet-800 transition shrink-0">
+                  儲存 API 金鑰
+                </button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200/80">
+              <label class="block text-xs font-bold text-slate-700 mb-1">自訂遠端報價源 URL（選填，支援 JSON 或公開 Google Sheets CSV 連結）：</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="remoteFeedUrlInput" placeholder="https://example.com/latest-prices.json 或 Google Sheets CSV 匯出網址" class="flex-1 text-xs px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <button type="button" data-action="save-remote-url" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-900 transition shrink-0">
+                  儲存連結並同步
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1009,6 +1036,70 @@
     </div>
   </div>
 
+  <!-- Modal 6: Gemini AI Real-Time Comparison & Strategy Advisor -->
+  <div id="aiAdvisorModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" data-close-backdrop="aiAdvisorModal">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-4 bg-violet-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse"></span>
+          <h3 class="text-base sm:text-lg font-bold">🤖 Gemini AI 實時聯網比價與定價策略顧問</h3>
+        </div>
+        <button type="button" data-action="close-ai-advisor" class="p-1.5 rounded-lg text-violet-200 hover:text-white hover:bg-violet-900 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-violet-50 border border-violet-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 text-xs text-violet-950">
+            <div class="font-bold">已連接 Gemini 3 Flash + Google Search Grounding 實時檢索</div>
+            <p class="text-violet-800">所有 AI 抓回的報價均會強制通過 <code>SpecGuard</code> 12 維規格鎖定（BOX/TRAY、RGB、容量、型號尾碼）及 <code>PriceIntegrityGuard</code> 波動紅線檢查。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="advisorBatchBasketBtn" data-action="ai-batch-basket" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              核價已選比價籃
+            </button>
+            <button type="button" id="advisorBatchTopBtn" data-action="ai-batch-top6" class="px-3 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition">
+              核價當前列表前 6 項
+            </button>
+          </div>
+        </div>
+
+        <div id="aiBatchProgressBox" class="hidden p-3.5 rounded-xl bg-slate-900 text-white text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="aiBatchProgressText" class="font-bold text-violet-300">準備執行 AI 聯網核價...</span>
+            <span id="aiBatchProgressCount" class="font-mono text-emerald-400">0 / 0</span>
+          </div>
+          <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+            <div id="aiBatchProgressBar" class="h-full bg-violet-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="aiBatchLogStream" class="max-h-32 overflow-y-auto space-y-1 text-[11px] text-slate-300 font-mono pt-1"></div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-700">向 Gemini 提問或要求分析目前比價數據（支援 Google 實時搜尋）：</label>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" data-action="set-ai-prompt" data-prompt="分析目前篩選範圍內中田落後最多嘅 5 款型號，建議邊幾款最值得跟價搶單，邊幾款應該維持現價保毛利。" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+              💡 分析當前篩選跟價策略
+            </button>
+            <button type="button" data-action="set-ai-prompt" data-prompt="幫我上網核對中田中央處理器 (CPU) 熱門型號（如 9800X3D、9850X3D、Ultra 9 285K）今日香港腦場最新現貨行情。" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+              🔍 實時查詢熱門 CPU 腦場行情
+            </button>
+            <button type="button" data-action="set-ai-prompt" data-prompt="總結目前各競爭對手（飛馬、法奧、2000Fun、環球、Jumbo、SE Computer）邊間對中田威脅最大，主要集中喺邊個硬件類別？" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+              📊 對手威脅總結報告
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <textarea id="aiAdvisorPromptInput" rows="2" placeholder="輸入你想問 Gemini 嘅比價問題或指定型號核價指令..." class="flex-1 p-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+            <button type="button" id="runAiAdvisorBtn" data-action="run-ai-advisor" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition shrink-0">
+              發送給 Gemini
+            </button>
+          </div>
+        </div>
+
+        <div id="aiAdvisorResponseBox" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-2.5 leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1019,7 +1110,7 @@
        * ============================================================================
        */
       const CONFIG = {
-        STORAGE_KEY: 'cf_price_compare_v27_100pct_accuracy',
+        STORAGE_KEY: 'cf_price_compare_v29_zero_anchor',
         LEGACY_KEYS: [
           'cf_price_compare_v3_clean',
           'cf_price_compare_v6_verified',
@@ -1038,7 +1129,9 @@
           'cf_price_compare_v23_cf_fixed',
           'cf_price_compare_v24_cf_fixed',
           'cf_price_compare_v25_net_fixed',
-          'cf_price_compare_v26_zero_misscrape'
+          'cf_price_compare_v26_zero_misscrape',
+          'cf_price_compare_v27_100pct_accuracy',
+          'cf_price_compare_v28_gemini_live'
         ],
         BASE_STORE: '中田',
         ALL_STORES: ['中田', '飛馬', '法奧', '2000Fun', '環球', 'Jumbo', 'SE Computer', '豐澤', '未來科技'],
@@ -1065,6 +1158,11 @@
         CENTRALFIELD_CATEGORY_FEEDS: [
           'https://centralfield.com/product-category/cpu/',
           'https://centralfield.com/product-category/udimm-ram/',
+          'https://centralfield.com/product-category/ram/klevv/',
+          'https://centralfield.com/product-category/ram/kingston/',
+          'https://centralfield.com/product-category/ram/corsair/',
+          'https://centralfield.com/product-category/ram/adata/',
+          'https://centralfield.com/product-category/ram/gskill/',
           'https://centralfield.com/product-category/ssd/',
           'https://centralfield.com/product-category/gpu/',
           'https://centralfield.com/product-category/motherboard/',
@@ -1094,22 +1192,22 @@
 
       const RAW_DATA_BLOCKS = {
         CPU: `
-Intel Core Ultra 9 285K BOX 盒裝|4,190|4,199|—|—|4,580|—|—|—|—
+Intel Core Ultra 9 285K BOX 盒裝|3,998|4,199|—|—|4,580|—|—|—|—
 AMD Ryzen 7 9850X3D BOX 盒裝|3,490|3,499|—|—|3,999|—|—|—|—
 AMD Ryzen 9 9950X3D2 TRAY 散裝|6,299|6,299|—|—|6,459|6,440|—|—|—
 AMD Ryzen 9 9950X3D2 Dual Edition BOX 盒裝|7,950|—|—|—|—|—|—|—|—
 Intel Core i3-12100 TRAY 散裝|875|1,080|—|—|1,099|875|1,199|—|—
 Intel Core Ultra 5 250KF Plus TRAY 散裝|1,680|—|—|—|—|1,690|—|—|—
-Intel Core i7-14700K TRAY 散裝|2,840|2,860|—|—|2,988|—|3,000|—|—
-Intel Core i5-14400F TRAY 散裝|999|989|—|—|1,229|—|1,199|—|—
+Intel Core i7-14700K TRAY 散裝|2,800|2,860|—|—|2,988|—|3,000|—|—
+Intel Core i5-14400F TRAY 散裝|985|989|—|—|1,229|—|1,199|—|—
 Intel Core i5-14400 TRAY 散裝|1,158|—|—|—|1,428|1,160|1,229|—|—
 AMD Ryzen 7 9850X3D TRAY 散裝|3,180|—|—|—|3,380|3,200|3,269|—|—
 Intel Core Ultra 7 265K TRAY 散裝|2,098|2,099|—|—|—|2,150|—|—|—
 Intel Core i3-12100F TRAY 散裝|670|699|—|—|889|675|—|—|—
 AMD Ryzen 5 5600 TRAY 散裝|815|—|—|—|988|820|—|—|—
 Intel Core i7-14700F TRAY 散裝|2,340|2,320|—|—|2,358|2,360|—|—|—
-Intel Core Ultra 5 245K TRAY 散裝|1,358|—|—|—|—|1,360|1,399|—|—
-AMD Ryzen 5 5500 TRAY 散裝|629|629|—|—|—|660|—|—|—
+Intel Core Ultra 5 245K TRAY 散裝|1,358|—|—|—|—|1,360|1,399|—|—|—
+AMD Ryzen 5 5500 TRAY 散裝|628|629|—|—|—|660|—|—|—
 Intel Core i5-12400 TRAY 散裝|1,070|1,250|—|—|1,299|1,080|1,149|—|—
 Intel Core Ultra 5 225 TRAY 散裝|1,260|—|—|—|—|1,260|1,299|—|—
 AMD Ryzen 5 7600X TRAY 散裝|1,098|—|—|—|1,159|—|—|—|—
@@ -1120,7 +1218,7 @@ AMD Ryzen 5 9600X TRAY 散裝|1,240|1,270|—|1,249|1,329|1,250|1,299|—|—
 AMD Ryzen 7 5700X TRAY 散裝|1,045|1,120|—|—|—|1,050|1,199|—|—
 AMD Ryzen 7 5800X3D BOX 盒裝|2,730|—|—|—|2,999|—|—|—|—
 AMD Ryzen 7 7700 TRAY 散裝|1,260|—|—|—|1,599|1,270|—|—|—
-AMD Ryzen 7 7800X3D BOX 盒裝|2,150|2,399|—|—|—|—|—|—|—
+AMD Ryzen 7 7800X3D BOX 盒裝|2,130|2,399|—|—|—|—|—|—|—
 AMD Ryzen 7 7800X3D TRAY 散裝|1,975|—|—|2,049|2,060|1,990|1,999|—|—
 AMD Ryzen 7 8700F TRAY 散裝|1,000|1,029|—|—|—|—|—|—|—
 AMD Ryzen 7 8700G TRAY 散裝|1,680|1,899|—|—|2,088|—|1,699|—|—
@@ -1139,9 +1237,9 @@ Intel Core Ultra 7 265KF BOX 盒裝|2,090|2,199|—|—|—|—|—|—|—
 Intel Core Ultra 7 270K Plus BOX 盒裝|2,630|2,699|—|—|—|—|2,650|—|—
 Intel Core Ultra 7 270K Plus TRAY 散裝|2,530|2,550|—|—|—|—|2,550|—|—
 Intel Core i5-12400F BOX 盒裝|1,098|—|—|—|—|—|1,099|—|—
-Intel Core i5-12400F TRAY 散裝|845|879|—|—|845|850|—|—|—
-Intel Core i7-12700KF BOX 盒裝|2,180|—|—|—|2,299|—|—|—|—
-Intel Core i9-14900K BOX 盒裝|3,600|3,599|—|—|3,848|—|3,799|—|—
+Intel Core i5-12400F TRAY 散裝|840|879|—|—|845|850|—|—|—
+Intel Core i7-12700KF BOX 盒裝|2,150|—|—|—|2,299|—|—|—|—
+Intel Core i9-14900K BOX 盒裝|3,580|3,599|—|—|3,848|—|3,799|—|—
         `,
         RAM: `
 Kingston FURY BEAST RGB 128GB 黑色套裝 (2x64GB) D5-5600C36 (KF556C36BBEAK2-128)(EXPO/XMP)|19,200|18,999|—|—|—|—|—|—|—
@@ -1154,8 +1252,8 @@ Klevv 科賦 BOLT V 32GB 黑色套裝 (2x16GB) D5-6000C28 (KD5AGUA80-60B280H)(XM
 Klevv 科賦 BOLT V 32GB 白色套裝 (2x16GB) D5-6000C28 (KD5AGUA80-60B280I)(XMP/EXPO)|4,350|—|—|—|—|3,999|4,229|—|—
 Corsair Vengeance LPX 32GB 黑色套裝 (2x16GB) D4-3200C16 (CMK32GX4M2E3200C16)(Intel XMP)|2,500|2,199|—|—|—|2,576|2,630|—|—
 ADATA Desktop Value 32GB 單條 (1x32GB) D5-5600C46(AD5U560032G-S)(RM-AD5C32)|3,799|3,499|—|—|—|—|3,799|—|—
-Klevv 科賦 BOLT V 64GB 黑色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300H)(XMP/EXPO)|8,360|8,399|—|—|—|8,200|8,099|—|—
-Klevv 科賦 BOLT V 64GB 白色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300I)(XMP/EXPO)|8,350|—|8,399|—|—|8,200|8,099|—|—
+Klevv 科賦 BOLT V 64GB 黑色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300H)(XMP/EXPO)|8,090|8,399|—|—|—|8,200|8,099|—|—
+Klevv 科賦 BOLT V 64GB 白色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300I)(XMP/EXPO)|8,090|—|8,399|—|—|8,200|8,099|—|—
 Klevv 科賦 Desktop Value 32GB 單條 (1x32GB) D5-5600C46 (KD5BGUA80-56G460A)|3,850|—|—|—|—|—|3,599|—|—
 G.Skill Trident Z5 Neo RGB 32GB 白色套裝 (2x16GB) D5-6000C30 (F5-6000J3036F16GX2-TZ5NRW)(AMD EXPO)|4,799|4,999|—|—|—|4,550|6,690|—|—
 ADATA XPG Lancer RGB 64GB 白色套裝 (2x32GB) D5-6400C32 (AX5U6400C3232G-DCLARWH)(XMP/EXPO)|8,999|8,799|—|—|—|—|—|—|—
@@ -1374,6 +1472,12 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
       ];
 
       const DEFAULT_PRODUCT_URLS = {
+        'Klevv 科賦 BOLT V 64GB 黑色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300H)(XMP/EXPO)': {
+          '中田': 'https://centralfield.com/product/5252/klevv-bolt-v-64gb-ddr5-6000c30-kd5bgua80-60a300h'
+        },
+        'Klevv 科賦 BOLT V 64GB 白色套裝 (2x32GB) D5-6000C30 (KD5BGUA80-60A300I)(XMP/EXPO)': {
+          '中田': 'https://centralfield.com/product/5253/klevv-bolt-v-64gb-ddr5-6000c30-kd5bgua80-60a300i'
+        },
         'ASUS ROG Rapture GT-BE98 BE25000 四頻 WiFi 7 電競路由器 (雙10G埠)': {
           '中田': 'https://centralfield.com/product/4644/asus-rog-rapture-gt-be98-be25000-wifi-7-router'
         },
@@ -2198,20 +2302,23 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
             .filter(p => p && p >= 120 && p < 100000);
 
           if (explicitHkdMatches.length > 0) {
-            const selling = this.extractSellingPriceFromPair(explicitHkdMatches.slice(0, 2));
-            if (selling) {
-              return { price: selling, source: '中田 HK$ 折後單買價' };
-            }
+            const p = this.extractSellingPriceFromPair(explicitHkdMatches.slice(-2));
+            if (p) return { price: p, source: '中田 HK$ 折後成交價' };
           }
 
-          const allDollarMatches = Array.from(cleaned.matchAll(/(?:HK\$|\$)\s*([1-9]\d{1,4}(?:,\d{3})*)/gi))
+          const genericMatches = Array.from(cleaned.matchAll(/(?:HK\$|\$)\s*([1-9]\d{1,4}(?:,\d{3})*)/gi))
             .map(m => Utils.parsePriceToken(m[1]))
             .filter(p => p && p >= 120 && p < 100000);
-          const fallbackSelling = this.extractSellingPriceFromPair(allDollarMatches.slice(0, 2));
-          return fallbackSelling ? { price: fallbackSelling, source: '中田 Buy-Box 現貨價' } : null;
+
+          if (genericMatches.length > 0) {
+            const p = this.extractSellingPriceFromPair(genericMatches.slice(-2));
+            if (p) return { price: p, source: '中田單買現貨價' };
+          }
+
+          return null;
         },
 
-        extractFromHtml(html, url, store, expectedPriceHint = null) {
+        extractFromHtml(html, url, store, expectedPriceHint = null, targetSpec = null) {
           const profile = this.PROFILES[store] || this.PROFILES['中田'];
           const isMarkdownResponse = !/<html|<body|<div|<p>/i.test(html.slice(0, 1200));
           const doc = isMarkdownResponse ? null : new DOMParser().parseFromString(html, 'text/html');
@@ -2234,6 +2341,20 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
 
           const weightedCandidates = [];
           let isOutOfStock = false;
+
+          // Variant-option matcher: when a product page shows capacity/kit selector buttons (e.g. 32GB $4380 vs 64GB $8090),
+          // extract the price specifically paired with targetSpec.capacity so sibling variants never contaminate the price!
+          if (targetSpec?.capacity) {
+            const capEsc = targetSpec.capacity.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const variantPairRx = new RegExp(`(?:\\b${capEsc}\\b[^\\d$]{0,24}(?:HK\\$|\\$)\\s*([1-9]\\d{1,4}(?:,\\d{3})*)|(?:HK\\$|\\$)\\s*([1-9]\\d{1,4}(?:,\\d{3})*)[^\\d$]{0,24}\\b${capEsc}\\b)`, 'gi');
+            const cleanFull = this.sanitizeNoise(doc ? (doc.body?.textContent || '') : html);
+            for (const vm of cleanFull.matchAll(variantPairRx)) {
+              const vp = Utils.parsePriceToken(vm[1] || vm[2]);
+              if (vp && vp >= 120 && vp < 100000) {
+                weightedCandidates.push({ price: vp, weight: 92, source: `變體容量鎖定 (${targetSpec.capacity})` });
+              }
+            }
+          }
 
           if (store === '中田') {
             if (doc) {
@@ -2357,23 +2478,29 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
 
         async fetchHtmlWithFallback(targetUrl) {
           const isCentralfield = /centralfield\.com/i.test(targetUrl);
+          const bustSep = targetUrl.includes('?') ? '&' : '?';
+          const bustedUrl = `${targetUrl}${bustSep}_ts=${Date.now()}`;
           const proxies = isCentralfield
             ? [
-                { url: `https://r.jina.ai/${targetUrl}`, parse: async resp => await resp.text() },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, parse: async resp => (await resp.json())?.contents || '' },
-                { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, parse: async resp => await resp.text() }
+                { url: `https://r.jina.ai/${targetUrl}`, headers: { 'X-No-Cache': 'true' }, parse: async resp => await resp.text() },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(bustedUrl)}`, parse: async resp => (await resp.json())?.contents || '' },
+                { url: `https://corsproxy.io/?${encodeURIComponent(bustedUrl)}`, parse: async resp => await resp.text() }
               ]
             : [
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, parse: async resp => (await resp.json())?.contents || '' },
-                { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, parse: async resp => await resp.text() },
-                { url: `https://r.jina.ai/${targetUrl}`, parse: async resp => await resp.text() }
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(bustedUrl)}`, parse: async resp => (await resp.json())?.contents || '' },
+                { url: `https://corsproxy.io/?${encodeURIComponent(bustedUrl)}`, parse: async resp => await resp.text() },
+                { url: `https://r.jina.ai/${targetUrl}`, headers: { 'X-No-Cache': 'true' }, parse: async resp => await resp.text() }
               ];
 
           for (const proxy of proxies) {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 3800);
+            const timer = setTimeout(() => controller.abort(), 4500);
             try {
-              const resp = await fetch(proxy.url, { signal: controller.signal, cache: 'no-store' });
+              const resp = await fetch(proxy.url, {
+                signal: controller.signal,
+                cache: 'no-store',
+                headers: proxy.headers || {}
+              });
               clearTimeout(timer);
               if (!resp.ok) continue;
               const html = await proxy.parse(resp);
@@ -2603,7 +2730,8 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               : this.findBestProductForUrl(cleanUrl, '');
 
             const expectedHint = matchObj?.product?.prices?.[CONFIG.BASE_STORE] || null;
-            const extracted = StoreAdapters.extractFromHtml(html, cleanUrl, store, expectedHint);
+            const targetSpec = matchObj?.product?.fingerprint || null;
+            const extracted = StoreAdapters.extractFromHtml(html, cleanUrl, store, expectedHint, targetSpec);
             const finalMatch = matchObj || this.findBestProductForUrl(cleanUrl, extracted.title);
 
             if (!finalMatch?.product) {
@@ -2821,7 +2949,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               }
 
               if (boundUrl) {
-                const extracted = StoreAdapters.extractFromHtml(html, boundUrl, store, skuItem.prices[CONFIG.BASE_STORE]);
+                const extracted = StoreAdapters.extractFromHtml(html, boundUrl, store, skuItem.prices[CONFIG.BASE_STORE], skuItem.fingerprint);
                 if (extracted.price && !extracted.isOutOfStock) {
                   results.push({
                     store,
@@ -2901,17 +3029,245 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               }
 
               if (bestMatch) {
-                results.push(bestMatch);
-              } else {
-                results.push({ store, status: 'not_found', reason: '搜尋結果無同規格確認現貨' });
-              }
-            }
-          });
+            results.push(bestMatch);
+          } else {
+            results.push({ store, status: 'not_found', reason: '搜尋結果無同規格確認現貨' });
+          }
+        }
+      });
 
-          await Promise.all(workers);
-          return results;
+      await Promise.all(workers);
+      return results;
+    }
+  };
+
+  /**
+   * ============================================================================
+   * 4B. GEMINI LIVE GROUNDED SEARCH & PRICING ADVISOR ENGINE
+   * ============================================================================
+   */
+  const GeminiLiveEngine = {
+    MODEL_ID: 'gemini-3-flash-preview',
+
+    async callGeminiWithBackoff(userQuery, systemInstruction, useSearch = true) {
+      const apiKey = (state.customGeminiKey || "").trim();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${this.MODEL_ID}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
         }
       };
+
+      if (useSearch) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      const delays = [1000, 2000, 4000, 8000];
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+              await new Promise(r => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const candidate = result.candidates?.[0];
+          const text = candidate?.content?.parts?.map(p => p.text || '').join('') || '';
+
+          if (!text) {
+            throw new Error('Empty model response');
+          }
+
+          const sources = [];
+          const seenUris = new Set();
+          const gm = candidate?.groundingMetadata;
+
+          if (gm?.groundingAttributions) {
+            for (const attr of gm.groundingAttributions) {
+              const uri = attr.web?.uri;
+              const title = attr.web?.title;
+              if (uri && title && !seenUris.has(uri)) {
+                seenUris.add(uri);
+                sources.push({ uri, title });
+              }
+            }
+          }
+          if (gm?.groundingChunks) {
+            for (const chunk of gm.groundingChunks) {
+              const uri = chunk.web?.uri;
+              const title = chunk.web?.title;
+              if (uri && title && !seenUris.has(uri)) {
+                seenUris.add(uri);
+                sources.push({ uri, title });
+              }
+            }
+          }
+
+          return { text, sources };
+        } catch (err) {
+          lastError = err;
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+      }
+
+      throw lastError || new Error('Gemini API request failed');
+    },
+
+    parseJsonFromText(rawText) {
+      const fenced = rawText.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      const candidateStr = fenced ? fenced[1].trim() : rawText.trim();
+      const firstBrace = candidateStr.indexOf('{');
+      const lastBrace = candidateStr.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        return JSON.parse(candidateStr.slice(firstBrace, lastBrace + 1));
+      }
+      return JSON.parse(candidateStr);
+    },
+
+    async searchSingleProductLive(skuItem) {
+      const fp = skuItem.fingerprint || HardwareSpecParser.parse(skuItem.model);
+      const systemPrompt = `You are a strict Hong Kong PC hardware price verification engine.
+Your job is to search Google for the EXACT real-time HKD standalone in-stock selling prices for a given PC hardware SKU across 9 Hong Kong stores:
+1. "中田" (Centralfield / centralfield.com)
+2. "飛馬" (Pegasus / shop.pegasus.hk)
+3. "法奧" (Faroll / faroll.com)
+4. "2000Fun" (openshop.com.hk)
+5. "環球" (WCSL / wcslmall.com)
+6. "Jumbo" (jumbo-computer.com)
+7. "SE Computer" (secomputer.com.hk)
+8. "豐澤" (Fortress / fortress.com.hk)
+9. "未來科技" (futurecomputer.hk)
+
+MANDATORY ZERO-HALLUCINATION & ACCURACY RULES:
+- ONLY return standalone, brand-new, IN-STOCK retail prices in HKD (integer) that explicitly appear in current search snippets or live pages.
+- NEVER guess, extrapolate, or invent a price. If a store's current price is not explicitly confirmed in the search results, you MUST set "price": null.
+- NEVER use crossed-out RRP / list prices, credit-card promo prices, bundle-only prices (跟板價 / 限砌機 / 砌機組合), or backorder/out-of-stock (訂貨 / 缺貨 / 請查詢貨量) items.
+- STRICT VARIANT ISOLATION:
+  * CPU: BOX (盒裝) must NEVER match TRAY (散裝). Preserve K/KF/F/X/X3D/X3D2/Plus/PRO suffixes.
+  * GPU/RAM/SSD/Router: Preserve exact capacity (8GB vs 16GB, 32GB vs 64GB, 1TB vs 2TB), Ti/Super/XT suffixes, RGB vs non-RGB, CL timing (C28 vs C30 vs C36), and pack count (2件裝 vs 3件裝).
+
+Return ONLY a valid JSON block in this exact format:
+\`\`\`json
+{
+  "stores": {
+    "中田": { "price": 1234, "matchedTitle": "Exact title on store page", "inStock": true, "note": "brief note" },
+    "飛馬": { "price": null, "matchedTitle": "", "inStock": false, "note": "搜尋結果未見現貨報價" }
+  }
+}
+\`\`\``;
+
+      // Do NOT pass stale historical price into prompt to prevent anchoring bias!
+      const userQuery = [
+        `請上網搜尋以下香港行貨型號在「中田 (centralfield.com)」及 8 大香港競爭對手網店的今日最新單買現貨價（HKD）：`,
+        `- 類別：${skuItem.category}`,
+        `- 完整型號：${skuItem.model}`,
+        fp.mpn ? `- 原廠料號 MPN：${fp.mpn}` : '',
+        fp.packType ? `- 包裝要求：必須為 ${fp.packType} (${fp.packType === 'BOX' ? '盒裝' : '散裝'})` : '',
+        fp.capacity ? `- 容量要求：${fp.capacity}` : '',
+        fp.kitCount ? `- 套裝數量：${fp.kitCount}` : '',
+        fp.clTiming ? `- 時序要求：${fp.clTiming}` : ''
+      ].filter(Boolean).join('\n');
+
+      const { text, sources } = await this.callGeminiWithBackoff(userQuery, systemPrompt, true);
+      const parsed = this.parseJsonFromText(text);
+      const storeMap = parsed?.stores || {};
+
+      const verifiedResults = [];
+      for (const store of CONFIG.ALL_STORES) {
+        const entry = storeMap[store];
+        if (!entry || entry.price === null || entry.price === undefined) {
+          verifiedResults.push({ store, status: 'not_found', reason: entry?.note || 'Google 搜尋未確認現貨' });
+          continue;
+        }
+        const numPrice = Utils.parsePriceToken(entry.price);
+        if (!numPrice || entry.inStock === false) {
+          verifiedResults.push({ store, status: 'not_found', reason: entry?.note || '標示缺貨或無效價格' });
+          continue;
+        }
+
+        const candTitle = entry.matchedTitle || skuItem.model;
+        const specCheck = SpecGuard.verifyMatch(skuItem, candTitle, '');
+        if (!specCheck.matched) {
+          verifiedResults.push({
+            store,
+            status: 'blocked',
+            price: numPrice,
+            matchedTitle: candTitle,
+            reason: `SpecGuard 攔截：${specCheck.reason}`
+          });
+          continue;
+        }
+
+        const guard = PriceIntegrityGuard.validate(skuItem, store, numPrice);
+        if (!guard.safe) {
+          DataStore.enqueueQuarantine({
+            productId: skuItem.id,
+            model: skuItem.model,
+            store,
+            oldPrice: skuItem.prices[store],
+            candidatePrice: numPrice,
+            reason: `Gemini 實時搜價 • ${specCheck.reason}`,
+            warning: guard.warning,
+            sourceText: candTitle
+          });
+          verifiedResults.push({
+            store,
+            status: 'quarantined',
+            price: numPrice,
+            matchedTitle: candTitle,
+            reason: '波動過大，已自動送入隔離審核區'
+          });
+          continue;
+        }
+
+        verifiedResults.push({
+          store,
+          status: 'found',
+          price: numPrice,
+          matchedTitle: candTitle,
+          reason: `Gemini 實時核實 • ${specCheck.reason}`
+        });
+      }
+
+      return { verifiedResults, sources };
+    },
+
+    async generatePricingAdvice(userQuestion) {
+      const items = PricingEngine.getFilteredAndSorted();
+      const baseWins = items.filter(i => i.isBaseLowest).length;
+      const undercuts = items.filter(i => i.diff > 0).slice(0, 18);
+      const basketItems = state.products.filter(p => state.basketIds.has(p.id)).map(p => PricingEngine.evaluate(p));
+
+      const contextLines = [
+        `當前比價系統狀態（${state.lastUpdated}）：`,
+        `- 篩選範圍：類別=${state.selectedCategory}，共 ${items.length} 項同型號現貨，中田最低/同價勝率 ${items.length > 0 ? Math.round((baseWins / items.length) * 100) : 0}% (${baseWins}/${items.length})。`,
+        `- 選定對比對手：${state.activeCompetitors.join('、')}`,
+        undercuts.length > 0 ? `- 對手平過中田的主要項目（前 ${undercuts.length} 項）：` : '- 目前篩選範圍內中田全數保持最低價或同價。',
+        ...undercuts.map((u, idx) => `  ${idx + 1}. [${u.category}] ${u.model}｜中田 $${u.basePrice} vs ${u.lowestStores.join('/')} $${u.minPrice} (差額 $${u.diff}, -${u.diffPct.toFixed(1)}%)`),
+        basketItems.length > 0 ? `- 用戶已選比價籃（${basketItems.length} 項）：` + basketItems.map(b => `${b.model} (中田$${b.basePrice}/最低$${b.minPrice})`).join('；') : ''
+      ].filter(Boolean).join('\n');
+
+      const systemPrompt = `你是香港資深電腦硬件零售定價與採購分析師，專責協助「中田電腦 Centralfield」分析競爭對手（飛馬、法奧、2000Fun、環球、Jumbo、SE Computer、豐澤）現貨報價。
+請以精煉、專業、條理分明的繁體中文（香港用語）回答。如問題涉及查詢最新街價或行情，請善用 Google Search 核實並標明資料來源。`;
+
+      return await this.callGeminiWithBackoff(`${contextLines}\n\n用戶問題：${userQuestion}`, systemPrompt, true);
+    }
+  };
 
       const UniversalPageParser = {
         detectStoreFromText(rawText, selectedStore) {
@@ -3365,12 +3721,13 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
         basketIds: new Set(),
         currentPage: 1,
         pageSize: 100,
-        lastUpdated: '2026-11-22 02:01 (HKT)',
+        lastUpdated: '2026-12-01 21:30 (HKT)',
         selectedDetailId: null,
         modifiedCount: 0,
         lastSyncChangedIds: new Set(),
         lastSyncLogs: [],
         remoteFeedUrl: '',
+        customGeminiKey: '',
         pageParseCandidates: [],
         quarantineItems: [],
         undoStack: [],
@@ -3466,6 +3823,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
                 }
                 if (parsed.lastUpdated) state.lastUpdated = parsed.lastUpdated;
                 if (parsed.remoteFeedUrl) state.remoteFeedUrl = parsed.remoteFeedUrl;
+                if (parsed.customGeminiKey) state.customGeminiKey = parsed.customGeminiKey;
                 if (parsed.coverageNote) state.coverageNote = parsed.coverageNote;
                 if (Array.isArray(parsed.quarantineItems)) state.quarantineItems = parsed.quarantineItems;
                 if (typeof parsed.excludeOutliers === 'boolean') state.excludeOutliers = parsed.excludeOutliers;
@@ -3488,6 +3846,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               products: state.products,
               lastUpdated: state.lastUpdated,
               remoteFeedUrl: state.remoteFeedUrl,
+              customGeminiKey: state.customGeminiKey,
               coverageNote: state.coverageNote,
               quarantineItems: state.quarantineItems,
               excludeOutliers: state.excludeOutliers,
@@ -4598,7 +4957,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
                 : '';
               const baseUrl = item.storeUrls?.[CONFIG.BASE_STORE] || CONFIG.STORE_SEARCH_URLS['中田'](Utils.buildSearchQueryForItem(item));
               const baseUrlBadge = `<a href="${Utils.escapeHtml(baseUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="${item.storeUrls?.[CONFIG.BASE_STORE] ? '開啟已綁定的中田官網商品頁' : '前往中田官網搜尋此型號'}" class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 mr-1">中田官網↗</a>`;
-              const live9Btn = `<button type="button" data-action="quick-search-row" data-id="${item.id}" title="開啟詳情並即時搜尋全店實價" class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">🔍 搜全店</button>`;
+              const live9Btn = `<button type="button" data-action="ai-search-row" data-id="${item.id}" title="調用 Gemini + Google Search 實時核對此型號 9 店價格" class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100">🤖 AI搜9店</button>`;
               const origBase = item.originalPrices?.[CONFIG.BASE_STORE] ?? item.basePrice;
               const baseDelta = (item.basePrice !== null && origBase !== null && item.basePrice !== origBase) ? (item.basePrice - origBase) : 0;
               const baseDeltaHtml = baseDelta !== 0
@@ -4883,11 +5242,16 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
           `;
         },
 
-        openDetailModal(productId, autoSearch = false) {
+        openDetailModal(productId, autoSearchMode = false) {
           const item = state.products.find(p => p.id === productId);
           if (!item) return;
           state.selectedDetailId = productId;
           state.modalLiveSearchResults = {};
+          const aiBox = document.getElementById('modalAiGroundingBox');
+          if (aiBox) {
+            aiBox.classList.add('hidden');
+            aiBox.innerHTML = '';
+          }
           const evaluated = PricingEngine.evaluate(item);
 
           document.getElementById('modalCategoryBadge').textContent = item.category;
@@ -5033,8 +5397,207 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
           }
 
           document.getElementById('detailModal').classList.remove('hidden');
-          if (autoSearch) {
+          if (autoSearchMode === 'gemini') {
+            this.runModalGeminiSearch();
+          } else if (autoSearchMode === true) {
             this.runModalAllStoresSearch();
+          }
+        },
+
+        async runModalGeminiSearch() {
+          if (!state.selectedDetailId) return;
+          const item = state.products.find(p => p.id === state.selectedDetailId);
+          if (!item) return;
+
+          const btn = document.getElementById('modalGeminiSearchBtn');
+          const aiBox = document.getElementById('modalAiGroundingBox');
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ Gemini 正在全網搜尋核價...</span>';
+          }
+          if (aiBox) {
+            aiBox.classList.remove('hidden');
+            aiBox.innerHTML = '<div class="flex items-center gap-2 font-bold text-violet-900"><span class="w-2 h-2 rounded-full bg-violet-600 animate-ping"></span><span>正在調用 Gemini 3 Flash + Google Search 核對中田及 8 大對手最新現貨價...</span></div>';
+          }
+
+          try {
+            const { verifiedResults, sources } = await GeminiLiveEngine.searchSingleProductLive(item);
+            let foundCount = 0;
+
+            for (const res of verifiedResults) {
+              const badgeEl = document.getElementById(`modalLiveBadge-${res.store.replace(/\s+/g, '_')}`);
+              const pInp = document.querySelector(`#modalStoresList input[data-store-input="${res.store}"]`);
+              if (res.status === 'found' && res.price) {
+                foundCount++;
+                if (pInp) pInp.value = res.price;
+                if (badgeEl) {
+                  badgeEl.className = 'text-[11px] px-2 py-1 rounded bg-violet-50 border border-violet-200 text-violet-900 font-medium';
+                  badgeEl.textContent = `🤖 AI 核實：HK$${Utils.formatHKD(res.price)}｜${res.matchedTitle ? res.matchedTitle.slice(0, 42) : ''} (${res.reason})`;
+                  badgeEl.classList.remove('hidden');
+                }
+              } else if (res.status === 'blocked' || res.status === 'quarantined') {
+                if (badgeEl) {
+                  badgeEl.className = 'text-[11px] px-2 py-1 rounded bg-rose-50 border border-rose-200 text-rose-800 font-medium';
+                  badgeEl.textContent = `🛡️ ${res.reason}`;
+                  badgeEl.classList.remove('hidden');
+                }
+              } else if (badgeEl) {
+                badgeEl.className = 'text-[11px] px-2 py-1 rounded bg-slate-50 border border-slate-200 text-slate-500';
+                badgeEl.textContent = `— ${res.reason}`;
+                badgeEl.classList.remove('hidden');
+              }
+            }
+
+            if (aiBox) {
+              const sourcesHtml = sources.length > 0
+                ? `<div class="pt-1.5 border-t border-violet-200/70 flex flex-wrap items-center gap-1.5"><span class="font-bold text-violet-950">Google Search 核實來源：</span>` +
+                  sources.slice(0, 5).map(s => `<a href="${Utils.escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-white border border-violet-200 text-violet-700 hover:underline truncate max-w-[220px]">${Utils.escapeHtml(s.title)}↗</a>`).join('') +
+                  `</div>`
+                : '';
+              aiBox.innerHTML = `
+                <div class="font-bold text-violet-950">✅ Gemini 聯網核價完成：共通過規格驗證並填入 ${foundCount} 間店舖最新實價（請按下方「儲存全店價格修訂」生效）</div>
+                ${sourcesHtml}
+              `;
+            }
+            Utils.showToast(`Gemini 聯網核價完成！共核實 ${foundCount} 間店舖現貨價`);
+          } catch (err) {
+            if (aiBox) {
+              aiBox.innerHTML = `<div class="text-rose-700 font-bold">⚠️ Gemini 聯網搜尋暫時未能完成（${Utils.escapeHtml(err.message)}），請稍後重試或使用「⚡ 書籤/沙盒」貼上網頁同步。</div>`;
+            }
+            Utils.showToast('Gemini 聯網搜尋失敗，請稍後重試', 'error');
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<span>🤖 Gemini 實時搜 9 店</span>';
+            }
+          }
+        },
+
+        async runBatchGeminiSearch(targetItems) {
+          if (!targetItems || targetItems.length === 0) {
+            Utils.showToast('目前沒有可核價的項目', 'error');
+            return;
+          }
+
+          this.openAiAdvisorModal();
+          const progressBox = document.getElementById('aiBatchProgressBox');
+          const progressText = document.getElementById('aiBatchProgressText');
+          const progressCount = document.getElementById('aiBatchProgressCount');
+          const progressBar = document.getElementById('aiBatchProgressBar');
+          const logStream = document.getElementById('aiBatchLogStream');
+          const topBtn = document.getElementById('aiBatchTop6Btn');
+
+          if (topBtn) {
+            topBtn.disabled = true;
+            topBtn.innerHTML = '<span>⏳ AI 核價進行中...</span>';
+          }
+          if (progressBox) progressBox.classList.remove('hidden');
+          if (logStream) logStream.innerHTML = '';
+
+          DataStore.pushUndoSnapshot();
+          let totalStoreUpdates = 0;
+          const nowStr = Utils.getNowHKT();
+
+          for (let i = 0; i < targetItems.length; i++) {
+            const sku = targetItems[i];
+            const target = state.products.find(p => p.id === sku.id);
+            if (!target) continue;
+
+            if (progressText) progressText.textContent = `正在搜尋：${target.model.slice(0, 38)}...`;
+            if (progressCount) progressCount.textContent = `${i + 1} / ${targetItems.length}`;
+            if (progressBar) progressBar.style.width = `${Math.round(((i + 1) / targetItems.length) * 100)}%`;
+
+            try {
+              const { verifiedResults } = await GeminiLiveEngine.searchSingleProductLive(target);
+              let itemChanges = 0;
+              for (const r of verifiedResults) {
+                if (r.status === 'found' && r.price && target.prices[r.store] !== r.price) {
+                  const oldVal = target.prices[r.store];
+                  target.prices[r.store] = r.price;
+                  target.isModified = CONFIG.ALL_STORES.some(s => target.prices[s] !== target.originalPrices[s]);
+                  state.lastSyncChangedIds.add(target.id);
+                  state.lastSyncLogs.unshift({ id: target.id, model: target.model, store: r.store, oldVal, newVal: r.price, time: nowStr });
+                  totalStoreUpdates++;
+                  itemChanges++;
+                }
+              }
+              if (logStream) {
+                const line = document.createElement('div');
+                line.textContent = `✓ [${target.category}] ${target.model.slice(0, 34)} → 更新 ${itemChanges} 間店舖價格`;
+                logStream.prepend(line);
+              }
+            } catch (err) {
+              if (logStream) {
+                const line = document.createElement('div');
+                line.className = 'text-rose-300';
+                line.textContent = `✕ [${target.category}] ${target.model.slice(0, 34)} → 查詢失敗 (${err.message})`;
+                logStream.prepend(line);
+              }
+            }
+          }
+
+          state.lastSyncLogs = state.lastSyncLogs.slice(0, 60);
+          state.lastUpdated = nowStr;
+          DataStore.saveToStorage();
+          this.renderAll();
+
+          if (progressText) progressText.textContent = `✅ 批量 AI 聯網核價完成！共更新 ${totalStoreUpdates} 個店舖最新實價`;
+          if (topBtn) {
+            topBtn.disabled = false;
+            topBtn.innerHTML = '<span>🤖 AI 核價本頁前6項</span>';
+          }
+          Utils.showToast(`Gemini 批量核價完成！共更新 ${totalStoreUpdates} 項最新現貨價`);
+        },
+
+        openAiAdvisorModal() {
+          document.getElementById('aiAdvisorModal').classList.remove('hidden');
+        },
+
+        closeAiAdvisorModal() {
+          document.getElementById('aiAdvisorModal').classList.add('hidden');
+        },
+
+        async runAiAdvisorQuery() {
+          const promptInput = document.getElementById('aiAdvisorPromptInput');
+          const resBox = document.getElementById('aiAdvisorResponseBox');
+          const btn = document.getElementById('runAiAdvisorBtn');
+          const q = promptInput?.value.trim() || '';
+          if (!q) {
+            Utils.showToast('請先輸入想詢問 Gemini 的問題', 'error');
+            return;
+          }
+
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = '分析中...';
+          }
+          if (resBox) {
+            resBox.classList.remove('hidden');
+            resBox.innerHTML = '<div class="flex items-center gap-2 font-bold text-violet-800"><span class="w-2 h-2 rounded-full bg-violet-600 animate-ping"></span><span>Gemini 正在結合當前比價表與 Google 實時搜尋進行分析...</span></div>';
+          }
+
+          try {
+            const { text, sources } = await GeminiLiveEngine.generatePricingAdvice(q);
+            const formattedHtml = Utils.escapeHtml(text)
+              .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+              .replace(/\n/g, '<br>');
+            const sourcesHtml = sources.length > 0
+              ? `<div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-600">參考來源：</span>` +
+                sources.slice(0, 5).map(s => `<a href="${Utils.escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-blue-600 hover:underline truncate max-w-[220px]">${Utils.escapeHtml(s.title)}↗</a>`).join('') +
+                `</div>`
+              : '';
+            if (resBox) {
+              resBox.innerHTML = `<div class="space-y-2">${formattedHtml}</div>${sourcesHtml}`;
+            }
+          } catch (err) {
+            if (resBox) {
+              resBox.innerHTML = `<div class="text-rose-700 font-bold">⚠️ 分析請求失敗：${Utils.escapeHtml(err.message)}</div>`;
+            }
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = '發送給 Gemini';
+            }
           }
         },
 
@@ -5140,6 +5703,8 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
           document.getElementById('webSyncModal').classList.remove('hidden');
           const urlInp = document.getElementById('remoteFeedUrlInput');
           if (urlInp) urlInp.value = state.remoteFeedUrl || '';
+          const keyInp = document.getElementById('customGeminiKeyInput');
+          if (keyInp) keyInp.value = state.customGeminiKey || '';
           const boundCount = state.products.reduce((acc, p) => acc + (p.storeUrls ? Object.keys(p.storeUrls).length : 0), 0);
           const countEl = document.getElementById('boundUrlsCountText');
           if (countEl) countEl.textContent = String(boundCount);
@@ -5432,6 +5997,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               if (id === 'batchMatchModal') this.closeBatchMatchModal();
               if (id === 'deliveryModal') this.closeDeliveryModal();
               if (id === 'quarantineModal') this.closeQuarantineModal();
+              if (id === 'aiAdvisorModal') this.closeAiAdvisorModal();
               return;
             }
 
@@ -5441,6 +6007,44 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               const action = actionEl.dataset.action;
 
               switch (action) {
+                case 'ai-search-row':
+                  this.openDetailModal(actionEl.dataset.id, 'gemini');
+                  break;
+                case 'ai-search-modal':
+                  this.runModalGeminiSearch();
+                  break;
+                case 'ai-batch-top6': {
+                  if (state.selectedCategory === 'BUILDS') {
+                    Utils.showToast('請先切換至散件分類分頁再執行 AI 核價', 'error');
+                    return;
+                  }
+                  const top6 = PricingEngine.getFilteredAndSorted().slice(0, 6);
+                  this.runBatchGeminiSearch(top6);
+                  break;
+                }
+                case 'ai-batch-basket': {
+                  const selected = state.products.filter(p => state.basketIds.has(p.id)).slice(0, 8);
+                  if (selected.length === 0) {
+                    Utils.showToast('比價籃目前為空，請先在表格左側勾選型號', 'error');
+                    return;
+                  }
+                  this.runBatchGeminiSearch(selected);
+                  break;
+                }
+                case 'open-ai-advisor':
+                  this.openAiAdvisorModal();
+                  break;
+                case 'close-ai-advisor':
+                  this.closeAiAdvisorModal();
+                  break;
+                case 'set-ai-prompt': {
+                  const inp = document.getElementById('aiAdvisorPromptInput');
+                  if (inp) inp.value = actionEl.dataset.prompt || '';
+                  break;
+                }
+                case 'run-ai-advisor':
+                  this.runAiAdvisorQuery();
+                  break;
                 case 'toggle-fast-edit':
                   state.fastEditMode = !state.fastEditMode;
                   this.updateTopBadges();
@@ -5593,13 +6197,22 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
                       if (candidates.length > 0) {
                         UniversalPageParser.applyParsedPreview();
                       } else {
-                        Utils.showToast('已將剪貼簿文字填入校準器，請檢查格式');
+                        Utils.showToast('已將剪貼簿文字填入校準器，請檢查店舖與格式');
                       }
                     }).catch(() => {
                       Utils.showToast('瀏覽器權限限制無法自動讀取剪貼簿，請直接按 Ctrl+V 貼上', 'error');
                     });
+                  } else {
+                    Utils.showToast('請直接按 Ctrl+V 貼上網頁內容', 'error');
                   }
                   break;
+                case 'save-gemini-key': {
+                  const k = document.getElementById('customGeminiKeyInput')?.value.trim() || '';
+                  state.customGeminiKey = k;
+                  DataStore.saveToStorage();
+                  Utils.showToast(k ? '已儲存自訂 Gemini API 金鑰！' : '已清除自訂 API 金鑰，將使用預設環境通道');
+                  break;
+                }
                 case 'save-remote-url': {
                   const url = document.getElementById('remoteFeedUrlInput')?.value.trim() || '';
                   state.remoteFeedUrl = url;
@@ -6229,6 +6842,7 @@ ASUS XG-C100C V2 10GBase-T PCIe 3.0 10G 有線網絡卡|680|669|—|675|699|650|
               this.closeBatchMatchModal();
               this.closeDeliveryModal();
               this.closeQuarantineModal();
+              this.closeAiAdvisorModal();
             }
           });
         }
