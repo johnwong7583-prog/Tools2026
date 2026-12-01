@@ -60,7 +60,7 @@
             💾 自動保存已就緒
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">正背面獨立字體 · 18款主題 · 材質模擬 · FPS 2×2cm 收款碼 · Apple Wallet · 印刷級 PDF</p>
+        <p class="text-[11px] text-slate-400 hidden sm:block">正背面獨立字體 · 24款主題(含聖誕新年限定) · 材質模擬 · FPS 2×2cm 收款碼 · Apple Wallet · 印刷級 PDF</p>
       </div>
     </div>
 
@@ -147,6 +147,14 @@
           <optgroup label="🏛️ 經典企業與商務系列 (Classic Enterprise)">
             <option value="tpl_classic_cf">10. 【中田經典紅白】實體卡紅白雙欄 + 背面客群分類雙區版</option>
             <option value="tpl_classic_directory">11. 【門市全分店名錄卡】經典紅白正面 + 背面高登/黃金全分店雙欄名錄</option>
+          </optgroup>
+          <optgroup label="🎄 聖誕及新年節慶限定系列 (Christmas & New Year)">
+            <option value="tpl_xmas_pine">12. 【聖誕松林墨綠金】尊貴墨綠底 + 鎏金雪花結晶 + 聖誕雙語祝福</option>
+            <option value="tpl_xmas_snow">13. 【冰雪銀白聖誕夜】冰川銀白底 + 晶瑩雪花幾何 + 節日問候背面</option>
+            <option value="tpl_xmas_crimson">14. 【聖誕經典紅金卡】暖白配聖誕紅金 + 背面雙語節慶賀卡</option>
+            <option value="tpl_cny_red_gold">15. 【農曆新年御品紅金】宮廷正紅底 + 燙金窗花角飾 + 恭賀新禧背面</option>
+            <option value="tpl_cny_ivory_gold">16. 【新春暖白鎏金祥雲】典雅宣紙白 + 紅金中式邊框 + 賀年雙語版</option>
+            <option value="tpl_ny_gala">17. 【璀璨跨年黑金盛典】曜石黑底 + 香檳金星芒煙火 + 元旦賀卡背面</option>
           </optgroup>
         </select>
       </div>
@@ -373,12 +381,14 @@ Kowloon, Hong Kong</textarea>
             <option value="preset_bilingual">方案 E：中英雙語國際化採購方案版 (Bilingual Corporate)</option>
             <option value="preset_ai_b2b">方案 F：AI 算力基建與企業專案雙欄矩陣版 (2-Column Grid)</option>
             <option value="preset_watermark">方案 G：尊尚品牌浮水印 + 核心業務精簡版</option>
+            <option value="preset_xmas">方案 H：🎄 聖誕及新年雙語祝福 (Merry Christmas & Happy New Year)</option>
+            <option value="preset_cny">方案 I：🧧 農曆新年恭賀新禧 (恭祝生意興隆・萬事勝意)</option>
           </select>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-slate-300 font-medium mb-1">背面視覺版型 (14選1)</label>
+            <label class="block text-xs text-slate-300 font-medium mb-1">背面視覺版型 (17選1)</label>
             <select id="backLayout" onchange="onBackLayoutChange()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
               <optgroup label="經典與實用業務版型">
                 <option value="segmented_groups" selected>1. 客群分類雙區版 (頂線分隔)</option>
@@ -397,6 +407,11 @@ Kowloon, Hong Kong</textarea>
                 <option value="modern_white_bento">12. 現代極簡 Bento 資訊卡版</option>
                 <option value="hud_tech_spec">13. 高階硬件規格銘牌版 (HUD 螺絲框)</option>
                 <option value="minimal_arch_line">14. 建築級黃金比例極簡線條版</option>
+              </optgroup>
+              <optgroup label="🎄 聖誕及新年節慶背面">
+                <option value="xmas_greeting_card">15. 聖誕佳節祝福與雪花框 (Xmas Card)</option>
+                <option value="cny_festive_card">16. 新春賀年鎏金窗花版 (CNY Festive)</option>
+                <option value="ny_gala_spark">17. 跨年盛典星芒賀卡版 (New Year Gala)</option>
               </optgroup>
             </select>
           </div>
@@ -444,10 +459,18 @@ Kowloon, Hong Kong</textarea>
         <!-- 背面主題配色 -->
         <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-2.5">
           <div>
-            <label class="block text-xs text-emerald-300 font-medium mb-1">🎨 背面主題配色 (與正面共享相同 18 款主題)</label>
+            <label class="block text-xs text-emerald-300 font-medium mb-1">🎨 背面主題配色 (與正面共享相同 24 款主題)</label>
             <select id="backThemePreset" onchange="applyBackPreset()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none">
               <option value="sync" selected>🔗 與正面主題顏色完全一致 (自動同步)</option>
               <option value="invert_accent">🔄 反轉：使用正面強調色作為滿版底色</option>
+              <optgroup label="🎄 聖誕及新年節慶系列 (Christmas & New Year)">
+                <option value="xmas_pine_emerald">聖誕松林墨綠金 (Nordic Pine & Gold)</option>
+                <option value="xmas_frost_silver">冰雪銀白聖誕夜 (Winter Frost & Silver)</option>
+                <option value="xmas_crimson_gold">聖誕經典紅金 (Christmas Crimson & Gold)</option>
+                <option value="cny_imperial_red">農曆新年御品紅金 (CNY Imperial Red)</option>
+                <option value="cny_porcelain_gold">新春暖白鎏金祥雲 (Festive Ivory & Gold)</option>
+                <option value="ny_midnight_gala">璀璨跨年黑金盛典 (New Year Midnight Gala)</option>
+              </optgroup>
               <optgroup label="🤍 現代白色系列 (Modern White)">
                 <option value="white_minimal_tech">純白極簡科技 (Pure White & Slate)</option>
                 <option value="white_ai_silver">皓白銀灰 AI 實驗室 (Arctic White AI)</option>
@@ -756,8 +779,16 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs text-slate-300 font-medium mb-1">正面主題風格 (18選1)</label>
+              <label class="block text-xs text-slate-300 font-medium mb-1">正面主題風格 (24選1)</label>
               <select id="brandPreset" onchange="applyPreset()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
+                <optgroup label="🎄 聖誕及新年節慶系列 (Christmas & New Year)">
+                  <option value="xmas_pine_emerald">🎄 聖誕松林墨綠金 (Nordic Pine & Gold)</option>
+                  <option value="xmas_frost_silver">❄️ 冰雪銀白聖誕夜 (Winter Frost & Silver)</option>
+                  <option value="xmas_crimson_gold">🎅 聖誕經典紅金 (Christmas Crimson & Gold)</option>
+                  <option value="cny_imperial_red">🧧 農曆新年御品紅金 (CNY Imperial Red)</option>
+                  <option value="cny_porcelain_gold">🏮 新春暖白鎏金祥雲 (Festive Ivory & Gold)</option>
+                  <option value="ny_midnight_gala">🥂 璀璨跨年黑金盛典 (New Year Midnight Gala)</option>
+                </optgroup>
                 <optgroup label="🤍 現代白色系列 (Modern White)">
                   <option value="white_minimal_tech">1. 純白極簡科技 (Pure White & Slate)</option>
                   <option value="white_ai_silver">2. 皓白銀灰 AI 實驗室 (Arctic White AI)</option>
@@ -785,8 +816,13 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
               </select>
             </div>
             <div>
-              <label class="block text-xs text-slate-300 font-medium mb-1">正面幾何與科技構圖 (12選1)</label>
+              <label class="block text-xs text-slate-300 font-medium mb-1">正面幾何與節慶構圖 (15選1)</label>
               <select id="layoutStyle" onchange="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
+                <optgroup label="🎄 聖誕及新年節慶構圖">
+                  <option value="xmas_snowflake_gold">🎄 聖誕雪花與鎏金邊框 (Snowflakes & Gold)</option>
+                  <option value="cny_auspicious_frame">🏮 新春祥雲窗花與紅金角飾 (CNY Lattice)</option>
+                  <option value="ny_firework_spark">🥂 跨年璀璨星芒與流光線 (New Year Sparks)</option>
+                </optgroup>
                 <optgroup label="✨ 現代白 & AI 科技質感構圖">
                   <option value="bento_box_grid">1. 現代 Bento 模組化微邊框 (Bento UI)</option>
                   <option value="ai_neural_nodes">2. AI 神經網絡拓撲節點 (Neural Nodes)</option>
@@ -1295,6 +1331,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <option value="dark_pro">🖤 尊尚曜石深黑 (#11141C)</option>
                 <option value="clean_white">🤍 純淨極簡皓白 (#FFFFFF)</option>
                 <option value="cyber_mesh">🌌 深空科技網格漸層 (#070B19)</option>
+                <option value="xmas_pine">🎄 聖誕松林墨綠金 (#0B241B)</option>
+                <option value="cny_red_gold">🧧 農曆新年御品紅金 (#7F1D1D)</option>
               </select>
             </div>
             <div>
@@ -1441,6 +1479,13 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     };
 
     const BRAND_PRESETS = {
+      xmas_pine_emerald:  { bg: '#0B241B', accent: '#EAB308', text: '#F8FAFC', layout: 'xmas_snowflake_gold' },
+      xmas_frost_silver:  { bg: '#F0F7FF', accent: '#0369A1', text: '#0F172A', layout: 'xmas_snowflake_gold' },
+      xmas_crimson_gold:  { bg: '#FFFBF7', accent: '#B91C1C', text: '#1C1917', layout: 'xmas_snowflake_gold' },
+      cny_imperial_red:   { bg: '#7F1D1D', accent: '#FACC15', text: '#FEFCE8', layout: 'cny_auspicious_frame' },
+      cny_porcelain_gold: { bg: '#FFFDF7', accent: '#C81E1E', text: '#292524', layout: 'cny_auspicious_frame' },
+      ny_midnight_gala:   { bg: '#09090B', accent: '#F59E0B', text: '#FAFAFA', layout: 'ny_firework_spark' },
+
       white_minimal_tech: { bg: '#FFFFFF', accent: '#0F172A', text: '#334155', layout: 'minimal_corner_accents' },
       white_ai_silver:    { bg: '#F8FAFC', accent: '#2563EB', text: '#0F172A', layout: 'ai_neural_nodes' },
       white_pearl_red:    { bg: '#FCFCFD', accent: '#991B1B', text: '#18181B', layout: 'minimal_corner_accents' },
@@ -1465,6 +1510,13 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     };
 
     const MASTER_TEMPLATES = {
+      tpl_xmas_pine: { frontPreset: 'xmas_pine_emerald', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
+      tpl_xmas_snow: { frontPreset: 'xmas_frost_silver', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'ai_tech_modern' },
+      tpl_xmas_crimson: { frontPreset: 'xmas_crimson_gold', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'classic_cf' },
+      tpl_cny_red_gold: { frontPreset: 'cny_imperial_red', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'luxe_serif' },
+      tpl_cny_ivory_gold: { frontPreset: 'cny_porcelain_gold', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'humanist_kai' },
+      tpl_ny_gala: { frontPreset: 'ny_midnight_gala', layout: 'ny_firework_spark', backTheme: 'sync', backLayout: 'ny_gala_spark', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
+
       tpl_white_bento: { frontPreset: 'white_architect', layout: 'bento_box_grid', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
       tpl_white_ai_lab: { frontPreset: 'white_ai_silver', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'ai_circuit_core', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
       tpl_white_crimson_corner: { frontPreset: 'white_pearl_red', layout: 'minimal_corner_accents', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img3', fontPreset: 'classic_cf' },
@@ -1523,7 +1575,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ai_circuit_core:    { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'AI 核心標題/Logo', centered: false }, backTagline: { x: 82,  y: 195, w: 720, h: 260, label: 'AI 業務範疇內容', centered: false },  backQr: { x: 845, y: 425, w: 130, h: 130, label: '背面 QR Code' },      backWeb: { x: 82,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false } },
         modern_white_bento: { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'Bento 標題/Logo', centered: false },  backTagline: { x: 82,  y: 190, w: 690, h: 265, label: 'Bento 業務模組卡', centered: false }, backQr: { x: 855, y: 225, w: 130, h: 130, label: 'Bento 掃碼區' },     backWeb: { x: 82,  y: 556, w: 360, h: 40, label: '背面網址與副標', centered: false } },
         hud_tech_spec:      { backBrand: { x: 84,  y: 78,  w: 520, h: 50,  label: '銘牌標題/Logo', centered: false },   backTagline: { x: 84,  y: 195, w: 720, h: 260, label: '銘牌業務規格', centered: false },     backQr: { x: 840, y: 415, w: 130, h: 130, label: '銘牌 QR Code' },      backWeb: { x: 84,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        minimal_arch_line:  { backBrand: { x: 531, y: 105, w: 480, h: 80,  label: '黃金比例標題/Logo', centered: true },  backTagline: { x: 531, y: 270, w: 780, h: 170, label: '黃金比例業務內容', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } }
+        minimal_arch_line:  { backBrand: { x: 531, y: 105, w: 480, h: 80,  label: '黃金比例標題/Logo', centered: true },  backTagline: { x: 531, y: 270, w: 780, h: 170, label: '黃金比例業務內容', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
+        xmas_greeting_card: { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '聖誕標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '聖誕及新年祝福語', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
+        cny_festive_card:   { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '新春標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '新春賀年祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
+        ny_gala_spark:      { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '跨年標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '跨年盛典祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } }
       };
       return JSON.parse(JSON.stringify(map[bLayout] || map.segmented_groups));
     }
@@ -2444,13 +2499,160 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     }
 
     // ==================== 11. 繪製背景幾何與 AI 科技紋理 ====================
+    function drawSnowflakeVector(ctx, cx, cy, radius, color, alpha = 0.25) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = Math.max(1.2, radius * 0.045);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -radius);
+        // 結晶分支
+        ctx.moveTo(0, -radius * 0.45);
+        ctx.lineTo(-radius * 0.22, -radius * 0.65);
+        ctx.moveTo(0, -radius * 0.45);
+        ctx.lineTo(radius * 0.22, -radius * 0.65);
+        ctx.moveTo(0, -radius * 0.72);
+        ctx.lineTo(-radius * 0.16, -radius * 0.88);
+        ctx.moveTo(0, -radius * 0.72);
+        ctx.lineTo(radius * 0.16, -radius * 0.88);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawChineseCornerLattice(ctx, W, H, color, alpha = 0.55) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      const pad = 28;
+      // 外雙框線
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad + 6, pad + 6, W - (pad + 6) * 2, H - (pad + 6) * 2);
+
+      // 四角中式回紋窗花角飾
+      const corners = [
+        { x: pad, y: pad, sx: 1, sy: 1 },
+        { x: W - pad, y: pad, sx: -1, sy: 1 },
+        { x: pad, y: H - pad, sx: 1, sy: -1 },
+        { x: W - pad, y: H - pad, sx: -1, sy: -1 }
+      ];
+      ctx.lineWidth = 2.2;
+      corners.forEach(c => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(c.sx, c.sy);
+        ctx.beginPath();
+        ctx.moveTo(0, 34); ctx.lineTo(18, 34); ctx.lineTo(18, 18);
+        ctx.lineTo(34, 18); ctx.lineTo(34, 0);
+        ctx.moveTo(10, 26); ctx.lineTo(26, 26); ctx.lineTo(26, 10);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function drawStarburstSpark(ctx, cx, cy, size, color, alpha = 0.35) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      const inner = size * 0.18;
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? size : inner;
+        const ang = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        else ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     function drawFrontTechAndWhiteEffects(ctx, W, H, data, pos, portrait) {
       const layout = data.layout;
       const bgRgb = hexToRgb(data.bg);
       const isDark = (0.299 * bgRgb.r + 0.587 * bgRgb.g + 0.114 * bgRgb.b) / 255 < 0.48;
 
       ctx.save();
-      if (layout === 'bento_box_grid') {
+      if (layout === 'xmas_snowflake_gold') {
+        const radGrad = ctx.createRadialGradient(W * 0.85, H * 0.18, 10, W * 0.85, H * 0.18, W * 0.55);
+        radGrad.addColorStop(0, data.accent + (isDark ? '28' : '16'));
+        radGrad.addColorStop(1, data.accent + '00');
+        ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
+
+        // 精緻雙層節慶金框
+        ctx.strokeStyle = data.accent + '66'; ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+        ctx.strokeStyle = data.accent + '28'; ctx.lineWidth = 1;
+        ctx.strokeRect(35, 35, W - 70, H - 70);
+
+        // 向量雪花結晶點綴
+        drawSnowflakeVector(ctx, W - 95, 92, 46, data.accent, isDark ? 0.32 : 0.22);
+        drawSnowflakeVector(ctx, W - 165, 148, 24, data.accent, isDark ? 0.24 : 0.16);
+        drawSnowflakeVector(ctx, 88, H - 78, 32, data.accent, isDark ? 0.22 : 0.14);
+
+        const divY = portrait ? pos.contacts.y - 24 : 322;
+        const lineGrad = ctx.createLinearGradient(64, divY, W - 64, divY);
+        lineGrad.addColorStop(0, data.accent);
+        lineGrad.addColorStop(0.5, data.accent + '55');
+        lineGrad.addColorStop(1, data.accent + '10');
+        ctx.fillStyle = lineGrad; ctx.fillRect(64, divY, W - 128, 2.5);
+      } else if (layout === 'cny_auspicious_frame') {
+        const radGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, W * 0.65);
+        radGrad.addColorStop(0, data.accent + (isDark ? '22' : '12'));
+        radGrad.addColorStop(1, data.accent + '00');
+        ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
+
+        drawChineseCornerLattice(ctx, W, H, data.accent, isDark ? 0.68 : 0.52);
+
+        // 右側傳統吉祥雙環紋樣
+        ctx.strokeStyle = data.accent + (isDark ? '24' : '16');
+        ctx.lineWidth = 1.6;
+        const rx = portrait ? W * 0.78 : W - 135, ry = portrait ? H * 0.22 : H * 0.48;
+        ctx.beginPath(); ctx.arc(rx, ry, 54, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(rx, ry, 42, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeRect(rx - 14, ry - 14, 28, 28);
+
+        const divY = portrait ? pos.contacts.y - 24 : 322;
+        ctx.fillStyle = data.accent + '55';
+        ctx.fillRect(64, divY, W - 128, 2);
+      } else if (layout === 'ny_firework_spark') {
+        const radGrad = ctx.createRadialGradient(W * 0.82, H * 0.24, 15, W * 0.82, H * 0.24, W * 0.52);
+        radGrad.addColorStop(0, data.accent + (isDark ? '30' : '1A'));
+        radGrad.addColorStop(1, data.accent + '00');
+        ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
+
+        // 璀璨星芒與流光線條
+        drawStarburstSpark(ctx, W - 110, 95, 28, data.accent, 0.55);
+        drawStarburstSpark(ctx, W - 175, 140, 14, data.accent, 0.42);
+        drawStarburstSpark(ctx, W - 75, 165, 11, data.accent, 0.38);
+        drawStarburstSpark(ctx, 90, H - 72, 16, data.accent, 0.30);
+
+        // 香檳金微光點陣
+        ctx.fillStyle = data.accent;
+        for (let i = 0; i < 24; i++) {
+          ctx.globalAlpha = 0.15 + (i % 4) * 0.08;
+          const sx = W - 260 + ((i * 37) % 220);
+          const sy = 40 + ((i * 29) % 180);
+          ctx.beginPath(); ctx.arc(sx, sy, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        const divY = portrait ? pos.contacts.y - 24 : 322;
+        const lineGrad = ctx.createLinearGradient(64, divY, W - 64, divY);
+        lineGrad.addColorStop(0, data.accent);
+        lineGrad.addColorStop(0.6, data.accent + '44');
+        lineGrad.addColorStop(1, data.accent + '05');
+        ctx.fillStyle = lineGrad; ctx.fillRect(64, divY, W - 128, 2.5);
+      } else if (layout === 'bento_box_grid') {
         const cardFill = isDark ? 'rgba(255, 255, 255, 0.035)' : 'rgba(15, 23, 42, 0.024)';
         const borderCol = isDark ? data.accent + '38' : 'rgba(15, 23, 42, 0.09)';
         ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.045)';
@@ -3336,6 +3538,27 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.strokeStyle = backTextColor + '22'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(48, 185); ctx.lineTo(W - 48, 185); ctx.moveTo(48, H - 105); ctx.lineTo(W - 48, H - 105); ctx.stroke();
         ctx.fillStyle = backBrandColor; ctx.fillRect(W / 2 - 45, 183.5, 90, 4);
+      } else if (data.backLayout === 'xmas_greeting_card') {
+        ctx.strokeStyle = backBrandColor + '66'; ctx.lineWidth = 2;
+        ctx.strokeRect(30, 30, W - 60, H - 60);
+        ctx.strokeStyle = backBrandColor + '28'; ctx.lineWidth = 1;
+        ctx.strokeRect(37, 37, W - 74, H - 74);
+        drawSnowflakeVector(ctx, 88, 88, 38, backBrandColor, isDark ? 0.30 : 0.20);
+        drawSnowflakeVector(ctx, W - 88, 88, 38, backBrandColor, isDark ? 0.30 : 0.20);
+        drawSnowflakeVector(ctx, 88, H - 88, 30, backBrandColor, isDark ? 0.24 : 0.16);
+        drawBackDividerLine(80, bPos.backBrand.y + data.sizeBackLogo + 24, W - 160);
+      } else if (data.backLayout === 'cny_festive_card') {
+        drawChineseCornerLattice(ctx, W, H, backBrandColor, isDark ? 0.72 : 0.55);
+        drawBackDividerLine(85, bPos.backBrand.y + data.sizeBackLogo + 24, W - 170);
+      } else if (data.backLayout === 'ny_gala_spark') {
+        const radGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 15, W * 0.5, H * 0.45, W * 0.55);
+        radGrad.addColorStop(0, backBrandColor + (isDark ? '26' : '14'));
+        radGrad.addColorStop(1, backBrandColor + '00');
+        ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
+        drawStarburstSpark(ctx, 92, 92, 24, backBrandColor, 0.5);
+        drawStarburstSpark(ctx, W - 92, 92, 24, backBrandColor, 0.5);
+        drawStarburstSpark(ctx, 115, H - 95, 16, backBrandColor, 0.35);
+        drawBackDividerLine(80, bPos.backBrand.y + data.sizeBackLogo + 24, W - 160);
       }
       ctx.restore();
 
@@ -3874,6 +4097,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       else if (mode === 'dark_pro') { bg = '#11141C'; accent = data.accent === '#0F172A' ? '#38BDF8' : data.accent; text = '#F8FAFC'; }
       else if (mode === 'clean_white') { bg = '#FFFFFF'; accent = data.accent; text = '#0F172A'; }
       else if (mode === 'cyber_mesh') { bg = '#070B19'; accent = '#38BDF8'; text = '#F1F5F9'; }
+      else if (mode === 'xmas_pine') { bg = '#0B241B'; accent = '#EAB308'; text = '#F8FAFC'; }
+      else if (mode === 'cny_red_gold') { bg = '#7F1D1D'; accent = '#FACC15'; text = '#FEFCE8'; }
 
       const rgb = hexToRgb(bg);
       const isDark = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255 < 0.46;
@@ -4502,6 +4727,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         taglineEl.value = '【AI 算力與工作站方案】\n• 多 GPU 深度學習工作站\n• 本地私有化 LLM 伺服器部署\n• 企業級高速 NAS 儲存陣列\n【企業 IT 採購與工程】\n• 商業電腦與伺服器一站式採購\n• 網絡基建與機房整合工程\n• 原廠保養與企業技術支援';
       } else if (key === 'preset_watermark') {
         taglineEl.value = '電腦硬件零售  •  高階水冷訂製  •  AI 工作站方案\n企業 IT 一站式採購與技術支援';
+      } else if (key === 'preset_xmas') {
+        taglineEl.value = portrait
+          ? '【Season\'s Greetings 佳節祝福】\nMerry Christmas & Happy New Year\n祝願聖誕快樂  •  新年進步\n\n• 企業 IT 與 AI 算力方案\n• 高階電腦與水冷訂製'
+          : '【Season\'s Greetings | 聖誕及新年祝福】\nMerry Christmas & Happy New Year  •  祝願聖誕快樂、新年進步\n• 電腦硬件零售與高階訂製    • 企業 IT 與 AI 工作站方案';
+      } else if (key === 'preset_cny') {
+        taglineEl.value = portrait
+          ? '【恭賀新禧 • 吉祥如意】\n祝願新一年大展鴻圖・生意興隆\n\n• 企業 IT 採購與 AI 算力方案\n• 高階電腦與水冷專業訂製'
+          : '【恭賀新禧 • 萬事勝意】\n謹祝新一年大展鴻圖、業務蒸蒸日上、闔府安康\n• 電腦硬件零售與高階訂製    • 企業 IT 與 AI 工作站方案';
       }
     }
 
@@ -4548,8 +4781,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       } else if (key === 'preset_ai_b2b') {
         layoutEl.value = 'ai_circuit_core'; logoPosEl.value = 'top_left';
         if (colsEl) colsEl.value = '2';
-        headerEl.value = 'Centralfield AI & Enterprise  |  Since 1983';
-        footerSubEl.value = '';
+        headerEl.value = 'AI & ENTERPRISE INFRASTRUCTURE  |  中田企業方案';
+        footerSubEl.value = 'Corporate & AI Solutions Division';
         document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
         adaptBackPresetTextForOrientation();
       } else if (key === 'preset_watermark') {
@@ -4557,6 +4790,18 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         if (wmEl) wmEl.checked = true;
         headerEl.value = '中田數碼有限公司  |  SINCE 1983';
         footerSubEl.value = '香港九龍深水埗高登電腦中心';
+        document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
+        adaptBackPresetTextForOrientation();
+      } else if (key === 'preset_xmas') {
+        layoutEl.value = 'xmas_greeting_card'; logoPosEl.value = 'top_center';
+        headerEl.value = 'Season\'s Greetings  |  中田數碼有限公司';
+        footerSubEl.value = 'Warmest Wishes for the Holiday Season';
+        document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
+        adaptBackPresetTextForOrientation();
+      } else if (key === 'preset_cny') {
+        layoutEl.value = 'cny_festive_card'; logoPosEl.value = 'top_center';
+        headerEl.value = '恭賀新禧  |  中田數碼有限公司';
+        footerSubEl.value = '謹賀新禧  •  大展鴻圖';
         document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
         adaptBackPresetTextForOrientation();
       }
