@@ -340,8 +340,12 @@
             <input type="text" id="fax" value="+852 2387 9057" placeholder="留空自動隱藏" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
-            <label class="block text-[11px] text-emerald-400 mb-1">💬 WhatsApp / 手機</label>
+            <label class="block text-[11px] text-emerald-400 mb-1">💬 WhatsApp 1 / 手機</label>
             <input type="text" id="whatsapp" value="" placeholder="例: +852 9131 7468" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[11px] text-emerald-300 mb-1">💬 WhatsApp 2 / 公司熱線 (留空自動隱藏)</label>
+            <input type="text" id="whatsapp2" value="" placeholder="例: +852 6123 4567 (可填寫第二組 WhatsApp 或報價專線)" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
         </div>
 
@@ -1858,7 +1862,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       'cardOrientation', 'portraitAlignStyle', 'pdfSpecMode', 'frontLogoPosPreset', 'sinceYear',
       'blendLogoWhite', 'brightenLogoDark', 'forceWhiteLogo', 'whiteTolerance',
       'company', 'showTm', 'companySubEn', 'companySubZh', 'nameEn', 'nameZh', 'titleEn', 'titleZh',
-      'email', 'website', 'facebook', 'phone', 'fax', 'whatsapp', 'address', 'addressEn',
+      'email', 'website', 'facebook', 'phone', 'fax', 'whatsapp', 'whatsapp2', 'address', 'addressEn',
       'backContentPreset', 'backLayout', 'backLogoPosPreset', 'backColumns', 'backTextAlign', 'backDividerStyle',
       'backThemePreset', 'backColorBg', 'backColorAccent', 'backColorText',
       'showBackLogo', 'showBackQr', 'showBackTagline', 'showBackWeb', 'showBackMap', 'showBackWatermark', 'useImageLogoOnBack',
@@ -3266,7 +3270,8 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       const rawWeb = data.website || 'www.centralfield.com';
       const fullWeb = rawWeb.startsWith('http') ? rawWeb : `https://${rawWeb}`;
       if (mode === 'vcard') {
-        return ['BEGIN:VCARD', 'VERSION:3.0', `FN:${(data.nameEn + ' ' + data.nameZh).trim() || data.company}`, `ORG:${data.companySubEn || data.company}`, `TITLE:${data.titleEn}`, `TEL;TYPE=WORK,VOICE:${data.phone}`, `TEL;TYPE=CELL,VOICE:${data.whatsapp}`, `EMAIL:${data.email}`, `URL:${fullWeb}`, 'END:VCARD'].join('\n');
+        const waLines = [data.whatsapp, data.whatsapp2].filter(Boolean).map(num => `TEL;TYPE=CELL,VOICE:${num}`);
+        return ['BEGIN:VCARD', 'VERSION:3.0', `FN:${(data.nameEn + ' ' + data.nameZh).trim() || data.company}`, `ORG:${data.companySubEn || data.company}`, `TITLE:${data.titleEn}`, `TEL;TYPE=WORK,VOICE:${data.phone}`, ...waLines, `EMAIL:${data.email}`, `URL:${fullWeb}`, 'END:VCARD'].join('\n');
       } else if (mode === 'whatsapp') {
         return `https://wa.me/${(data.whatsapp || data.phone || '85291317468').replace(/[^0-9]/g, '')}`;
       } else if (mode === 'facebook') {
@@ -3554,6 +3559,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
         phone: document.getElementById('phone').value.trim(),
         fax: document.getElementById('fax').value.trim(),
         whatsapp: document.getElementById('whatsapp').value.trim(),
+        whatsapp2: document.getElementById('whatsapp2')?.value.trim() || '',
         address: document.getElementById('address').value,
         addressEn: document.getElementById('addressEn').value,
         qrColorStyle: document.getElementById('qrColorStyle').value,
@@ -3668,9 +3674,11 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       const cPos = pos.contacts;
       const contactRows = [
         { type: 'email', val: data.email }, { type: 'web', val: data.website }, { type: 'facebook', val: data.facebook },
-        { type: 'tel', val: data.phone }, { type: 'fax', val: data.fax }, { type: 'whatsapp', val: data.whatsapp }
+        { type: 'tel', val: data.phone }, { type: 'fax', val: data.fax },
+        { type: 'whatsapp', val: data.whatsapp }, { type: 'whatsapp', val: data.whatsapp2 }
       ].filter(item => item.val);
-      const lineH = Math.round(data.sizeContact * 1.88), iconSize = Math.round(data.sizeContact * 1.05);
+      const lineMult = contactRows.length >= 7 ? 1.66 : 1.88;
+      const lineH = Math.round(data.sizeContact * lineMult), iconSize = Math.round(data.sizeContact * 1.05);
       ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       let maxContactW = 240;
       contactRows.forEach((item, idx) => {
@@ -4665,7 +4673,8 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       }
 
       drawPassField('DIRECT / TEL', data.phone || '+852 2387 0273', col1X, curY, colW);
-      drawPassField('WHATSAPP / MOBILE', data.whatsapp || data.phone || '—', col2X, curY, colW);
+      const waCombined = [data.whatsapp, data.whatsapp2].filter(Boolean).join(' / ');
+      drawPassField('WHATSAPP / MOBILE', waCombined || data.phone || '—', col2X, curY, colW);
       curY += 68;
       drawPassField('EMAIL ADDRESS', data.email || 'sales@centralfield.com', col1X, curY, colW);
 
@@ -4868,10 +4877,11 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       const data = getFormData();
       const fpsIdText = (document.getElementById('passCustomField4Val')?.value || '').replace(/^FPS\s*ID:\s*/i, '').trim();
       const cleanWa = (data.whatsapp || data.phone || '85291317468').replace(/[^0-9]/g, '');
+      const cleanWa2 = (data.whatsapp2 || '').replace(/[^0-9]/g, '');
       const cleanTel = (data.phone || '+85223870273').replace(/[^0-9+]/g, '');
       const vcardUri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(buildQRPayload('vcard', '', data));
 
-      const htmlPage = `<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${data.nameEn || data.company} - Wallet 電子名片</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center py-6 px-4"><div class="max-w-sm w-full space-y-4"><div class="flex justify-center gap-2 text-xs"><button onclick="showView('wallet')" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white font-bold">📲 Wallet 票卡</button><button onclick="showView('front')" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">🪪 實體正面</button><button onclick="showView('back')" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">🔄 實體背面</button></div><div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-800"><img id="mainDisplay" src="${walletPassImg}" class="w-full h-auto block"></div><div class="grid grid-cols-2 gap-2.5 text-xs font-bold"><a href="${vcardUri}" download="contact.vcf" class="col-span-2 py-3 rounded-2xl text-center text-white shadow-lg" style="background:${data.accent}">📥 一鍵存入通訊錄 (.VCF)</a><a href="https://wa.me/${cleanWa}" target="_blank" class="bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 py-3 rounded-xl text-center">💬 WhatsApp</a><a href="tel:${cleanTel}" class="bg-slate-900 border border-slate-800 py-3 rounded-xl text-center">☎️ 撥打電話</a>${fpsIdText ? `<button onclick="copyFps('${fpsIdText}')" class="col-span-2 bg-amber-500/20 text-amber-300 border border-amber-500/40 py-2.5 rounded-xl text-center">🇭🇰 複製轉數快號碼：${fpsIdText}</button>` : ''}</div><p id="toast" class="text-center text-xs text-emerald-400 hidden">✅ 已複製到剪貼簿！</p></div><script>function showView(v){const img=document.getElementById('mainDisplay');img.src=v==='wallet'?'${walletPassImg}':(v==='front'?'${frontCardImg}':'${backCardImg}');}function copyFps(t){const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);document.getElementById('toast').classList.remove('hidden');}<\/script></body></html>`;
+      const htmlPage = `<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${data.nameEn || data.company} - Wallet 電子名片</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center py-6 px-4"><div class="max-w-sm w-full space-y-4"><div class="flex justify-center gap-2 text-xs"><button onclick="showView('wallet')" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white font-bold">📲 Wallet 票卡</button><button onclick="showView('front')" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">🪪 實體正面</button><button onclick="showView('back')" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">🔄 實體背面</button></div><div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-800"><img id="mainDisplay" src="${walletPassImg}" class="w-full h-auto block"></div><div class="grid grid-cols-2 gap-2.5 text-xs font-bold"><a href="${vcardUri}" download="contact.vcf" class="col-span-2 py-3 rounded-2xl text-center text-white shadow-lg" style="background:${data.accent}">📥 一鍵存入通訊錄 (.VCF)</a><a href="https://wa.me/${cleanWa}" target="_blank" class="bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 py-3 rounded-xl text-center">💬 WhatsApp 1</a>${cleanWa2 ? `<a href="https://wa.me/${cleanWa2}" target="_blank" class="bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 py-3 rounded-xl text-center">💬 WhatsApp 2</a>` : ''}<a href="tel:${cleanTel}" class="${cleanWa2 ? 'col-span-2' : ''} bg-slate-900 border border-slate-800 py-3 rounded-xl text-center">☎️ 撥打電話</a>${fpsIdText ? `<button onclick="copyFps('${fpsIdText}')" class="col-span-2 bg-amber-500/20 text-amber-300 border border-amber-500/40 py-2.5 rounded-xl text-center">🇭🇰 複製轉數快號碼：${fpsIdText}</button>` : ''}</div><p id="toast" class="text-center text-xs text-emerald-400 hidden">✅ 已複製到剪貼簿！</p></div><script>function showView(v){const img=document.getElementById('mainDisplay');img.src=v==='wallet'?'${walletPassImg}':(v==='front'?'${frontCardImg}':'${backCardImg}');}function copyFps(t){const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);document.getElementById('toast').classList.remove('hidden');}<\/script></body></html>`;
       const blob = new Blob([htmlPage], { type: 'text/html;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
@@ -5315,7 +5325,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
     }
 
     function clearAllFields() {
-      ['company', 'companySubEn', 'companySubZh', 'sinceYear', 'nameEn', 'nameZh', 'titleEn', 'titleZh', 'email', 'website', 'facebook', 'phone', 'fax', 'whatsapp', 'address', 'addressEn'].forEach(id => {
+      ['company', 'companySubEn', 'companySubZh', 'sinceYear', 'nameEn', 'nameZh', 'titleEn', 'titleZh', 'email', 'website', 'facebook', 'phone', 'fax', 'whatsapp', 'whatsapp2', 'address', 'addressEn'].forEach(id => {
         const el = document.getElementById(id); if (el) el.value = '';
       });
       renderAll();
@@ -5354,7 +5364,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
 
     // ==================== 18. 團隊 CSV 批量匯入與導出 ====================
     function downloadCSVTemplate() {
-      const csvContent = '\uFEFF' + ['英文姓名,中文姓名,英文職銜,中文職銜,電郵地址,公司電話,傳真號碼,WhatsApp號碼', 'Alvin Wong,黃佳鑫,Sales Representative,,Alvinwong@centralfield.com,+852 2387 0273,+852 2387 9057,+852 9131 7468'].join('\n');
+      const csvContent = '\uFEFF' + ['英文姓名,中文姓名,英文職銜,中文職銜,電郵地址,公司電話,傳真號碼,WhatsApp號碼1,WhatsApp號碼2', 'Alvin Wong,黃佳鑫,Sales Representative,,Alvinwong@centralfield.com,+852 2387 0273,+852 2387 9057,+852 9131 7468,'].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'Team_Cards_Template.csv'; link.click();
     }
@@ -5381,7 +5391,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
         const parsed = [];
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCSVLine(lines[i]);
-          if (cols.length >= 2) parsed.push({ nameEn: cols[0] || '', nameZh: cols[1] || '', titleEn: cols[2] || '', titleZh: cols[3] || '', email: cols[4] || '', phone: cols[5] || '', fax: cols[6] || '', whatsapp: cols[7] || '' });
+          if (cols.length >= 2) parsed.push({ nameEn: cols[0] || '', nameZh: cols[1] || '', titleEn: cols[2] || '', titleZh: cols[3] || '', email: cols[4] || '', phone: cols[5] || '', fax: cols[6] || '', whatsapp: cols[7] || '', whatsapp2: cols[8] || '' });
         }
         if (parsed.length > 0) setTeamList(parsed);
       };
@@ -5410,6 +5420,7 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
       document.getElementById('titleEn').value = m.titleEn || ''; document.getElementById('titleZh').value = m.titleZh || '';
       document.getElementById('email').value = m.email || ''; document.getElementById('phone').value = m.phone || '';
       document.getElementById('fax').value = m.fax || ''; document.getElementById('whatsapp').value = m.whatsapp || '';
+      if (document.getElementById('whatsapp2')) document.getElementById('whatsapp2').value = m.whatsapp2 || '';
       renderAll();
     }
 
@@ -5425,7 +5436,8 @@ Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
           email: document.getElementById('email').value.trim(),
           phone: document.getElementById('phone').value.trim(),
           fax: document.getElementById('fax').value.trim(),
-          whatsapp: document.getElementById('whatsapp').value.trim()
+          whatsapp: document.getElementById('whatsapp').value.trim(),
+          whatsapp2: document.getElementById('whatsapp2')?.value.trim() || ''
         };
         rebuildMemberDropdown();
         document.getElementById('memberSelect').value = currentMemberIdx;
