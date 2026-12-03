@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI BrandCard Studio Pro v21.0 | 旗艦級雙面名片設計與印刷系統</title>
+  <title>AI BrandCard Studio Pro v21.5 | 旗艦級雙面名片設計與印刷系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRious: 生成高清 Canvas QR Code -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
@@ -55,12 +55,12 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <h1 class="font-bold text-base tracking-wide text-white">AI BrandCard Studio</h1>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium">v21.0 旗艦整合版</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium">v21.5 客服地圖整合版</span>
           <span id="autoSaveBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-slate-700 flex items-center gap-1 transition">
             💾 自動保存已就緒
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">正背面獨立字體 · 24款主題(含聖誕新年限定) · 材質模擬 · FPS 2×2cm 收款碼 · Apple Wallet · 印刷級 PDF</p>
+        <p class="text-[11px] text-slate-400 hidden sm:block">正背面獨立字體 · 客戶服務中心向量地圖 · 24款主題 · FPS 2×2cm 收款碼 · Apple Wallet · 印刷級 PDF</p>
       </div>
     </div>
 
@@ -130,23 +130,24 @@
           </button>
         </div>
         <select id="masterTemplateSelect" onchange="applyMasterTemplate(this.value)" class="w-full bg-slate-950 border border-cyan-500/40 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
-          <option value="">-- 點擊選擇「現代極簡白」或「AI 科技質感」完整套裝模板 --</option>
+          <option value="">-- 點擊選擇「現代極簡白」、「客服地圖專版」或「AI 科技質感」模板 --</option>
+          <optgroup label="🏛️ 經典企業與客服地圖系列 (Classic & Service Map)">
+            <option value="tpl_classic_service_map">🗺️ 【客服中心地圖專版】經典紅白 + 背面高登 1/F 37-38 號舖導航圖</option>
+            <option value="tpl_classic_cf">1. 【中田經典紅白】實體卡紅白雙欄 + 背面客群分類雙區版</option>
+            <option value="tpl_classic_directory">2. 【門市全分店名錄卡】經典紅白正面 + 背面高登/黃金全分店雙欄名錄</option>
+          </optgroup>
           <optgroup label="🤍 現代白色系列 (Modern White Templates)">
-            <option value="tpl_white_bento">1. 【現代白 Bento 模組卡】純白微邊框資訊卡 + 背面 Bento 矩陣</option>
-            <option value="tpl_white_ai_lab">2. 【皓白 AI 實驗室】冷白底 + 電光藍神經網絡節點 + 背面算力核心</option>
-            <option value="tpl_white_crimson_corner">3. 【珍珠白精密紅標】純白底 + 中田紅精密角標刻度 + 背面硬件銘牌</option>
-            <option value="tpl_white_arch">4. 【現代建築黃金線條】純白極簡網格 + 建築比例分割線</option>
-            <option value="tpl_white_glacier">5. 【冰川白流光科技】冰川白底 + 柔和極光光帶 + 點陣紋理</option>
+            <option value="tpl_white_bento">3. 【現代白 Bento 模組卡】純白微邊框資訊卡 + 背面 Bento 矩陣</option>
+            <option value="tpl_white_ai_lab">4. 【皓白 AI 實驗室】冷白底 + 電光藍神經網絡節點 + 背面算力核心</option>
+            <option value="tpl_white_crimson_corner">5. 【珍珠白精密紅標】純白底 + 中田紅精密角標刻度 + 背面硬件銘牌</option>
+            <option value="tpl_white_arch">6. 【現代建築黃金線條】純白極簡網格 + 建築比例分割線</option>
+            <option value="tpl_white_glacier">7. 【冰川白流光科技】冰川白底 + 柔和極光光帶 + 點陣紋理</option>
           </optgroup>
           <optgroup label="🤖 AI 科技質感系列 (AI & Tech Texture Templates)">
-            <option value="tpl_ai_neural_dark">6. 【AI 神經網絡深空】深空黑 + 青藍發光拓撲節點 + 背面 AI 算力核心</option>
-            <option value="tpl_ai_pcb_hud">7. 【高階硬件 PCB 電路】鈦黑底 + 45° 晶片走線與 HUD 準星 + 背面規格銘牌</option>
-            <option value="tpl_ai_compute_green">8. 【GPU 算力核心黑綠】曜石黑 + 翡翠綠微點陣列 + 背面五大方案清單</option>
-            <option value="tpl_ai_quantum_violet">9. 【量子計算流光紫】深邃紫黑 + 量子光暈與神經節點 + 背面 Bento 卡</option>
-          </optgroup>
-          <optgroup label="🏛️ 經典企業與商務系列 (Classic Enterprise)">
-            <option value="tpl_classic_cf">10. 【中田經典紅白】實體卡紅白雙欄 + 背面客群分類雙區版</option>
-            <option value="tpl_classic_directory">11. 【門市全分店名錄卡】經典紅白正面 + 背面高登/黃金全分店雙欄名錄</option>
+            <option value="tpl_ai_neural_dark">8. 【AI 神經網絡深空】深空黑 + 青藍發光拓撲節點 + 背面 AI 算力核心</option>
+            <option value="tpl_ai_pcb_hud">9. 【高階硬件 PCB 電路】鈦黑底 + 45° 晶片走線與 HUD 準星 + 背面規格銘牌</option>
+            <option value="tpl_ai_compute_green">10. 【GPU 算力核心黑綠】曜石黑 + 翡翠綠微點陣列 + 背面五大方案清單</option>
+            <option value="tpl_ai_quantum_violet">11. 【量子計算流光紫】深邃紫黑 + 量子光暈與神經節點 + 背面 Bento 卡</option>
           </optgroup>
           <optgroup label="🎄 聖誕及新年節慶限定系列 (Christmas & New Year)">
             <option value="tpl_xmas_pine">12. 【聖誕松林墨綠金】尊貴墨綠底 + 鎏金雪花結晶 + 聖誕雙語祝福</option>
@@ -360,11 +361,11 @@ Kowloon, Hong Kong</textarea>
         </div>
       </section>
 
-      <!-- ==================== 分頁 2：背面設計與標語/全分店名錄選項 ==================== -->
+      <!-- ==================== 分頁 2：背面設計與客戶服務中心地圖 ==================== -->
       <section id="tab-back" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 背面標語方案與 14 款版型設計
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 背面標語方案、客服地圖與 18 款版型
           </h2>
           <button type="button" onclick="resetBackPositions()" class="text-[11px] text-cyan-400 hover:text-cyan-300">
             ↺ 重置背面位置
@@ -375,6 +376,7 @@ Kowloon, Hong Kong</textarea>
           <label class="block text-xs font-bold text-indigo-300">✨ 背面標語與內容方案快速套用 (自動適配橫式/直式)</label>
           <select id="backContentPreset" onchange="applyBackContentPreset()" class="w-full bg-slate-900 border border-indigo-500/50 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
             <option value="preset_img1" selected>方案 A：【個人與玩家】＋【企業與專業】分類版 (配QR)</option>
+            <option value="preset_service_map">方案 J：🗺️ 客戶服務中心地圖專版 (深水埗高登一樓 37-38 號舖)</option>
             <option value="preset_img2">方案 B：極簡置中雙行版 (硬件零售/水冷/訂製 ＋ 企業IT/AI方案)</option>
             <option value="preset_img3">方案 C：五大業務垂直方塊清單 ＋ 深水埗門市・網上商店</option>
             <option value="preset_img4">方案 D：經典中田全分店及部門名錄 (高登/黃金/中小企/支援)</option>
@@ -388,10 +390,11 @@ Kowloon, Hong Kong</textarea>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-slate-300 font-medium mb-1">背面視覺版型 (17選1)</label>
+            <label class="block text-xs text-slate-300 font-medium mb-1">背面視覺版型 (18選1)</label>
             <select id="backLayout" onchange="onBackLayoutChange()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
               <optgroup label="經典與實用業務版型">
                 <option value="segmented_groups" selected>1. 客群分類雙區版 (頂線分隔)</option>
+                <option value="service_center_map">18. 🗺️ 客戶服務中心地圖專版 (高登 1/F 37-38號舖)</option>
                 <option value="centered_minimal">2. 極簡置中雙行版</option>
                 <option value="vertical_list_card">3. 五大業務清單+門市版</option>
                 <option value="branch_directory">4. 經典全分店名錄 (雙欄實體卡)</option>
@@ -525,7 +528,7 @@ Kowloon, Hong Kong</textarea>
           </div>
         </div>
 
-        <!-- 背面顯示元素開關 -->
+        <!-- 背面顯示元素開關 (含客戶服務中心地圖開關) -->
         <div class="grid grid-cols-2 gap-2 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
             <input type="checkbox" id="showBackLogo" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
@@ -543,10 +546,53 @@ Kowloon, Hong Kong</textarea>
             <input type="checkbox" id="showBackWeb" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
             <span>顯示背面底部網址</span>
           </label>
+          <label class="flex items-center gap-2 text-cyan-300 font-semibold cursor-pointer col-span-2 pt-1 border-t border-slate-800/80">
+            <input type="checkbox" id="showBackMap" onchange="toggleBackMapEditor(); renderAll()" class="rounded bg-slate-900 border-slate-700 text-cyan-500">
+            <span>🗺️ 顯示「客戶服務中心地圖」 (深水埗高登一樓 37-38 號舖 · 可拖曳)</span>
+          </label>
           <label class="flex items-center gap-2 text-amber-300/90 cursor-pointer col-span-2 pt-1 border-t border-slate-800/80">
             <input type="checkbox" id="showBackWatermark" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-amber-500">
             <span>✨ 啟用背面背景「品牌標誌 / 字標大型浮水印」(尊尚印刷質感)</span>
           </label>
+        </div>
+
+        <!-- 🗺️ 客戶服務中心地圖專屬設定面板 -->
+        <div id="backMapEditor" class="hidden bg-cyan-950/35 border border-cyan-500/40 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">🗺️ 客戶服務中心導航地圖設定 (300 DPI 向量繪製)</span>
+            <span class="text-[10px] text-cyan-200/80">可直接於背面畫布拖曳位置</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-300 mb-1">地圖主標題</label>
+              <input type="text" id="backMapTitle" value="客戶服務中心  Service Center" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-300 mb-1">地圖視覺風格</label>
+              <select id="backMapStyle" onchange="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
+                <option value="theme_adaptive" selected>跟隨名片主題配色 (無縫融合)</option>
+                <option value="classic_nav">經典導航地圖 (淺灰街區 + 港鐵紅標)</option>
+                <option value="blueprint_tech">建築藍圖線稿風 (1/F 舖位網格)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-amber-300 mb-1">📍 中心具體地址標註</label>
+              <input type="text" id="backMapAddress" value="深水埗高登電腦中心一樓 37-38 號舖" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-300 mb-1">🚇 港鐵出口 / 營業時間備註</label>
+              <input type="text" id="backMapSubNote" value="深水埗站 D2 出口 • Shop 37-38, 1/F" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+              <span>地圖模組寬度縮放</span>
+              <span id="val-backMapSize" class="font-mono text-cyan-400">460 px</span>
+            </div>
+            <input type="range" id="sizeBackMap" min="240" max="540" value="460" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+          </div>
         </div>
 
         <!-- 一般標語編輯框 -->
@@ -576,7 +622,7 @@ Kowloon, Hong Kong</textarea>
             </div>
             <div>
               <label class="block text-[11px] text-cyan-300 mb-1">背面 QR 下方掃碼提示字</label>
-              <input type="text" id="backQrCaption" value="" placeholder="例: 掃碼瀏覽官網 / FPS 付款" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+              <input type="text" id="backQrCaption" value="" placeholder="例: 掃碼瀏覽官網 / Google 導航" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
             </div>
           </div>
         </div>
@@ -616,8 +662,8 @@ E-mail : sme@centralfield.com
 Rm 4B-D, 4/F, Sui Sing Bld, 202-204 Cheung
 Sha Wan Rd, Shamshuipo, Kowloon, HK
 [客戶服務 / 技術支援中心]
-Rm 2B 2/F, Sui Sing Bld, 202-204 Cheung
-Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
+Shop 37-38, 1/F, Golden Computer Centre,
+Shamshuipo, Kowloon, HK (深水埗高登一樓37至38號舖)</textarea>
             </div>
           </div>
         </div>
@@ -654,7 +700,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         </div>
       </section>
 
-      <!-- ==================== 分頁 3：正背面中英文字體獨立切換、版型方向與 18款主題 ==================== -->
+      <!-- ==================== 分頁 3：正背面中英文字體獨立切換、版型方向與 24款主題 ==================== -->
       <section id="tab-style" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
         <div class="bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-3 shadow-inner">
           <div class="flex items-center justify-between">
@@ -915,12 +961,13 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
               </div>
               <select id="backQrMode" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
                 <option value="url" selected>1. 官方網站 URL</option>
-                <option value="vcard">2. vCard 通訊錄 (一掃存人名電話)</option>
-                <option value="whatsapp">3. WhatsApp 直接對話連結</option>
-                <option value="facebook">4. Facebook 專頁連結</option>
-                <option value="map">5. Google Maps 門市導航</option>
-                <option value="email">6. 發送電郵 (mailto)</option>
-                <option value="custom">7. 自訂背面 QR 文字/連結</option>
+                <option value="map_service">2. 🗺️ Google Maps 客戶服務中心 (高登1/F 37-38)</option>
+                <option value="vcard">3. vCard 通訊錄 (一掃存人名電話)</option>
+                <option value="whatsapp">4. WhatsApp 直接對話連結</option>
+                <option value="facebook">5. Facebook 專頁連結</option>
+                <option value="map">6. Google Maps 總店導航</option>
+                <option value="email">7. 發送電郵 (mailto)</option>
+                <option value="custom">8. 自訂背面 QR 文字/連結</option>
               </select>
               <input type="text" id="backQrCustom" placeholder="輸入背面自訂連結或文字..." oninput="renderAll()" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
             </div>
@@ -992,7 +1039,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           <span class="w-2 h-2 rounded-full bg-purple-400"></span> 紙張質感 · FPS 轉數快 · 圖層 · 數碼輸出
         </h2>
 
-        <!-- 1. 紙張材質模擬器 (Cached Pattern 高效渲染) -->
+        <!-- 1. 紙張材質模擬器 -->
         <div class="bg-slate-950/90 border border-purple-500/35 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-bold text-purple-300">🧵 紙張材質紋理模擬器</span>
@@ -1087,7 +1134,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
             </div>
           </div>
 
-          <!-- 精準排版輔助列 -->
           <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <label class="flex items-center gap-1.5 text-pink-300 cursor-pointer">
               <input type="checkbox" id="enableSmartSnap" checked onchange="saveProPluginState()" class="rounded bg-slate-900 border-slate-700 text-pink-500">
@@ -1216,7 +1262,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         <div class="flex items-center justify-between text-xs text-slate-400 px-1">
           <span class="font-medium text-slate-200 flex items-center gap-2">
             背面預覽 (PDF 第 2 頁)
-            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">獨立字體 · 14款版型 · 支援FPS收款碼</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">獨立字體 · 客服地圖 · 18款版型</span>
           </span>
           <div class="flex items-center gap-3">
             <button type="button" onclick="switchTab('style')" class="text-xs text-indigo-400 hover:underline">🔤 切換字體</button>
@@ -1278,17 +1324,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           </div>
         </div>
 
-        <!-- 票卡視圖容器 -->
         <div id="walletPassContainer" class="w-full max-w-[275px] rounded-[24px] overflow-hidden shadow-2xl border border-slate-700/80 flex items-center justify-center bg-slate-950">
           <canvas id="walletCanvas" width="750" height="1160" class="w-full h-auto object-contain"></canvas>
         </div>
 
-        <!-- 鎖屏實機預覽容器 -->
         <div id="walletLockContainer" class="hidden w-full max-w-[240px] rounded-[30px] overflow-hidden shadow-2xl border-2 border-slate-700 flex items-center justify-center bg-slate-950">
           <canvas id="walletLockPreviewCanvas" width="645" height="1398" class="w-full h-auto object-contain"></canvas>
         </div>
 
-        <!-- 預覽區底部快速切換條碼模式 -->
         <div class="w-full grid grid-cols-2 gap-1.5 pt-1">
           <button type="button" onclick="quickSwitchWalletQr('vcard')" class="bg-slate-900 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition">
             👤 顯示通訊錄 vCard 碼
@@ -1403,7 +1446,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     </div>
   </div>
 
-  <!-- ==================== 統一核心與專業外掛引擎 (v21.0) ==================== -->
+  <!-- ==================== 統一核心與專業外掛引擎 (v21.5) ==================== -->
   <script>
     // 1. Canvas roundRect 兼容性補丁
     if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
@@ -1420,12 +1463,12 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       };
     }
 
-    // 2. 常數與儲存鍵值 (相容舊版 V14/V16/V17/V19/V20 資料自動無縫遷移)
+    // 2. 常數與儲存鍵值
     const STORAGE_KEY_STATE = 'CF_BRANDCARD_STUDIO_V21_STATE';
     const STORAGE_KEY_LOGO  = 'CF_BRANDCARD_STUDIO_V21_LOGO';
     const LEGACY_STATE_KEYS = ['CF_BRANDCARD_STUDIO_V14_STATE', 'CF_BRANDCARD_STUDIO_V13_STATE', 'CF_BRANDCARD_STUDIO_V12_STATE'];
     const LEGACY_LOGO_KEYS  = ['CF_BRANDCARD_STUDIO_V14_LOGO', 'CF_BRANDCARD_STUDIO_V13_LOGO', 'CF_BRANDCARD_STUDIO_V12_LOGO'];
-    const FPS_2CM_PX_AT_300DPI = 236; // 20mm / 25.4 * 300 = 236.22 px
+    const FPS_2CM_PX_AT_300DPI = 236;
 
     const FONT_PAIR_PRESETS = {
       classic_cf: {
@@ -1510,27 +1553,29 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     };
 
     const MASTER_TEMPLATES = {
-      tpl_xmas_pine: { frontPreset: 'xmas_pine_emerald', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
-      tpl_xmas_snow: { frontPreset: 'xmas_frost_silver', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'ai_tech_modern' },
-      tpl_xmas_crimson: { frontPreset: 'xmas_crimson_gold', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'classic_cf' },
-      tpl_cny_red_gold: { frontPreset: 'cny_imperial_red', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'luxe_serif' },
-      tpl_cny_ivory_gold: { frontPreset: 'cny_porcelain_gold', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'humanist_kai' },
-      tpl_ny_gala: { frontPreset: 'ny_midnight_gala', layout: 'ny_firework_spark', backTheme: 'sync', backLayout: 'ny_gala_spark', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
+      tpl_classic_service_map: { frontPreset: 'classic_cf', layout: 'classic_cf', backTheme: 'sync', backLayout: 'service_center_map', backContent: 'preset_service_map', fontPreset: 'classic_cf' },
+      tpl_classic_cf:          { frontPreset: 'classic_cf', layout: 'classic_cf', backTheme: 'sync', backLayout: 'segmented_groups', backContent: 'preset_img1', fontPreset: 'classic_cf' },
+      tpl_classic_directory:   { frontPreset: 'classic_cf', layout: 'classic_cf', backTheme: 'sync', backLayout: 'branch_directory', backContent: 'preset_img4', fontPreset: 'classic_cf' },
 
-      tpl_white_bento: { frontPreset: 'white_architect', layout: 'bento_box_grid', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
-      tpl_white_ai_lab: { frontPreset: 'white_ai_silver', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'ai_circuit_core', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
+      tpl_xmas_pine:      { frontPreset: 'xmas_pine_emerald', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
+      tpl_xmas_snow:      { frontPreset: 'xmas_frost_silver', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'ai_tech_modern' },
+      tpl_xmas_crimson:   { frontPreset: 'xmas_crimson_gold', layout: 'xmas_snowflake_gold', backTheme: 'sync', backLayout: 'xmas_greeting_card', backContent: 'preset_xmas', fontPreset: 'classic_cf' },
+      tpl_cny_red_gold:   { frontPreset: 'cny_imperial_red', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'luxe_serif' },
+      tpl_cny_ivory_gold: { frontPreset: 'cny_porcelain_gold', layout: 'cny_auspicious_frame', backTheme: 'sync', backLayout: 'cny_festive_card', backContent: 'preset_cny', fontPreset: 'humanist_kai' },
+      tpl_ny_gala:        { frontPreset: 'ny_midnight_gala', layout: 'ny_firework_spark', backTheme: 'sync', backLayout: 'ny_gala_spark', backContent: 'preset_xmas', fontPreset: 'luxe_serif' },
+
+      tpl_white_bento:          { frontPreset: 'white_architect', layout: 'bento_box_grid', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
+      tpl_white_ai_lab:         { frontPreset: 'white_ai_silver', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'ai_circuit_core', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
       tpl_white_crimson_corner: { frontPreset: 'white_pearl_red', layout: 'minimal_corner_accents', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img3', fontPreset: 'classic_cf' },
-      tpl_white_arch: { frontPreset: 'white_minimal_tech', layout: 'swiss', backTheme: 'sync', backLayout: 'minimal_arch_line', backContent: 'preset_img2', fontPreset: 'luxe_serif' },
-      tpl_white_glacier: { frontPreset: 'white_glass_cyan', layout: 'holo_gradient_card', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'friendly_round' },
-      tpl_ai_neural_dark: { frontPreset: 'ai_neural_dark', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'ai_circuit_core', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
-      tpl_ai_pcb_hud: { frontPreset: 'ai_titanium_carbon', layout: 'cyber_circuit_hud', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img1', fontPreset: 'geek_mono' },
-      tpl_ai_compute_green: { frontPreset: 'ai_nvidia_green', layout: 'dot_matrix_tech', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img3', fontPreset: 'geek_mono' },
-      tpl_ai_quantum_violet: { frontPreset: 'ai_quantum_violet', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
-      tpl_classic_cf: { frontPreset: 'classic_cf', layout: 'classic_cf', backTheme: 'sync', backLayout: 'segmented_groups', backContent: 'preset_img1', fontPreset: 'classic_cf' },
-      tpl_classic_directory: { frontPreset: 'classic_cf', layout: 'classic_cf', backTheme: 'sync', backLayout: 'branch_directory', backContent: 'preset_img4', fontPreset: 'classic_cf' }
+      tpl_white_arch:           { frontPreset: 'white_minimal_tech', layout: 'swiss', backTheme: 'sync', backLayout: 'minimal_arch_line', backContent: 'preset_img2', fontPreset: 'luxe_serif' },
+      tpl_white_glacier:        { frontPreset: 'white_glass_cyan', layout: 'holo_gradient_card', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'friendly_round' },
+      tpl_ai_neural_dark:       { frontPreset: 'ai_neural_dark', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'ai_circuit_core', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' },
+      tpl_ai_pcb_hud:           { frontPreset: 'ai_titanium_carbon', layout: 'cyber_circuit_hud', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img1', fontPreset: 'geek_mono' },
+      tpl_ai_compute_green:     { frontPreset: 'ai_nvidia_green', layout: 'dot_matrix_tech', backTheme: 'sync', backLayout: 'hud_tech_spec', backContent: 'preset_img3', fontPreset: 'geek_mono' },
+      tpl_ai_quantum_violet:    { frontPreset: 'ai_quantum_violet', layout: 'ai_neural_nodes', backTheme: 'sync', backLayout: 'modern_white_bento', backContent: 'preset_img1', fontPreset: 'ai_tech_modern' }
     };
 
-    // 3. 全局狀態變數
+    // 3. 全局座標與布局預設
     function getDefaultLandscapeFront() {
       return {
         profile:      { x: 68,  y: 56,  w: 440, h: 215, label: '左上公司與姓名職銜', centered: false },
@@ -1561,49 +1606,63 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     }
 
     function getDefaultLandscapeBack(bLayout) {
+      const defMap = { x: 545, y: 145, w: 455, h: 410, label: '客戶服務中心地圖', centered: false };
       const map = {
-        segmented_groups:   { backBrand: { x: 76,  y: 62,  w: 520, h: 48,  label: '背面頂部標題/Logo', centered: false }, backTagline: { x: 76,  y: 185, w: 740, h: 260, label: '客群分類業務內容', centered: false }, backQr: { x: 855, y: 430, w: 125, h: 125, label: '背面右下 QR Code' }, backWeb: { x: 76,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        centered_minimal:   { backBrand: { x: 531, y: 105, w: 480, h: 90,  label: '背面置中標題/Logo', centered: true },  backTagline: { x: 531, y: 280, w: 800, h: 150, label: '置中雙行業務內容', centered: true },  backQr: { x: 865, y: 440, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        vertical_list_card: { backBrand: { x: 531, y: 64,  w: 480, h: 80,  label: '背面頂部標題', centered: true },       backTagline: { x: 260, y: 185, w: 440, h: 245, label: '五大業務垂直清單', centered: false }, backQr: { x: 780, y: 215, w: 155, h: 155, label: '背面 QR Code' },      backWeb: { x: 531, y: 525, w: 380, h: 55, label: '背面網址與門市', centered: true } },
-        branch_directory:   { backBrand: { x: 52,  y: 42,  w: 960, h: 550, label: '雙欄全分店名錄', centered: false },     backTagline: { x: 52,  y: 42,  w: 480, h: 500, label: '全分店名錄區', centered: false },     backQr: { x: 895, y: 485, w: 115, h: 115, label: '名錄右下 QR Code' }, backWeb: { x: 54,  y: 565, w: 360, h: 40, label: '名錄底部網址', centered: false } },
-        classic_center:     { backBrand: { x: 531, y: 205, w: 420, h: 120, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 365, w: 680, h: 80,  label: '背面標語/業務', centered: true },     backQr: { x: 855, y: 425, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        qr_showcase:        { backBrand: { x: 95,  y: 185, w: 420, h: 110, label: '背面品牌標誌', centered: false },      backTagline: { x: 95,  y: 330, w: 480, h: 120, label: '背面標語/業務', centered: false },    backQr: { x: 700, y: 175, w: 230, h: 230, label: '背面大型 QR Code' }, backWeb: { x: 95,  y: 525, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        luxe_frame:         { backBrand: { x: 531, y: 185, w: 420, h: 110, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 340, w: 680, h: 110, label: '背面標語/業務', centered: true },     backQr: { x: 840, y: 400, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 530, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        triple_features:    { backBrand: { x: 531, y: 95,  w: 420, h: 90,  label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 255, w: 820, h: 200, label: '三大業務特點', centered: true },      backQr: { x: 855, y: 455, w: 120, h: 120, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        giant_qr_card:      { backBrand: { x: 110, y: 190, w: 380, h: 100, label: '背面品牌標誌', centered: false },      backTagline: { x: 110, y: 325, w: 420, h: 120, label: '背面標語', centered: false },        backQr: { x: 650, y: 135, w: 290, h: 290, label: '巨型 QR Code' },      backWeb: { x: 110, y: 525, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        diagonal_split:     { backBrand: { x: 531, y: 195, w: 360, h: 100, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 345, w: 400, h: 100, label: '斜切區標語', centered: true },       backQr: { x: 830, y: 410, w: 140, h: 140, label: '斜切區 QR Code' },   backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        ai_circuit_core:    { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'AI 核心標題/Logo', centered: false }, backTagline: { x: 82,  y: 195, w: 720, h: 260, label: 'AI 業務範疇內容', centered: false },  backQr: { x: 845, y: 425, w: 130, h: 130, label: '背面 QR Code' },      backWeb: { x: 82,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        modern_white_bento: { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'Bento 標題/Logo', centered: false },  backTagline: { x: 82,  y: 190, w: 690, h: 265, label: 'Bento 業務模組卡', centered: false }, backQr: { x: 855, y: 225, w: 130, h: 130, label: 'Bento 掃碼區' },     backWeb: { x: 82,  y: 556, w: 360, h: 40, label: '背面網址與副標', centered: false } },
-        hud_tech_spec:      { backBrand: { x: 84,  y: 78,  w: 520, h: 50,  label: '銘牌標題/Logo', centered: false },   backTagline: { x: 84,  y: 195, w: 720, h: 260, label: '銘牌業務規格', centered: false },     backQr: { x: 840, y: 415, w: 130, h: 130, label: '銘牌 QR Code' },      backWeb: { x: 84,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false } },
-        minimal_arch_line:  { backBrand: { x: 531, y: 105, w: 480, h: 80,  label: '黃金比例標題/Logo', centered: true },  backTagline: { x: 531, y: 270, w: 780, h: 170, label: '黃金比例業務內容', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        xmas_greeting_card: { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '聖誕標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '聖誕及新年祝福語', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        cny_festive_card:   { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '新春標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '新春賀年祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } },
-        ny_gala_spark:      { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '跨年標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '跨年盛典祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true } }
+        segmented_groups:   { backBrand: { x: 76,  y: 62,  w: 520, h: 48,  label: '背面頂部標題/Logo', centered: false }, backTagline: { x: 76,  y: 185, w: 740, h: 260, label: '客群分類業務內容', centered: false }, backQr: { x: 855, y: 430, w: 125, h: 125, label: '背面右下 QR Code' }, backWeb: { x: 76,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false }, backMap: defMap },
+        service_center_map: { backBrand: { x: 64,  y: 52,  w: 520, h: 48,  label: '背面頂部標題/Logo', centered: false }, backTagline: { x: 64,  y: 145, w: 435, h: 270, label: '客服中心服務說明', centered: false }, backQr: { x: 388, y: 445, w: 112, h: 112, label: '客服地圖 QR Code' }, backWeb: { x: 64,  y: 505, w: 300, h: 55, label: '背面網址與副標', centered: false }, backMap: { x: 530, y: 140, w: 470, h: 425, label: '客戶服務中心地圖', centered: false } },
+        centered_minimal:   { backBrand: { x: 531, y: 105, w: 480, h: 90,  label: '背面置中標題/Logo', centered: true },  backTagline: { x: 531, y: 280, w: 800, h: 150, label: '置中雙行業務內容', centered: true },  backQr: { x: 865, y: 440, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        vertical_list_card: { backBrand: { x: 531, y: 64,  w: 480, h: 80,  label: '背面頂部標題', centered: true },       backTagline: { x: 260, y: 185, w: 440, h: 245, label: '五大業務垂直清單', centered: false }, backQr: { x: 780, y: 215, w: 155, h: 155, label: '背面 QR Code' },      backWeb: { x: 531, y: 525, w: 380, h: 55, label: '背面網址與門市', centered: true },  backMap: defMap },
+        branch_directory:   { backBrand: { x: 52,  y: 42,  w: 960, h: 550, label: '雙欄全分店名錄', centered: false },     backTagline: { x: 52,  y: 42,  w: 480, h: 500, label: '全分店名錄區', centered: false },     backQr: { x: 895, y: 485, w: 115, h: 115, label: '名錄右下 QR Code' }, backWeb: { x: 54,  y: 565, w: 360, h: 40, label: '名錄底部網址', centered: false },   backMap: defMap },
+        classic_center:     { backBrand: { x: 531, y: 205, w: 420, h: 120, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 365, w: 680, h: 80,  label: '背面標語/業務', centered: true },     backQr: { x: 855, y: 425, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        qr_showcase:        { backBrand: { x: 95,  y: 185, w: 420, h: 110, label: '背面品牌標誌', centered: false },      backTagline: { x: 95,  y: 330, w: 480, h: 120, label: '背面標語/業務', centered: false },    backQr: { x: 700, y: 175, w: 230, h: 230, label: '背面大型 QR Code' }, backWeb: { x: 95,  y: 525, w: 360, h: 45, label: '背面網址與副標', centered: false }, backMap: defMap },
+        luxe_frame:         { backBrand: { x: 531, y: 185, w: 420, h: 110, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 340, w: 680, h: 110, label: '背面標語/業務', centered: true },     backQr: { x: 840, y: 400, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 530, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        triple_features:    { backBrand: { x: 531, y: 95,  w: 420, h: 90,  label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 255, w: 820, h: 200, label: '三大業務特點', centered: true },      backQr: { x: 855, y: 455, w: 120, h: 120, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        giant_qr_card:      { backBrand: { x: 110, y: 190, w: 380, h: 100, label: '背面品牌標誌', centered: false },      backTagline: { x: 110, y: 325, w: 420, h: 120, label: '背面標語', centered: false },        backQr: { x: 650, y: 135, w: 290, h: 290, label: '巨型 QR Code' },      backWeb: { x: 110, y: 525, w: 360, h: 45, label: '背面網址與副標', centered: false }, backMap: defMap },
+        diagonal_split:     { backBrand: { x: 531, y: 195, w: 360, h: 100, label: '背面品牌標誌', centered: true },       backTagline: { x: 531, y: 345, w: 400, h: 100, label: '斜切區標語', centered: true },       backQr: { x: 830, y: 410, w: 140, h: 140, label: '斜切區 QR Code' },   backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        ai_circuit_core:    { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'AI 核心標題/Logo', centered: false }, backTagline: { x: 82,  y: 195, w: 720, h: 260, label: 'AI 業務範疇內容', centered: false },  backQr: { x: 845, y: 425, w: 130, h: 130, label: '背面 QR Code' },      backWeb: { x: 82,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false }, backMap: defMap },
+        modern_white_bento: { backBrand: { x: 82,  y: 72,  w: 520, h: 50,  label: 'Bento 標題/Logo', centered: false },  backTagline: { x: 82,  y: 190, w: 690, h: 265, label: 'Bento 業務模組卡', centered: false }, backQr: { x: 855, y: 225, w: 130, h: 130, label: 'Bento 掃碼區' },     backWeb: { x: 82,  y: 556, w: 360, h: 40, label: '背面網址與副標', centered: false }, backMap: defMap },
+        hud_tech_spec:      { backBrand: { x: 84,  y: 78,  w: 520, h: 50,  label: '銘牌標題/Logo', centered: false },   backTagline: { x: 84,  y: 195, w: 720, h: 260, label: '銘牌業務規格', centered: false },     backQr: { x: 840, y: 415, w: 130, h: 130, label: '銘牌 QR Code' },      backWeb: { x: 84,  y: 530, w: 360, h: 45, label: '背面網址與副標', centered: false }, backMap: defMap },
+        minimal_arch_line:  { backBrand: { x: 531, y: 105, w: 480, h: 80,  label: '黃金比例標題/Logo', centered: true },  backTagline: { x: 531, y: 270, w: 780, h: 170, label: '黃金比例業務內容', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        xmas_greeting_card: { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '聖誕標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '聖誕及新年祝福語', centered: true },  backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        cny_festive_card:   { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '新春標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '新春賀年祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap },
+        ny_gala_spark:      { backBrand: { x: 531, y: 92,  w: 520, h: 80,  label: '跨年標題/Logo', centered: true },     backTagline: { x: 531, y: 245, w: 780, h: 190, label: '跨年盛典祝福語', centered: true },    backQr: { x: 855, y: 435, w: 125, h: 125, label: '背面 QR Code' },      backWeb: { x: 531, y: 535, w: 360, h: 45, label: '背面網址與副標', centered: true },  backMap: defMap }
       };
       return JSON.parse(JSON.stringify(map[bLayout] || map.segmented_groups));
     }
 
     function getDefaultPortraitBack(bLayout) {
-      if (['segmented_groups', 'ai_circuit_core', 'modern_white_bento', 'hud_tech_spec'].includes(bLayout)) {
+      const defPortraitMap = { x: 64, y: 410, w: 510, h: 375, label: '客戶服務中心地圖', centered: false };
+      if (bLayout === 'service_center_map') {
+        return {
+          backBrand:   { x: 319, y: 58,  w: 510, h: 55,  label: '背面頂部標題/Logo', centered: true },
+          backTagline: { x: 64,  y: 155, w: 510, h: 225, label: '客服中心服務說明', centered: false },
+          backMap:     defPortraitMap,
+          backQr:      { x: 64,  y: 820, w: 135, h: 135, label: '客服地圖 QR Code' },
+          backWeb:     { x: 222, y: 850, w: 350, h: 60,  label: '背面網址與副標', centered: false }
+        };
+      } else if (['segmented_groups', 'ai_circuit_core', 'modern_white_bento', 'hud_tech_spec'].includes(bLayout)) {
         return {
           backBrand:   { x: 64,  y: 74,  w: 510, h: 50,  label: '背面頂部標題/Logo', centered: false },
           backTagline: { x: 64,  y: 198, w: 510, h: 420, label: '背面業務內容區', centered: false },
           backQr:      { x: 244, y: 725, w: 150, h: 150, label: '背面置中 QR Code' },
-          backWeb:     { x: 319, y: 945, w: 360, h: 50,  label: '背面網址與副標', centered: true }
+          backWeb:     { x: 319, y: 945, w: 360, h: 50,  label: '背面網址與副標', centered: true },
+          backMap:     defPortraitMap
         };
       } else if (bLayout === 'vertical_list_card') {
         return {
           backBrand:   { x: 319, y: 75,  w: 480, h: 80,  label: '背面頂部標題', centered: true },
           backTagline: { x: 165, y: 225, w: 360, h: 290, label: '五大業務垂直清單', centered: false },
           backQr:      { x: 244, y: 635, w: 150, h: 150, label: '背面置中 QR Code' },
-          backWeb:     { x: 319, y: 920, w: 380, h: 60,  label: '背面網址與門市', centered: true }
+          backWeb:     { x: 319, y: 920, w: 380, h: 60,  label: '背面網址與門市', centered: true },
+          backMap:     defPortraitMap
         };
       }
       return {
         backBrand:   { x: 319, y: 140, w: 460, h: 110, label: '背面品牌標誌', centered: true },
         backTagline: { x: 319, y: 330, w: 510, h: 260, label: '背面標語/業務', centered: true },
         backQr:      { x: 244, y: 690, w: 150, h: 150, label: '背面 QR Code' },
-        backWeb:     { x: 319, y: 945, w: 360, h: 50,  label: '背面網址與副標', centered: true }
+        backWeb:     { x: 319, y: 945, w: 360, h: 50,  label: '背面網址與副標', centered: true },
+        backMap:     defPortraitMap
       };
     }
 
@@ -1713,6 +1772,15 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       else renderAll();
     }
 
+    function toggleBackMapEditor() {
+      const showMap = document.getElementById('showBackMap').checked;
+      document.getElementById('backMapEditor').classList.toggle('hidden', !showMap);
+      if (showMap) {
+        const sizeSlider = document.getElementById('sizeBackMap');
+        if (sizeSlider) sizeSlider.value = isPortrait() ? '510' : '460';
+      }
+    }
+
     // ==================== 5. 字體預載與風格組合 ====================
     function applyFontPairPreset(presetKey) {
       const fp = FONT_PAIR_PRESETS[presetKey];
@@ -1793,7 +1861,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       'email', 'website', 'facebook', 'phone', 'fax', 'whatsapp', 'address', 'addressEn',
       'backContentPreset', 'backLayout', 'backLogoPosPreset', 'backColumns', 'backTextAlign', 'backDividerStyle',
       'backThemePreset', 'backColorBg', 'backColorAccent', 'backColorText',
-      'showBackLogo', 'showBackQr', 'showBackTagline', 'showBackWeb', 'showBackWatermark', 'useImageLogoOnBack',
+      'showBackLogo', 'showBackQr', 'showBackTagline', 'showBackWeb', 'showBackMap', 'showBackWatermark', 'useImageLogoOnBack',
+      'backMapTitle', 'backMapStyle', 'backMapAddress', 'backMapSubNote', 'sizeBackMap',
       'backHeaderTitle', 'backTaglineText', 'backFooterSub', 'backQrCaption', 'dirLeftText', 'dirRightText',
       'sizeBackLogo', 'sizeBackText', 'sizeBackLineHeight', 'sizeBackQr',
       'brandPreset', 'layoutStyle', 'colorBg', 'colorAccent', 'colorText',
@@ -1817,7 +1886,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         dataUrl: l.dataUrl || '', wallText: l.wallText || ''
       }));
       return {
-        version: '21.0',
+        version: '21.5',
         timestamp: Date.now(),
         fields,
         landscapeFrontPos,
@@ -1940,6 +2009,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const isDir = bLayout === 'branch_directory';
       document.getElementById('standardBackTextEditor').classList.toggle('hidden', isDir);
       document.getElementById('directoryBackEditor').classList.toggle('hidden', !isDir);
+      document.getElementById('backMapEditor').classList.toggle('hidden', !document.getElementById('showBackMap')?.checked);
 
       const backThemeKey = document.getElementById('backThemePreset').value;
       document.getElementById('backCustomColorsBox').classList.toggle('hidden', backThemeKey === 'sync' || backThemeKey === 'invert_accent');
@@ -2187,7 +2257,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       renderAll();
     }
 
-    // ==================== 8. 快取式紙張材質模擬器 (60FPS 零延遲) ====================
+    // ==================== 8. 快取式紙張材質模擬器 ====================
     function applyTextureSettings() {
       const style = document.getElementById('textureStyle').value;
       const opacity = parseInt(document.getElementById('textureOpacity').value, 10) || 18;
@@ -2498,7 +2568,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       showAutoSaveFeedback('🎯 區塊已水平置中');
     }
 
-    // ==================== 11. 繪製背景幾何與 AI 科技紋理 ====================
+    // ==================== 11. 繪製背景幾何、節慶紋理與 300 DPI 客戶服務中心向量地圖 ====================
     function drawSnowflakeVector(ctx, cx, cy, radius, color, alpha = 0.25) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -2509,17 +2579,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       for (let i = 0; i < 6; i++) {
         ctx.rotate(Math.PI / 3);
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -radius);
-        // 結晶分支
-        ctx.moveTo(0, -radius * 0.45);
-        ctx.lineTo(-radius * 0.22, -radius * 0.65);
-        ctx.moveTo(0, -radius * 0.45);
-        ctx.lineTo(radius * 0.22, -radius * 0.65);
-        ctx.moveTo(0, -radius * 0.72);
-        ctx.lineTo(-radius * 0.16, -radius * 0.88);
-        ctx.moveTo(0, -radius * 0.72);
-        ctx.lineTo(radius * 0.16, -radius * 0.88);
+        ctx.moveTo(0, 0); ctx.lineTo(0, -radius);
+        ctx.moveTo(0, -radius * 0.45); ctx.lineTo(-radius * 0.22, -radius * 0.65);
+        ctx.moveTo(0, -radius * 0.45); ctx.lineTo(radius * 0.22, -radius * 0.65);
+        ctx.moveTo(0, -radius * 0.72); ctx.lineTo(-radius * 0.16, -radius * 0.88);
+        ctx.moveTo(0, -radius * 0.72); ctx.lineTo(radius * 0.16, -radius * 0.88);
         ctx.stroke();
       }
       ctx.restore();
@@ -2530,13 +2594,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.strokeStyle = color;
       ctx.globalAlpha = alpha;
       const pad = 28;
-      // 外雙框線
       ctx.lineWidth = 2;
       ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
       ctx.lineWidth = 1;
       ctx.strokeRect(pad + 6, pad + 6, W - (pad + 6) * 2, H - (pad + 6) * 2);
 
-      // 四角中式回紋窗花角飾
       const corners = [
         { x: pad, y: pad, sx: 1, sy: 1 },
         { x: W - pad, y: pad, sx: -1, sy: 1 },
@@ -2576,6 +2638,326 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.restore();
     }
 
+    // 🗺️ 300 DPI 客戶服務中心向量導航地圖 (深水埗高登電腦中心一樓 37-38 號舖)
+    function drawServiceCenterVectorMap(ctx, x, y, mapW, data, backBg, backBrandColor, backTextColor) {
+      const mapH = Math.round(mapW * 0.86);
+      const mapStyle = data.backMapStyle || 'theme_adaptive';
+      const bgRgb = hexToRgb(backBg);
+      const cardIsDark = (0.299 * bgRgb.r + 0.587 * bgRgb.g + 0.114 * bgRgb.b) / 255 < 0.48;
+
+      // 依地圖風格決定色票
+      let panelBg, mapAreaBg, roadFill, roadStroke, blockFill, blockStroke, mallFill, mallStroke, pinColor, titleColor, subColor, isBlueprint = false;
+      if (mapStyle === 'classic_nav') {
+        panelBg = '#FFFFFF';
+        mapAreaBg = '#EEF2F6';
+        roadFill = '#FFFFFF';
+        roadStroke = '#CBD5E1';
+        blockFill = '#E2E8F0';
+        blockStroke = '#CBD5E1';
+        mallFill = '#FEE2E2';
+        mallStroke = '#DC2626';
+        pinColor = '#DC2626';
+        titleColor = '#0F172A';
+        subColor = '#475569';
+      } else if (mapStyle === 'blueprint_tech') {
+        isBlueprint = true;
+        panelBg = cardIsDark ? '#0B132B' : '#0F172A';
+        mapAreaBg = '#091124';
+        roadFill = '#132240';
+        roadStroke = '#38BDF8';
+        blockFill = 'rgba(56, 189, 248, 0.06)';
+        blockStroke = 'rgba(56, 189, 248, 0.28)';
+        mallFill = 'rgba(56, 189, 248, 0.22)';
+        mallStroke = '#38BDF8';
+        pinColor = '#FACC15';
+        titleColor = '#F8FAFC';
+        subColor = '#93C5FD';
+      } else {
+        // theme_adaptive: 跟隨名片主題無縫融合
+        panelBg = cardIsDark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.92)';
+        mapAreaBg = cardIsDark ? 'rgba(15,23,42,0.75)' : '#F4F6F9';
+        roadFill = cardIsDark ? 'rgba(255,255,255,0.10)' : '#FFFFFF';
+        roadStroke = cardIsDark ? 'rgba(255,255,255,0.22)' : '#D5DCE4';
+        blockFill = cardIsDark ? 'rgba(255,255,255,0.03)' : '#E9EEF4';
+        blockStroke = cardIsDark ? 'rgba(255,255,255,0.08)' : '#DCE3EC';
+        mallFill = backBrandColor + (cardIsDark ? '38' : '22');
+        mallStroke = backBrandColor;
+        pinColor = backBrandColor;
+        titleColor = backTextColor;
+        subColor = backTextColor;
+      }
+
+      const zhFont = data.fontBackZh || "'Noto Sans TC', sans-serif";
+      const enFont = data.fontBackEn || "'Inter', sans-serif";
+      const mixedFont = buildMixedFontFamily(enFont, zhFont);
+
+      ctx.save();
+
+      // 1. 地圖外框容器
+      ctx.fillStyle = panelBg;
+      ctx.strokeStyle = cardIsDark && mapStyle === 'theme_adaptive' ? backBrandColor + '55' : (isBlueprint ? '#38BDF866' : 'rgba(15,23,42,0.16)');
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, mapW, mapH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2. 頂部標題列 (Title + 1/F 37-38號舖徽章)
+      const headH = Math.round(mapH * 0.135);
+      ctx.fillStyle = pinColor;
+      ctx.beginPath();
+      ctx.roundRect(x, y, mapW, headH, [15, 15, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 ${Math.max(13, Math.round(mapW * 0.033))}px ${mixedFont}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const titleStr = (data.backMapTitle || '客戶服務中心  Service Center').trim();
+      ctx.fillText(`📍 ${titleStr}`, x + 14, y + headH / 2 + 0.5, mapW - 140);
+
+      // 右側樓層舖位膠囊標章
+      const pillText = '1/F 37-38號舖';
+      ctx.font = `700 ${Math.max(11, Math.round(mapW * 0.026))}px ${mixedFont}`;
+      const pillW = ctx.measureText(pillText).width + 18;
+      const pillH = Math.round(headH * 0.62);
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath();
+      ctx.roundRect(x + mapW - pillW - 12, y + (headH - pillH) / 2, pillW, pillH, pillH / 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.fillText(pillText, x + mapW - pillW / 2 - 12, y + headH / 2 + 0.5);
+
+      // 3. 地圖主繪圖視窗
+      const footH = Math.round(mapH * 0.175);
+      const viewX = x + 10;
+      const viewY = y + headH + 8;
+      const viewW = mapW - 20;
+      const viewH = mapH - headH - footH - 14;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(viewX, viewY, viewW, viewH, 10);
+      ctx.clip();
+
+      ctx.fillStyle = mapAreaBg;
+      ctx.fillRect(viewX, viewY, viewW, viewH);
+
+      // 藍圖網格底紋
+      if (isBlueprint) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.lineWidth = 1;
+        const step = Math.max(16, Math.round(viewW / 18));
+        for (let gx = viewX; gx < viewX + viewW; gx += step) {
+          ctx.beginPath(); ctx.moveTo(gx, viewY); ctx.lineTo(gx, viewY + viewH); ctx.stroke();
+        }
+        for (let gy = viewY; gy < viewY + viewH; gy += step) {
+          ctx.beginPath(); ctx.moveTo(viewX, gy); ctx.lineTo(viewX + viewW, gy); ctx.stroke();
+        }
+      }
+
+      // 街道幾何座標 (深水埗高登電腦中心真實方位)
+      const yenChowX  = viewX + Math.round(viewW * 0.24); // 欽州街 (左直街)
+      const kweilinX  = viewX + Math.round(viewW * 0.86); // 桂林街 (右直街)
+      const fukWaY    = viewY + Math.round(viewH * 0.25); // 福華街 (上橫街)
+      const cswRdY    = viewY + Math.round(viewH * 0.84); // 長沙灣道 (下橫街)
+      const roadW_V   = Math.max(22, Math.round(viewW * 0.072));
+      const roadW_H   = Math.max(20, Math.round(viewH * 0.088));
+
+      // 周邊街區建築方塊
+      ctx.fillStyle = blockFill;
+      ctx.strokeStyle = blockStroke;
+      ctx.lineWidth = 1;
+      // 左上街區
+      ctx.fillRect(viewX + 6, viewY + 6, yenChowX - roadW_V / 2 - viewX - 10, fukWaY - roadW_H / 2 - viewY - 10);
+      // 左下街區 (深水埗站方向)
+      ctx.fillRect(viewX + 6, fukWaY + roadW_H / 2 + 6, yenChowX - roadW_V / 2 - viewX - 10, cswRdY - roadW_H / 2 - fukWaY - roadW_H / 2 - 12);
+      // 上方街區 (黄金電腦商場方向)
+      const topBlkX = yenChowX + roadW_V / 2 + 6;
+      const topBlkW = kweilinX - roadW_V / 2 - topBlkX - 6;
+      const topBlkH = fukWaY - roadW_H / 2 - viewY - 10;
+      if (topBlkH > 12) {
+        ctx.fillRect(topBlkX, viewY + 6, topBlkW, topBlkH);
+        ctx.fillStyle = subColor + '99';
+        ctx.font = `500 ${Math.max(9, Math.round(mapW * 0.021))}px ${zhFont}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('黃金電腦商場方向', topBlkX + topBlkW / 2, viewY + 6 + topBlkH / 2);
+      }
+
+      // 繪製道路網 (先描邊再填色形成立體街道交叉口)
+      ctx.fillStyle = roadStroke;
+      ctx.fillRect(yenChowX - roadW_V / 2 - 1.5, viewY, roadW_V + 3, viewH);
+      ctx.fillRect(kweilinX - roadW_V / 2 - 1.5, viewY, roadW_V + 3, viewH);
+      ctx.fillRect(viewX, fukWaY - roadW_H / 2 - 1.5, viewW, roadW_H + 3);
+      ctx.fillRect(viewX, cswRdY - roadW_H / 2 - 1.5, viewW, roadW_H + 3);
+
+      ctx.fillStyle = roadFill;
+      ctx.fillRect(yenChowX - roadW_V / 2, viewY, roadW_V, viewH);
+      ctx.fillRect(kweilinX - roadW_V / 2, viewY, roadW_V, viewH);
+      ctx.fillRect(viewX, fukWaY - roadW_H / 2, viewW, roadW_H);
+      ctx.fillRect(viewX, cswRdY - roadW_H / 2, viewW, roadW_H);
+
+      // 街道名稱標註
+      const streetFontSz = Math.max(9.5, Math.round(mapW * 0.023));
+      ctx.fillStyle = isBlueprint ? '#7DD3FC' : (cardIsDark && mapStyle === 'theme_adaptive' ? '#CBD5E1' : '#334155');
+      ctx.font = `700 ${streetFontSz}px ${mixedFont}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // 福華街
+      ctx.fillText('福華街  FUK WA ST.', (yenChowX + kweilinX) / 2, fukWaY);
+      // 長沙灣道
+      ctx.fillText('長沙灣道  CHEUNG SHA WAN RD.', (yenChowX + kweilinX) / 2, cswRdY);
+
+      // 欽州街 (直向文字)
+      ctx.save();
+      ctx.translate(yenChowX, (fukWaY + cswRdY) / 2 + 12);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('欽州街 YEN CHOW ST.', 0, 0);
+      ctx.restore();
+
+      // 桂林街 (直向文字)
+      ctx.save();
+      ctx.translate(kweilinX, (fukWaY + cswRdY) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('桂林街 KWEILIN ST.', 0, 0);
+      ctx.restore();
+
+      // 4. 高亮目標建築：高登電腦中心 (Golden Computer Centre)
+      const mallX = yenChowX + roadW_V / 2 + 8;
+      const mallY = fukWaY + roadW_H / 2 + 8;
+      const mallW = kweilinX - roadW_V / 2 - mallX - 8;
+      const mallH = cswRdY - roadW_H / 2 - mallY - 8;
+
+      ctx.fillStyle = mallFill;
+      ctx.strokeStyle = mallStroke;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(mallX, mallY, mallW, mallH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // 建築內部 1/F 平面分區示意格線
+      ctx.strokeStyle = mallStroke + '44';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mallX + mallW * 0.48, mallY + 6);
+      ctx.lineTo(mallX + mallW * 0.48, mallY + mallH - 6);
+      ctx.moveTo(mallX + 6, mallY + mallH * 0.52);
+      ctx.lineTo(mallX + mallW - 6, mallY + mallH * 0.52);
+      ctx.stroke();
+
+      // 高登電腦中心建築標題
+      ctx.fillStyle = isBlueprint ? '#FFFFFF' : titleColor;
+      ctx.font = `700 ${Math.max(11, Math.round(mapW * 0.027))}px ${zhFont}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('高登電腦中心', mallX + 10, mallY + 8);
+      ctx.font = `600 ${Math.max(9, Math.round(mapW * 0.020))}px ${enFont}`;
+      ctx.globalAlpha = 0.8;
+      ctx.fillText('Golden Computer Centre', mallX + 10, mallY + 10 + Math.max(12, Math.round(mapW * 0.029)));
+      ctx.globalAlpha = 1;
+
+      // 5. 港鐵深水埗站 D2 出口標記與步行指引虛線
+      const mtrX = yenChowX - roadW_V / 2 - 4;
+      const mtrY = fukWaY + roadW_H / 2 + 12;
+      const mtrW = Math.max(66, Math.round(mapW * 0.165));
+      const mtrH = 26;
+      const mtrBoxX = Math.max(viewX + 6, mtrX - mtrW);
+
+      ctx.fillStyle = '#B91C1C';
+      ctx.beginPath();
+      ctx.roundRect(mtrBoxX, mtrY, mtrW, mtrH, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 ${Math.max(9.5, Math.round(mapW * 0.022))}px ${mixedFont}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🚇 港鐵 D2 出口', mtrBoxX + mtrW / 2, mtrY + mtrH / 2 + 0.5);
+
+      // 步行指引虛線 (從 D2 出口橫過欽州街直達高登一樓 37-38 號舖)
+      const targetPinX = mallX + Math.round(mallW * 0.66);
+      const targetPinY = mallY + Math.round(mallH * 0.64);
+      ctx.save();
+      ctx.strokeStyle = isBlueprint ? '#FACC15' : '#DC2626';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(mtrBoxX + mtrW, mtrY + mtrH / 2);
+      ctx.lineTo(mallX + 12, mtrY + mtrH / 2);
+      ctx.lineTo(targetPinX, targetPinY);
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. 目標舖位高亮框：「1/F 37-38號舖」 + 發光定位 Pin
+      const shopBoxW = Math.max(94, Math.round(mallW * 0.46));
+      const shopBoxH = Math.max(36, Math.round(mallH * 0.40));
+      const shopBoxX = mallX + mallW - shopBoxW - 8;
+      const shopBoxY = mallY + mallH - shopBoxH - 8;
+
+      ctx.fillStyle = pinColor;
+      ctx.beginPath();
+      ctx.roundRect(shopBoxX, shopBoxY, shopBoxW, shopBoxH, 7);
+      ctx.fill();
+
+      // 脈衝光環與水滴定位針
+      const px = shopBoxX + shopBoxW / 2;
+      const py = shopBoxY - 4;
+      ctx.fillStyle = pinColor + '38';
+      ctx.beginPath(); ctx.arc(px, py - 10, 14, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = isBlueprint ? '#FACC15' : '#EF4444';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(px, py - 12, 8, Math.PI, 0, false);
+      ctx.lineTo(px, py);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(px, py - 12, 3, 0, Math.PI * 2); ctx.fill();
+
+      // 舖位文字標籤
+      ctx.fillStyle = isBlueprint ? '#091124' : '#FFFFFF';
+      ctx.font = `800 ${Math.max(10.5, Math.round(mapW * 0.025))}px ${mixedFont}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('1/F 37-38號舖', shopBoxX + shopBoxW / 2, shopBoxY + shopBoxH * 0.36);
+      ctx.font = `600 ${Math.max(8.5, Math.round(mapW * 0.019))}px ${enFont}`;
+      ctx.fillText('Shop 37-38, 1/F', shopBoxX + shopBoxW / 2, shopBoxY + shopBoxH * 0.72);
+
+      // 指南針 N 標記
+      const compX = viewX + viewW - 18, compY = viewY + 18;
+      ctx.fillStyle = isBlueprint ? 'rgba(56,189,248,0.2)' : 'rgba(15,23,42,0.12)';
+      ctx.beginPath(); ctx.arc(compX, compY, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = isBlueprint ? '#38BDF8' : titleColor;
+      ctx.font = `800 10px 'Montserrat', sans-serif`;
+      ctx.fillText('N', compX, compY + 0.5);
+
+      ctx.restore(); // 結束視窗裁切
+
+      // 7. 底部完整中文地址與交通說明欄
+      const footY = y + mapH - footH;
+      ctx.fillStyle = titleColor;
+      ctx.font = `700 ${Math.max(11.5, Math.round(mapW * 0.029))}px ${mixedFont}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      const addrLine = (data.backMapAddress || '深水埗高登電腦中心一樓 37-38 號舖').trim();
+      ctx.fillText(addrLine, x + 14, footY + 4, mapW - 28);
+
+      ctx.fillStyle = subColor;
+      ctx.globalAlpha = 0.85;
+      ctx.font = `500 ${Math.max(10, Math.round(mapW * 0.024))}px ${mixedFont}`;
+      const noteLine = (data.backMapSubNote || '深水埗站 D2 出口 • Shop 37-38, 1/F').trim();
+      ctx.fillText(noteLine, x + 14, footY + 6 + Math.max(14, Math.round(mapW * 0.032)), mapW - 28);
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+      return { w: mapW, h: mapH };
+    }
+
     function drawFrontTechAndWhiteEffects(ctx, W, H, data, pos, portrait) {
       const layout = data.layout;
       const bgRgb = hexToRgb(data.bg);
@@ -2588,13 +2970,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         radGrad.addColorStop(1, data.accent + '00');
         ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
 
-        // 精緻雙層節慶金框
         ctx.strokeStyle = data.accent + '66'; ctx.lineWidth = 2;
         ctx.strokeRect(28, 28, W - 56, H - 56);
         ctx.strokeStyle = data.accent + '28'; ctx.lineWidth = 1;
         ctx.strokeRect(35, 35, W - 70, H - 70);
 
-        // 向量雪花結晶點綴
         drawSnowflakeVector(ctx, W - 95, 92, 46, data.accent, isDark ? 0.32 : 0.22);
         drawSnowflakeVector(ctx, W - 165, 148, 24, data.accent, isDark ? 0.24 : 0.16);
         drawSnowflakeVector(ctx, 88, H - 78, 32, data.accent, isDark ? 0.22 : 0.14);
@@ -2613,7 +2993,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
         drawChineseCornerLattice(ctx, W, H, data.accent, isDark ? 0.68 : 0.52);
 
-        // 右側傳統吉祥雙環紋樣
         ctx.strokeStyle = data.accent + (isDark ? '24' : '16');
         ctx.lineWidth = 1.6;
         const rx = portrait ? W * 0.78 : W - 135, ry = portrait ? H * 0.22 : H * 0.48;
@@ -2630,13 +3009,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         radGrad.addColorStop(1, data.accent + '00');
         ctx.fillStyle = radGrad; ctx.fillRect(0, 0, W, H);
 
-        // 璀璨星芒與流光線條
         drawStarburstSpark(ctx, W - 110, 95, 28, data.accent, 0.55);
         drawStarburstSpark(ctx, W - 175, 140, 14, data.accent, 0.42);
         drawStarburstSpark(ctx, W - 75, 165, 11, data.accent, 0.38);
         drawStarburstSpark(ctx, 90, H - 72, 16, data.accent, 0.30);
 
-        // 香檳金微光點陣
         ctx.fillStyle = data.accent;
         for (let i = 0; i < 24; i++) {
           ctx.globalAlpha = 0.15 + (i % 4) * 0.08;
@@ -2792,7 +3169,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.restore();
     }
 
-    // ==================== 12. 輔助繪圖組件 (圖示、品牌標誌、QR、認證角標、自訂圖層) ====================
+    // ==================== 12. 輔助繪圖組件 ====================
     function drawContactIcon(ctx, type, x, y, size, accentColor) {
       ctx.save();
       const r = size / 2, cx = x + r, cy = y + r;
@@ -2895,6 +3272,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       } else if (mode === 'facebook') {
         const rawFb = data.facebook || 'www.facebook.com/Centralfield/';
         return rawFb.startsWith('http') ? rawFb : `https://${rawFb}`;
+      } else if (mode === 'map_service') {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Shop 37-38, 1/F, Golden Computer Centre, Sham Shui Po, Kowloon, Hong Kong')}`;
       } else if (mode === 'map') {
         return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((data.address || data.company).replace(/\n/g, ' '))}`;
       } else if (mode === 'email') {
@@ -2905,7 +3284,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       return fullWeb;
     }
 
-    // 統一 QR Code 繪製引擎：同時支援「高清 FPS 轉數快」與「動態 QR + 中央文字/Logo 徽章」
     function drawCardQRCode(ctx, side, x, y, qrSize, qrPayload, cardBgHex, cardAccentHex, cardTextHex, qrColorStyle) {
       const fpsTarget = document.getElementById('fpsApplyTarget').value;
       const useFpsHere = fpsCrispCanvas && (fpsTarget === 'both' || fpsTarget === side);
@@ -2961,7 +3339,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       }
       ctx.drawImage(qrCanvas, x, y, qrSize, qrSize);
 
-      // 繪製 QR 中央品牌徽章 (支援文字或已上傳的 Logo)
       if (useCenterBadge) {
         const badgeSize = Math.round(qrSize * 0.25);
         const bx = Math.round(x + (qrSize - badgeSize) / 2);
@@ -3121,6 +3498,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const sizeBackText = parseInt(document.getElementById('sizeBackText').value, 10) || 22;
       const sizeBackLineHeight = parseFloat(document.getElementById('sizeBackLineHeight')?.value) || 1.58;
       const sizeBackQr = parseInt(document.getElementById('sizeBackQr')?.value, 10) || 125;
+      const sizeBackMap = parseInt(document.getElementById('sizeBackMap')?.value, 10) || 460;
 
       document.getElementById('val-logoSize').textContent = `${sizeLogo} px`;
       document.getElementById('val-sinceSize').textContent = `${sizeSince} px`;
@@ -3132,6 +3510,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       document.getElementById('val-backTextSize').textContent = `${sizeBackText} px`;
       if (document.getElementById('val-backLineHeight')) document.getElementById('val-backLineHeight').textContent = `${sizeBackLineHeight.toFixed(2)}×`;
       if (document.getElementById('val-backQrSize')) document.getElementById('val-backQrSize').textContent = sizeBackQr === FPS_2CM_PX_AT_300DPI ? `${sizeBackQr} px (2×2cm)` : `${sizeBackQr} px`;
+      if (document.getElementById('val-backMapSize')) document.getElementById('val-backMapSize').textContent = `${sizeBackMap} px`;
 
       const fQrModeEl = document.getElementById('frontQrMode');
       const bQrModeEl = document.getElementById('backQrMode');
@@ -3196,8 +3575,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         showBackQr: document.getElementById('showBackQr').checked,
         showBackTagline: document.getElementById('showBackTagline').checked,
         showBackWeb: document.getElementById('showBackWeb').checked,
+        showBackMap: document.getElementById('showBackMap')?.checked || false,
         showBackWatermark: document.getElementById('showBackWatermark')?.checked || false,
         useImageLogoOnBack: document.getElementById('useImageLogoOnBack').checked,
+        backMapTitle: document.getElementById('backMapTitle')?.value || '客戶服務中心  Service Center',
+        backMapStyle: document.getElementById('backMapStyle')?.value || 'theme_adaptive',
+        backMapAddress: document.getElementById('backMapAddress')?.value || '深水埗高登電腦中心一樓 37-38 號舖',
+        backMapSubNote: document.getElementById('backMapSubNote')?.value || '深水埗站 D2 出口 • Shop 37-38, 1/F',
+        sizeBackMap,
         backHeaderTitle: document.getElementById('backHeaderTitle').value,
         backTaglineText: document.getElementById('backTaglineText').value,
         backFooterSub: document.getElementById('backFooterSub').value.trim(),
@@ -3216,13 +3601,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const pos = getActiveFrontPos();
       const frontMixedFont = buildMixedFontFamily(data.fontFrontEn, data.fontFrontZh);
 
-      // 1. 底色 + 幾何科技構圖 + 紙張材質
       ctx.fillStyle = data.bg;
       ctx.fillRect(0, 0, W, H);
       drawFrontTechAndWhiteEffects(ctx, W, H, data, pos, portrait);
       drawPaperTextureOverlay(ctx, textureState.front, textureState.opacity);
 
-      // 2. 品牌 Logo 與 Since 年份
       const bPos = pos.brand;
       const maxLogoW = portrait ? (W - 110) : 470;
       if (bPos.autoRight && !bPos.centered) {
@@ -3239,7 +3622,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const brandMetrics = drawBrandAndSince(ctx, bPos.x, bPos.y, data.sizeLogo, data.sizeSince, data, !!bPos.centered, data.bg, null, null, maxLogoW, data.fontFrontBrand);
       bPos.drawX = brandMetrics.drawX; bPos.w = brandMetrics.w; bPos.h = brandMetrics.h;
 
-      // 3. 公司副標 + 姓名 + 職銜
       const pPos = pos.profile;
       const pCenter = !!pPos.centered;
       ctx.save();
@@ -3283,7 +3665,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       pPos.drawX = pCenter ? pPos.x - maxProfileW / 2 : pPos.x;
       ctx.restore();
 
-      // 4. 通訊圖示清單
       const cPos = pos.contacts;
       const contactRows = [
         { type: 'email', val: data.email }, { type: 'web', val: data.website }, { type: 'facebook', val: data.facebook },
@@ -3302,7 +3683,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       cPos.w = maxContactW; cPos.h = Math.max(50, contactRows.length * lineH); cPos.drawX = cPos.x;
       ctx.restore();
 
-      // 5. 雙語地址
       const aPos = pos.addressBlock;
       ctx.save(); ctx.fillStyle = data.text; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
       const addrFontSz = portrait ? Math.min(18, data.sizeContact) : data.sizeContact;
@@ -3318,14 +3698,12 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       aPos.w = maxAddrW; aPos.h = Math.max(60, addrY - aPos.y); aPos.drawX = aPos.x;
       ctx.restore();
 
-      // 6. 正面 QR Code (或高清 FPS)
       if (data.showQrFront) {
         const qPos = pos.qrcode;
         qPos.w = data.sizeQr; qPos.h = data.sizeQr; qPos.drawX = qPos.x;
         drawCardQRCode(ctx, 'front', qPos.x, qPos.y, data.sizeQr, buildQRPayload(data.frontQrMode, data.frontQrCustom, data), data.bg, data.accent, data.text, data.qrColorStyle);
       }
 
-      // 7. 認證角標 + 自訂圖層 + 互動輔助線
       drawTechBadges(ctx, 'front', data);
       drawCustomLayers(ctx, 'front', data);
 
@@ -3424,7 +3802,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillRect(0, 0, W, H);
       drawPaperTextureOverlay(ctx, textureState.back, textureState.opacity);
 
-      // 背面背景大型浮水印 (尊尚印刷質感)
+      // 背面背景大型浮水印
       if (data.showBackWatermark) {
         ctx.save();
         ctx.globalAlpha = isDark ? 0.055 : 0.048;
@@ -3446,6 +3824,12 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
       if (data.backLayout === 'branch_directory') {
         renderBranchDirectoryBack(ctx, W, H, data, backBg, backBrandColor, backTextColor);
+        if (data.showBackMap) {
+          if (!bPos.backMap) bPos.backMap = { x: 545, y: 145, w: 455, h: 410, label: '客戶服務中心地圖', centered: false };
+          const mp = bPos.backMap;
+          const mapDim = drawServiceCenterVectorMap(ctx, mp.x, mp.y, data.sizeBackMap || 460, data, backBg, backBrandColor, backTextColor);
+          mp.w = mapDim.w; mp.h = mapDim.h; mp.drawX = mp.x;
+        }
         if (data.showBackQr) {
           const qp = bPos.backQr;
           const dirQrSz = Math.min(130, data.sizeBackQr || 110);
@@ -3458,7 +3842,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         return;
       }
 
-      // 輔助函式：繪製可選樣式的頂部分隔線
       function drawBackDividerLine(x, y, width) {
         if (data.backDividerStyle === 'none') return;
         ctx.save();
@@ -3485,6 +3868,12 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.save();
       if (data.backLayout === 'segmented_groups') {
         drawBackDividerLine(60, bPos.backBrand.y + data.sizeBackLogo + 28, W - 120);
+      } else if (data.backLayout === 'service_center_map') {
+        drawBackDividerLine(60, bPos.backBrand.y + data.sizeBackLogo + 24, W - 120);
+        if (!portrait) {
+          ctx.fillStyle = backBrandColor + '22';
+          ctx.fillRect(508, bPos.backBrand.y + data.sizeBackLogo + 44, 1.5, H - 180);
+        }
       } else if (data.backLayout === 'vertical_list_card') {
         drawBackDividerLine(68, 165, W - 136);
         drawBackDividerLine(68, H - 175, W - 136);
@@ -3592,11 +3981,12 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         }
       }
 
-      // 2. 背面標語 / 業務內容 (支援單欄/雙欄網格、對齊覆寫、向量項目符號與行距控制)
+      // 2. 背面標語 / 業務內容
       if (data.showBackTagline && data.backTaglineText.trim()) {
         const tp = bPos.backTagline;
         const effectiveAlign = data.backTextAlign === 'auto' ? (tp.centered ? 'center' : 'left') : data.backTextAlign;
-        const maxLineW = W - (effectiveAlign === 'center' ? 90 : tp.x + 50);
+        const mapOccupiedRight = (data.showBackMap && !portrait && bPos.backMap && bPos.backMap.x > W * 0.42) ? (W - bPos.backMap.x + 25) : 50;
+        const maxLineW = W - (effectiveAlign === 'center' ? 90 : tp.x + mapOccupiedRight);
         const lineH = Math.round(data.sizeBackText * (data.sizeBackLineHeight || 1.58));
 
         ctx.save();
@@ -3618,7 +4008,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           });
           tp.w = W - 100; tp.h = portrait ? 310 : 90; tp.drawX = 50;
         } else if (data.backColumns === '2' && !portrait) {
-          // 雙欄網格矩陣排版
           const nonEmptyLines = data.backTaglineText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
           const colGap = 36;
           const colW = Math.min(350, Math.floor((W - tp.x - 210 - colGap) / 2));
@@ -3657,10 +4046,9 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           tp.h = Math.max(50, rowsPerCol * lineH);
           tp.drawX = tp.x;
         } else {
-          // 單欄排版 (支援向量項目符號美化)
           ctx.textAlign = effectiveAlign;
           const rawLines = data.backTaglineText.split(/\r?\n/);
-          let curY = tp.y, maxW = 240;
+          let curY = tp.y, maxW = 220;
 
           rawLines.forEach(rawLine => {
             const line = rawLine.trim();
@@ -3701,9 +4089,24 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.restore();
       }
 
-      // 3. 背面底部網址與副標區 (已升級為可自由拖曳區塊 backWeb)
+      // 3. 🗺️ 繪製客戶服務中心向量導航地圖 (深水埗高登一樓 37-38 號舖)
+      if (data.showBackMap) {
+        if (!bPos.backMap) {
+          bPos.backMap = portrait
+            ? { x: 64, y: 410, w: 510, h: 375, label: '客戶服務中心地圖', centered: false }
+            : { x: 530, y: 140, w: 470, h: 425, label: '客戶服務中心地圖', centered: false };
+        }
+        const mp = bPos.backMap;
+        const mapW = Math.min(W - 60, data.sizeBackMap || 460);
+        const mapDim = drawServiceCenterVectorMap(ctx, mp.x, mp.y, mapW, data, backBg, backBrandColor, backTextColor);
+        mp.w = mapDim.w;
+        mp.h = mapDim.h;
+        mp.drawX = mp.x;
+      }
+
+      // 4. 背面底部網址與副標區
       if (!bPos.backWeb) {
-        const isLeftWebDefault = (data.backLayout === 'segmented_groups' || data.backLayout === 'ai_circuit_core' || data.backLayout === 'modern_white_bento') && !portrait;
+        const isLeftWebDefault = (data.backLayout === 'segmented_groups' || data.backLayout === 'service_center_map' || data.backLayout === 'ai_circuit_core' || data.backLayout === 'modern_white_bento') && !portrait;
         bPos.backWeb = { x: isLeftWebDefault ? 76 : Math.round(W / 2), y: H - 56, w: 340, h: 45, label: '背面網址與副標', centered: !isLeftWebDefault };
       }
       const wPos = bPos.backWeb;
@@ -3716,17 +4119,17 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
         if (data.backFooterSub) {
           ctx.fillStyle = backTextColor;
-          ctx.font = `600 19px ${backMixedFont}`;
+          ctx.font = `600 18px ${backMixedFont}`;
           ctx.fillText(data.backFooterSub, wPos.x, curWebY);
           maxWebW = Math.max(maxWebW, ctx.measureText(data.backFooterSub).width);
-          curWebY += 28;
+          curWebY += 26;
         }
         if (data.showBackWeb && data.website) {
           ctx.fillStyle = backTextColor;
-          ctx.font = `600 20px ${data.fontBackEn}`;
+          ctx.font = `600 19px ${data.fontBackEn}`;
           ctx.fillText(data.website, wPos.x, curWebY);
           maxWebW = Math.max(maxWebW, ctx.measureText(data.website).width);
-          curWebY += 26;
+          curWebY += 25;
         }
         wPos.w = maxWebW;
         wPos.h = Math.max(36, curWebY - wPos.y);
@@ -3734,7 +4137,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.restore();
       }
 
-      // 4. 背面 QR Code (支援獨立尺寸 sizeBackQr 與底部掃碼提示字)
+      // 5. 背面 QR Code
       if (data.showBackQr) {
         const qp = bPos.backQr;
         const baseBackQr = data.sizeBackQr || data.sizeQr || 125;
@@ -3778,7 +4181,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       } catch (err) { console.error('Render error:', err); }
     }
 
-    // ==================== 14. 統一滑鼠與觸控互動引擎 (含智能磁吸對齊與方向鍵微調) ====================
+    // ==================== 14. 統一滑鼠與觸控互動引擎 (含客服地圖拖曳與智能磁吸) ====================
     const frontCanvas = document.getElementById('canvasFront');
     const backCanvas = document.getElementById('canvasBack');
 
@@ -3842,10 +4245,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
     function hitTestBack(x, y) {
       const bLayoutEl = document.getElementById('backLayout');
-      if (bLayoutEl && bLayoutEl.value === 'branch_directory') return null;
       const bPos = getActiveBackPos();
-      for (const key of ['backQr', 'backWeb', 'backTagline', 'backBrand']) {
+      for (const key of ['backMap', 'backQr', 'backWeb', 'backTagline', 'backBrand']) {
         if (!bPos[key]) continue;
+        if (key === 'backMap' && !document.getElementById('showBackMap')?.checked) continue;
+        if (bLayoutEl && bLayoutEl.value === 'branch_directory' && key !== 'backMap') continue;
         if (key === 'backBrand' && !document.getElementById('showBackLogo')?.checked) continue;
         if (key === 'backTagline' && !document.getElementById('showBackTagline')?.checked) continue;
         if (key === 'backQr' && !document.getElementById('showBackQr')?.checked) continue;
@@ -3859,7 +4263,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     function handleCanvasPointerDown(side, canvasEl, e) {
       const pt = getCanvasPointerPt(canvasEl, e);
 
-      // 優先檢查自訂自由圖層
       for (let i = customLayers.length - 1; i >= 0; i--) {
         const l = customLayers[i];
         if (l.side === side && pt.x >= l.x && pt.x <= l.x + (l.w || 120) && pt.y >= l.y && pt.y <= l.y + (l.h || 80)) {
@@ -3945,8 +4348,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           if (e.cancelable) e.preventDefault();
           const bPos = getActiveBackPos();
           const b = bPos[draggingBackKey];
-          b.x = Math.round(Math.max(30, Math.min(canvasEl.width - 40, pt.x - dragOffset.x)));
-          b.y = Math.round(Math.max(25, Math.min(canvasEl.height - 30, pt.y - dragOffset.y)));
+          b.x = Math.round(Math.max(20, Math.min(canvasEl.width - 40, pt.x - dragOffset.x)));
+          b.y = Math.round(Math.max(20, Math.min(canvasEl.height - 30, pt.y - dragOffset.y)));
           computeSnapLines(canvasEl, draggingBackKey, bPos, false);
           document.getElementById('dragCoordHint').textContent = `${b.label} (X:${b.x}, Y:${b.y})`;
           renderAll(true);
@@ -4123,7 +4526,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.fillStyle = grad;
         ctx.fillRect(0, y, W, h);
 
-        // 科技光波曲線
         ctx.strokeStyle = palette.accent + '44';
         ctx.lineWidth = 1.5;
         for (let i = 0; i < 4; i++) {
@@ -4220,7 +4622,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.fillText(data.sinceYear, W - padX, headerY + 42);
       }
 
-      // 繪製 Strip 橫幅視覺區
       const stripY = 138, stripH = stripStyle === 'minimal_none' ? 0 : 72;
       if (stripH > 0) {
         drawWalletStripBanner(ctx, W, stripY, stripH, palette, stripStyle);
@@ -4268,7 +4669,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       curY += 68;
       drawPassField('EMAIL ADDRESS', data.email || 'sales@centralfield.com', col1X, curY, colW);
 
-      // 第四欄位動態切換 (Website / FPS ID / Department)
       const f4Mode = document.getElementById('passField4Mode')?.value || 'website';
       const f4CustomVal = document.getElementById('passCustomField4Val')?.value || '';
       if (f4Mode === 'fps_id') {
@@ -4286,7 +4686,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillStyle = palette.text; ctx.font = `500 17px ${data.fontFrontZh}`;
       ctx.fillText((data.address || data.addressEn || '').replace(/\r?\n/g, ' '), col1X, curY, W - padX * 2);
 
-      // 底部掃碼卡座區
       const qrBoxW = 350, qrBoxH = 350, qrBoxX = Math.round((W - qrBoxW) / 2), qrBoxY = 695;
       ctx.fillStyle = '#FFFFFF';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.24)'; ctx.shadowBlur = 25; ctx.shadowOffsetY = 8;
@@ -4333,7 +4732,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       bgGrad.addColorStop(0, '#040711'); bgGrad.addColorStop(0.5, '#0F172A'); bgGrad.addColorStop(1, '#040711');
       wctx.fillStyle = bgGrad; wctx.fillRect(0, 0, WW, WH);
 
-      // 品牌色彩柔和光暈
       const rad = wctx.createRadialGradient(WW / 2, WH * 0.55, 20, WW / 2, WH * 0.55, WW * 0.75);
       rad.addColorStop(0, (data.accent || '#6366F1') + '26');
       rad.addColorStop(1, 'rgba(0,0,0,0)');
@@ -4399,7 +4797,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const passCanvas = document.getElementById('walletCanvas');
       renderWalletPreview();
 
-      // 生成標準 Apple Wallet icon.png (58x58) 與 logo.png (320x100)
       const iconC = document.createElement('canvas');
       iconC.width = 58; iconC.height = 58;
       const ictx = iconC.getContext('2d');
@@ -4482,7 +4879,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       link.click();
     }
 
-    // ==================== 16. 印刷級 PDF (雙頁裁切線 / A4 十連模拼版) 與工藝輸出 ====================
+    // ==================== 16. 印刷級 PDF 與工藝輸出 ====================
     function createFullBleedCanvas(sourceCanvas, side, data) {
       const bleedPx = 35.5;
       const bleedW = Math.round(sourceCanvas.width + bleedPx * 2);
@@ -4596,8 +4993,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
       const cols = 2, rows = 5, cardW = 90, cardH = 54;
-      const startX = (210 - cols * cardW) / 2; // 15 mm
-      const startY = (297 - rows * cardH) / 2; // 13.5 mm
+      const startX = (210 - cols * cardW) / 2;
+      const startY = (297 - rows * cardH) / 2;
 
       function drawA4SheetCropMarks(pdfDoc) {
         pdfDoc.setDrawColor(120, 120, 120); pdfDoc.setLineWidth(0.15);
@@ -4715,6 +5112,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         taglineEl.value = portrait
           ? '【個人與玩家】\n• 電腦硬件零售\n• 高階電腦訂製\n• 高階水冷組裝\n\n【企業與專業】\n• 企業 IT 採購方案\n• AI 工作站方案'
           : '【個人與玩家】\n• 電腦硬件零售    • 高階電腦訂製    • 高階水冷組裝\n\n【企業與專業】\n• 企業 IT 採購方案    • AI 工作站方案';
+      } else if (key === 'preset_service_map') {
+        taglineEl.value = portrait
+          ? '【客戶服務及技術支援中心】\n• 硬件檢測、升級及售後保養\n• 高階水冷及工作站系統維護\n• 營業時間：11:30 - 20:30\n• 服務熱線：(852) 2387 0273'
+          : '【客戶服務及技術支援中心】\n• 電腦硬件檢測、升級及售後保養\n• 高階水冷及 AI 工作站系統維護\n• 企業 IT 設備技術支援服務\n\n【服務時間與熱線】\n• 星期一至日：11:30 - 20:30\n• 客服熱線：(852) 2387 0273';
       } else if (key === 'preset_img2') {
         taglineEl.value = portrait
           ? '電腦硬件零售  •  高階水冷組裝\n高階電腦訂製\n\n企業 IT 採購方案  •  AI 工作站方案'
@@ -4747,14 +5148,25 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const logoPosEl = document.getElementById('backLogoPosPreset');
       const colsEl = document.getElementById('backColumns');
       const wmEl = document.getElementById('showBackWatermark');
+      const mapChk = document.getElementById('showBackMap');
 
       if (colsEl) colsEl.value = '1';
       if (wmEl) wmEl.checked = false;
+      if (mapChk) mapChk.checked = false;
 
       if (key === 'preset_img1') {
         layoutEl.value = 'segmented_groups'; logoPosEl.value = 'top_left';
         headerEl.value = '中田數碼有限公司  |  Since 1983';
         footerSubEl.value = '';
+        document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
+        adaptBackPresetTextForOrientation();
+      } else if (key === 'preset_service_map') {
+        layoutEl.value = 'service_center_map'; logoPosEl.value = 'top_left';
+        headerEl.value = '中田數碼有限公司  |  客戶服務中心';
+        footerSubEl.value = '';
+        if (mapChk) mapChk.checked = true;
+        document.getElementById('backQrMode').value = 'map_service';
+        document.getElementById('sizeBackQr').value = '112';
         document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
         adaptBackPresetTextForOrientation();
       } else if (key === 'preset_img2') {
@@ -4805,6 +5217,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         document.getElementById('showBackQr').checked = true; document.getElementById('showBackQrSync').checked = true;
         adaptBackPresetTextForOrientation();
       }
+      toggleBackMapEditor();
       onBackLayoutChange();
     }
 
@@ -4851,6 +5264,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const isDir = bLayout === 'branch_directory';
       document.getElementById('standardBackTextEditor').classList.toggle('hidden', isDir);
       document.getElementById('directoryBackEditor').classList.toggle('hidden', !isDir);
+
+      if (bLayout === 'service_center_map') {
+        document.getElementById('showBackMap').checked = true;
+        toggleBackMapEditor();
+      }
       renderAll();
     }
 
