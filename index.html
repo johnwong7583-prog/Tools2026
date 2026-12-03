@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI BrandCard Studio Pro v23.0 | 350 DPI 真 CMYK · 自訂尺寸 (40×40–210×297mm) · 3mm 出血與安全框系統</title>
+  <title>AI BrandCard Studio Pro v24.0 | 350 DPI 真 CMYK · 自訂尺寸 (40×40–210×297mm) · 商業級名片設計工作站</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRious: 生成高清 Canvas QR Code -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
@@ -14,19 +14,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
-    .canvas-shadow { box-shadow: 0 22px 48px -15px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.14); }
+    :root {
+      --bg-app: #060912;
+      --bg-panel: #0d1322;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-app);
+      color: #f1f5f9;
+    }
+    /* 自訂精緻暗色滾動條 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.65); }
+
+    /* 畫布工作室網格背景與立體陰影 */
+    .studio-grid-bg {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.06), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+    }
+    .canvas-shadow {
+      box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
     input[type="range"] { accent-color: #6366f1; }
-    .perspective-stage { perspective: 1400px; }
+
+    /* 3D 實體翻轉透視 */
+    .perspective-stage { perspective: 1500px; }
     .card-3d-wrap {
       width: 100%; height: 100%; position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card-3d-face {
       position: absolute; inset: 0; backface-visibility: hidden;
       border-radius: 14px; overflow: hidden;
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.78), 0 0 1px 1px rgba(255,255,255,0.16);
+      box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.85), 0 0 1px 1px rgba(255,255,255,0.18);
     }
     .card-3d-back { transform: rotateY(180deg); }
     .uv-glare {
@@ -36,31 +64,45 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- 全局狀態提示氣泡 (取代原生 alert) -->
-  <div id="studioToast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-slate-900/95 border border-cyan-500/50 text-cyan-200 text-xs font-medium px-4 py-3 rounded-xl shadow-2xl backdrop-blur flex items-center gap-2.5 transition">
-    <span id="studioToastIcon">ℹ️</span>
-    <span id="studioToastMsg">提示訊息</span>
+  <!-- 全局狀態提示氣泡 (取代原生 alert/confirm) -->
+  <div id="studioToast" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm bg-slate-900/95 border border-cyan-500/50 text-cyan-100 text-xs font-medium px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md flex items-center gap-2.5 transition-all">
+    <span id="studioToastIcon" class="text-sm">ℹ️</span>
+    <span id="studioToastMsg" class="leading-snug">提示訊息</span>
   </div>
 
-  <!-- ==================== 頂部導航欄 ==================== -->
-  <header class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur sticky top-0 z-30 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+  <!-- ==================== 頂部專業導航欄 ==================== -->
+  <header class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur-md sticky top-0 z-30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- 左側品牌與狀態 -->
     <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-[11px] shadow-lg shadow-cyan-500/20">350</div>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-[11px] shadow-lg shadow-cyan-500/20 shrink-0">
+        350
+      </div>
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <h1 class="font-bold text-base tracking-wide text-white">AI BrandCard Studio</h1>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium">v23.0 · 350 DPI 真 CMYK · 1:1 轉外框</span>
-          <span id="autoSaveBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-300 border border-slate-700 flex items-center gap-1 transition">
-            💾 自動保存已就緒
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">v24.0 · 真 CMYK</span>
+          <span id="autoSaveBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800/90 text-cyan-300 border border-slate-700/80 flex items-center gap-1 transition">
+            💾 自動保存就緒
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">標準 90×54mm / 自訂 40×40–210×297mm · 四邊 ≥3mm 出血 · 裁切線內 3mm 安全框 · 350 DPI DeviceCMYK</p>
+        <p class="text-[11px] text-slate-400 hidden xl:block">90×54mm / 自訂 40×40–210×297mm · 3mm 出血與安全框 · 350 DPI DeviceCMYK · 文字全轉曲</p>
       </div>
     </div>
 
+    <!-- 右側核心工具列 -->
     <div class="flex flex-wrap items-center gap-2">
+      <!-- 復原 / 重做 (Undo / Redo) -->
+      <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg p-0.5" title="歷史紀錄復原與重做 (Ctrl+Z / Ctrl+Y)">
+        <button type="button" id="btnUndo" onclick="undoHistory()" disabled class="px-2 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition" title="復原上一步 (Ctrl+Z)">
+          ↩
+        </button>
+        <button type="button" id="btnRedo" onclick="redoHistory()" disabled class="px-2 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition" title="重做下一步 (Ctrl+Y)">
+          ↪
+        </button>
+      </div>
+
       <!-- 橫式 / 直式 / 自訂尺寸快速切換 -->
       <div class="flex items-center bg-slate-950 border border-indigo-500/40 rounded-lg p-0.5">
         <button type="button" id="btnOrientLandscape" onclick="applyDimensionPreset(90, 54)" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-indigo-600 text-white transition">
@@ -69,7 +111,7 @@
         <button type="button" id="btnOrientPortrait" onclick="applyDimensionPreset(54, 90)" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition">
           📏 直式 54×90
         </button>
-        <button type="button" id="btnOrientCustom" onclick="toggleCustomSizeDrawer()" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyan-300 hover:text-white transition" title="自訂成品尺寸 (最小 40×40mm，最大 210×297mm)">
+        <button type="button" id="btnOrientCustom" onclick="toggleCustomSizeDrawer()" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyan-300 hover:text-white transition" title="自訂成品尺寸 (40×40mm 至 210×297mm)">
           ✂️ 自訂尺寸
         </button>
       </div>
@@ -82,46 +124,36 @@
         <span>📲 Wallet 錢包</span>
       </button>
 
-      <!-- PDF 規格選擇與導出 (原生 4 通道 DeviceCMYK · 350 DPI · 文字轉外框 · 1:1 比例) -->
+      <!-- PDF 規格選擇與導出 -->
       <div class="flex items-center bg-slate-950 border border-rose-500/40 rounded-lg p-0.5 shadow-lg shadow-rose-950/20">
-        <select id="pdfSpecMode" onchange="renderAll()" class="bg-transparent text-xs text-slate-200 px-2 py-1.5 focus:outline-none cursor-pointer" title="選擇導出 350 DPI CMYK PDF 的出血與尺寸規格">
-          <option value="bleed_3mm" class="bg-slate-900 text-white" selected>CMYK 四邊 3mm 出血 (推薦 · 1:1)</option>
-          <option value="bleed_5mm" class="bg-slate-900 text-white">CMYK 四邊 5mm 加強出血 (1:1)</option>
-          <option value="crop_marks" class="bg-slate-900 text-white">CMYK 3mm 出血 + 外部裁切線</option>
-          <option value="trim_only" class="bg-slate-900 text-white">CMYK 1:1 淨尺寸預覽 (無出血)</option>
+        <select id="pdfSpecMode" onchange="requestRender()" class="bg-transparent text-xs text-slate-200 px-2 py-1.5 focus:outline-none cursor-pointer" title="選擇導出 350 DPI CMYK PDF 的出血與尺寸規格">
+          <option value="bleed_3mm" class="bg-slate-900 text-white" selected>CMYK 四邊 3mm 出血 (1:1)</option>
+          <option value="bleed_5mm" class="bg-slate-900 text-white">CMYK 四邊 5mm 加強出血</option>
+          <option value="crop_marks" class="bg-slate-900 text-white">CMYK 3mm 出血 + 裁切線</option>
+          <option value="trim_only" class="bg-slate-900 text-white">CMYK 1:1 淨尺寸 (無出血)</option>
         </select>
         <button type="button" id="btnExportTwoPagePdf" onclick="exportTwoPagePrintPDF()" class="bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-md transition flex items-center gap-1 shrink-0">
           <span>📄 CMYK 雙頁 PDF</span>
         </button>
       </div>
 
-      <button type="button" onclick="openCmykPreflightModal()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1" title="檢查 350 DPI 解析度、CMYK 四色分色、文字轉外框、3mm 出血及安全範圍">
-        <span>🔍 印刷預檢</span>
+      <button type="button" onclick="openCmykPreflightModal()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1" title="檢查 350 DPI、CMYK 四色分色、3mm 出血與安全範圍">
+        <span>🔍 預檢</span>
       </button>
 
       <button type="button" onclick="exportA4ImpositionPDF()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-2.5 py-1.5 rounded-lg transition shadow-md shadow-amber-500/15 flex items-center gap-1" title="生成 A4 十連模 350 DPI CMYK 雙面拼版 PDF">
         <span>🖨️ A4 十模</span>
       </button>
 
-      <!-- 單面 PNG 與輔助工具 -->
-      <div class="flex items-center gap-1.5">
-        <label class="flex items-center gap-1.5 text-xs text-rose-300 bg-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer border border-rose-500/40 hover:border-rose-400 transition" title="顯示裁切線內 3 mm 安全範圍框，確保重要文字不被裁切">
-          <input type="checkbox" id="showBleed" checked class="rounded bg-slate-900 border-slate-600 text-rose-500 focus:ring-0" onchange="renderAll()">
-          <span>3mm安全框</span>
-        </label>
-        <label class="flex items-center gap-1.5 text-xs text-amber-300 bg-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer border border-amber-500/40 hover:border-amber-400 transition" title="即時模擬 RGB 轉 CMYK 四色印刷後的色彩表現 (Soft-Proofing)">
-          <input type="checkbox" id="previewCmykProof" class="rounded bg-slate-900 border-slate-600 text-amber-500 focus:ring-0" onchange="renderAll()">
-          <span>CMYK 模擬</span>
-        </label>
-        <button type="button" onclick="downloadCard('front')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">正面 PNG</button>
-        <button type="button" onclick="downloadCard('back')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">背面 PNG</button>
+      <!-- 重設與清除 -->
+      <div class="flex items-center gap-1">
         <button type="button" onclick="resetCurrentOrientationLayout()" title="重置目前方向的排版位置與字級" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-medium px-2 py-1.5 rounded-lg transition">↺</button>
         <button type="button" id="btnResetStorage" onclick="handleResetStorageClick()" title="清除瀏覽器保存的所有設定並還原初始狀態" class="bg-slate-800 hover:bg-rose-950/80 text-slate-400 hover:text-rose-300 border border-slate-700 text-xs font-medium px-2 py-1.5 rounded-lg transition">🗑️</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 自訂印刷尺寸與出血規格列 (40×40mm 至 210×297mm) ==================== -->
+  <!-- ==================== 自訂印刷尺寸與出血規格抽屜 (40×40mm 至 210×297mm) ==================== -->
   <div id="customSizeDrawer" class="hidden border-b border-indigo-500/30 bg-slate-900/95 px-5 py-2.5">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-2.5">
@@ -160,13 +192,13 @@
   </div>
 
   <!-- ==================== 主工作區 ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-7">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
     
     <!-- 左側多功能控制面板 (5 Cols) -->
-    <div class="lg:col-span-5 flex flex-col space-y-3.5">
+    <div class="lg:col-span-5 flex flex-col space-y-3">
 
       <!-- 一鍵套用大師級卡片模板庫 -->
-      <div class="bg-gradient-to-r from-indigo-950/80 via-slate-900 to-cyan-950/80 border border-cyan-500/40 rounded-xl p-3 space-y-2 shadow-lg">
+      <div class="bg-gradient-to-r from-indigo-950/75 via-slate-900 to-cyan-950/75 border border-cyan-500/40 rounded-xl p-3 space-y-2 shadow-lg">
         <div class="flex items-center justify-between">
           <label class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
             <span>✨ 一鍵套用完整卡片模板 (配色 + 構圖 + 字體聯動)</span>
@@ -225,22 +257,22 @@
       </div>
 
       <!-- 5 分頁切換器 -->
-      <div class="grid grid-cols-5 bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px] font-medium gap-1">
-        <button type="button" id="tabBtn-content" onclick="switchTab('content')" class="py-2 px-1.5 rounded-lg bg-indigo-600 text-white shadow transition text-center flex items-center justify-center gap-1">
+      <div class="grid grid-cols-5 bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px] font-semibold gap-1">
+        <button type="button" id="tabBtn-content" onclick="switchTab('content')" class="py-2 px-1.5 rounded-lg bg-indigo-600 text-white shadow transition text-center">
           1. 正面資料
         </button>
-        <button type="button" id="tabBtn-back" onclick="switchTab('back')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center flex items-center justify-center gap-1">
+        <button type="button" id="tabBtn-back" onclick="switchTab('back')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">
           2. 背面設計
         </button>
-        <button type="button" id="tabBtn-style" onclick="switchTab('style')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center flex items-center justify-center gap-1">
+        <button type="button" id="tabBtn-style" onclick="switchTab('style')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">
           3. 字體主題
         </button>
-        <button type="button" id="tabBtn-pro" onclick="switchTab('pro')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center flex items-center justify-center gap-1">
+        <button type="button" id="tabBtn-pro" onclick="switchTab('pro')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">
           4. 材質/FPS
         </button>
         <button type="button" id="tabBtn-batch" onclick="switchTab('batch')" class="py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1">
           <span>5. 批量</span>
-          <span id="batchBadge" class="hidden px-1 py-0.2 bg-cyan-500/20 text-cyan-300 rounded-full text-[10px]">0</span>
+          <span id="batchBadge" class="hidden px-1.5 py-0.2 bg-cyan-500/20 text-cyan-300 rounded-full text-[10px]">0</span>
         </button>
       </div>
 
@@ -252,7 +284,7 @@
           </h2>
           <div class="flex gap-1.5">
             <button type="button" onclick="fillDefaultCompanyInfo()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded border border-slate-700 transition">
-              填入預設公司資料
+              填入預設資料
             </button>
             <button type="button" onclick="clearAllFields()" class="text-[11px] bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 px-2 py-1 rounded border border-slate-700 transition">
               清空欄位
@@ -294,27 +326,27 @@
             </div>
             <div>
               <label class="block text-[11px] text-amber-300/90 mb-1">Logo 右下創立年份</label>
-              <input type="text" id="sinceYear" value="Since 1983" placeholder="Since 1983" oninput="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+              <input type="text" id="sinceYear" value="Since 1983" placeholder="Since 1983" oninput="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
             </div>
           </div>
 
           <!-- 色彩淨化開關 -->
           <div class="pt-1.5 border-t border-slate-800/80 space-y-1 text-xs">
             <label class="flex items-center gap-2 text-cyan-300 cursor-pointer">
-              <input type="checkbox" id="blendLogoWhite" checked onchange="invalidateLogoCache(); renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+              <input type="checkbox" id="blendLogoWhite" checked onchange="invalidateLogoCache(); requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
               <span>✨ 自動抽離 Logo 白底與消除邊緣粉白光暈</span>
             </label>
             <label class="flex items-center gap-2 text-amber-300 cursor-pointer">
-              <input type="checkbox" id="brightenLogoDark" checked onchange="invalidateLogoCache(); renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+              <input type="checkbox" id="brightenLogoDark" checked onchange="invalidateLogoCache(); requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
               <span>🌙 深色或同色背景時，自動將 Logo 提亮或反白</span>
             </label>
             <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-              <input type="checkbox" id="forceWhiteLogo" onchange="invalidateLogoCache(); renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+              <input type="checkbox" id="forceWhiteLogo" onchange="invalidateLogoCache(); requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
               <span>⚪ 強制將整個 Logo 轉為純白反白效果</span>
             </label>
             <div class="flex items-center gap-3 text-[11px] text-slate-400 pt-1">
               <span class="shrink-0">去白邊收縮強度</span>
-              <input type="range" id="whiteTolerance" min="10" max="115" value="60" oninput="invalidateLogoCache(); renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="whiteTolerance" min="10" max="115" value="60" oninput="invalidateLogoCache(); requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
               <span id="val-whiteTol" class="font-mono text-cyan-400 w-8 text-right">60</span>
             </div>
           </div>
@@ -325,43 +357,43 @@
           <div class="col-span-5">
             <label class="block text-[11px] text-slate-400 mb-1">主品牌字標 (無圖時顯示)</label>
             <div class="flex items-center gap-1.5">
-              <input type="text" id="company" value="Centralfield" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
+              <input type="text" id="company" value="Centralfield" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
               <label class="flex items-center gap-1 text-[11px] text-slate-400 shrink-0 cursor-pointer">
-                <input type="checkbox" id="showTm" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">TM
+                <input type="checkbox" id="showTm" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">TM
               </label>
             </div>
           </div>
           <div class="col-span-7">
             <label class="block text-[11px] text-slate-400 mb-1">英文公司全稱</label>
-            <input type="text" id="companySubEn" value="Centralfield Computer Ltd." oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="companySubEn" value="Centralfield Computer Ltd." oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
         </div>
 
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">中文公司全稱</label>
-          <input type="text" id="companySubZh" value="中田數碼有限公司" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+          <input type="text" id="companySubZh" value="中田數碼有限公司" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
         </div>
 
         <!-- 個人姓名與職銜 -->
         <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
           <div>
             <label class="block text-[11px] text-slate-300 font-medium mb-1">英文姓名 (主顯示)</label>
-            <input type="text" id="nameEn" value="" placeholder="例: Alvin Wong" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="nameEn" value="" placeholder="例: Alvin Wong" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-300 font-medium mb-1">中文姓名</label>
-            <input type="text" id="nameZh" value="" placeholder="例: 黃佳鑫" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="nameZh" value="" placeholder="例: 黃佳鑫" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] text-slate-300 font-medium mb-1">英文職銜 (Title)</label>
-            <input type="text" id="titleEn" value="" placeholder="例: Sales Representative" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="titleEn" value="" placeholder="例: Sales Representative" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">中文職銜 (選填)</label>
-            <input type="text" id="titleZh" value="" placeholder="留空則只顯示英文職銜" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="titleZh" value="" placeholder="留空則只顯示英文職銜" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
         </div>
 
@@ -369,35 +401,35 @@
         <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
           <div>
             <label class="block text-[11px] text-slate-300 mb-1">✉️ 電郵地址 (Email)</label>
-            <input type="text" id="email" value="" placeholder="name@centralfield.com" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="email" value="" placeholder="name@centralfield.com" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">🌐 官方網站 (Website)</label>
-            <input type="text" id="website" value="www.centralfield.com" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="website" value="www.centralfield.com" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">📘 Facebook 專頁</label>
-            <input type="text" id="facebook" value="www.facebook.com/Centralfield/" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="facebook" value="www.facebook.com/Centralfield/" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-pink-400 mb-1">📸 Instagram (IG)</label>
-            <input type="text" id="instagram" value="" placeholder="例: @centralfield_hk" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="instagram" value="" placeholder="例: @centralfield_hk" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-300 mb-1">☎️ 公司電話 (Tel)</label>
-            <input type="text" id="phone" value="+852 2387 0273" placeholder="+852 2387 0273" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="phone" value="+852 2387 0273" placeholder="+852 2387 0273" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">📠 傳真號碼 (Fax)</label>
-            <input type="text" id="fax" value="+852 2387 9057" placeholder="留空自動隱藏" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="fax" value="+852 2387 9057" placeholder="留空自動隱藏" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-emerald-400 mb-1">💬 WhatsApp 1 / 手機</label>
-            <input type="text" id="whatsapp" value="" placeholder="例: +852 9131 7468" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="whatsapp" value="" placeholder="例: +852 9131 7468" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-[11px] text-teal-400 mb-1">💬 WhatsApp 2 / 公司熱線</label>
-            <input type="text" id="whatsapp2" value="" placeholder="例: +852 6789 0123 (選填)" oninput="syncCurrentMemberFromInputs(); renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <input type="text" id="whatsapp2" value="" placeholder="例: +852 6789 0123 (選填)" oninput="syncCurrentMemberFromInputs(); requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
           </div>
         </div>
 
@@ -405,12 +437,12 @@
         <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">中文地址 (支援換行)</label>
-            <textarea id="address" rows="2" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">香港九龍深水埗高登電腦中心1/F,
+            <textarea id="address" rows="2" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">香港九龍深水埗高登電腦中心1/F,
 10-16A號舖</textarea>
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">英文地址 (支援換行)</label>
-            <textarea id="addressEn" rows="2" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">Shop 10-16A, 1/F,
+            <textarea id="addressEn" rows="2" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">Shop 10-16A, 1/F,
 Golden Computer Center, Sham Shui Po,
 Kowloon, Hong Kong</textarea>
           </div>
@@ -459,11 +491,11 @@ Kowloon, Hong Kong</textarea>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] text-slate-400 mb-1">地圖標題</label>
-              <input type="text" id="backMapTitle" value="客戶服務中心 · 位置導航" oninput="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="backMapTitle" value="客戶服務中心 · 位置導航" oninput="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
             </div>
             <div>
               <label class="block text-[10px] text-slate-400 mb-1">地圖視覺風格</label>
-              <select id="backMapStyle" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <select id="backMapStyle" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
                 <option value="sync_theme" selected>跟隨名片主題配色</option>
                 <option value="classic_nav">經典淺色導航地圖</option>
                 <option value="blueprint">科技工程藍圖線稿</option>
@@ -473,16 +505,16 @@ Kowloon, Hong Kong</textarea>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] text-slate-400 mb-1">地圖地址標註</label>
-              <input type="text" id="backMapAddress" value="深水埗高登電腦中心一樓 37-38 號舖" oninput="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="backMapAddress" value="深水埗高登電腦中心一樓 37-38 號舖" oninput="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
             </div>
             <div>
               <label class="block text-[10px] text-slate-400 mb-1">港鐵出口 / 步行提示</label>
-              <input type="text" id="backMapSubNote" value="港鐵深水埗站 D2 出口步行 1 分鐘" oninput="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="backMapSubNote" value="港鐵深水埗站 D2 出口步行 1 分鐘" oninput="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
             </div>
           </div>
           <div class="flex items-center gap-3 text-[11px] text-slate-300">
             <span class="shrink-0">地圖寬度縮放</span>
-            <input type="range" id="sizeBackMap" min="260" max="540" value="440" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <input type="range" id="sizeBackMap" min="260" max="540" value="440" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             <span id="val-backMapSize" class="font-mono text-cyan-400 w-12 text-right">440 px</span>
           </div>
         </div>
@@ -535,14 +567,14 @@ Kowloon, Hong Kong</textarea>
         <div class="grid grid-cols-3 gap-2 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
           <div>
             <label class="block text-[10px] text-slate-400 mb-1">業務欄數</label>
-            <select id="backColumns" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+            <select id="backColumns" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
               <option value="1" selected>單欄經典排版</option>
               <option value="2">雙欄網格矩陣</option>
             </select>
           </div>
           <div>
             <label class="block text-[10px] text-slate-400 mb-1">內文對齊</label>
-            <select id="backTextAlign" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+            <select id="backTextAlign" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
               <option value="auto" selected>自動跟隨版型</option>
               <option value="left">統一靠左對齊</option>
               <option value="center">統一置中對齊</option>
@@ -550,7 +582,7 @@ Kowloon, Hong Kong</textarea>
           </div>
           <div>
             <label class="block text-[10px] text-slate-400 mb-1">標題分隔線</label>
-            <select id="backDividerStyle" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+            <select id="backDividerStyle" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
               <option value="solid" selected>經典實線</option>
               <option value="gradient">科技漸層光線</option>
               <option value="double">雙線刻度裝飾</option>
@@ -606,21 +638,21 @@ Kowloon, Hong Kong</textarea>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">背面底色</label>
               <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg p-1.5">
-                <input type="color" id="backColorBg" value="#FFFFFF" oninput="invalidateLogoCache(); renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="backColorBg" value="#FFFFFF" oninput="invalidateLogoCache(); requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="backColorBgText" class="text-[11px] font-mono text-slate-300">#FFFFFF</span>
               </div>
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">背面強調色</label>
               <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg p-1.5">
-                <input type="color" id="backColorAccent" value="#901E23" oninput="invalidateLogoCache(); renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="backColorAccent" value="#901E23" oninput="invalidateLogoCache(); requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="backColorAccentText" class="text-[11px] font-mono text-slate-300">#901E23</span>
               </div>
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">背面文字色</label>
               <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg p-1.5">
-                <input type="color" id="backColorText" value="#262626" oninput="renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="backColorText" value="#262626" oninput="requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="backColorTextText" class="text-[11px] font-mono text-slate-300">#262626</span>
               </div>
             </div>
@@ -630,23 +662,23 @@ Kowloon, Hong Kong</textarea>
         <!-- 背面顯示元素開關 -->
         <div class="grid grid-cols-2 gap-2 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-            <input type="checkbox" id="showBackLogo" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+            <input type="checkbox" id="showBackLogo" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
             <span>顯示背面頂部標題 / Logo</span>
           </label>
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-            <input type="checkbox" id="showBackQr" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+            <input type="checkbox" id="showBackQr" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
             <span>顯示背面 QR Code</span>
           </label>
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-            <input type="checkbox" id="showBackTagline" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+            <input type="checkbox" id="showBackTagline" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
             <span>顯示背面標語 / 業務內容</span>
           </label>
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-            <input type="checkbox" id="showBackWeb" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+            <input type="checkbox" id="showBackWeb" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
             <span>顯示背面底部網址</span>
           </label>
           <label class="flex items-center gap-2 text-cyan-300 cursor-pointer col-span-2">
-            <input type="checkbox" id="showBackWatermark" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-cyan-500">
+            <input type="checkbox" id="showBackWatermark" onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-cyan-500">
             <span>✨ 背景疊加低透明度「品牌巨型浮水印 (Watermark)」</span>
           </label>
         </div>
@@ -656,15 +688,15 @@ Kowloon, Hong Kong</textarea>
           <div class="flex items-center justify-between">
             <label class="block text-[11px] text-slate-400">背面頂部標題列</label>
             <label class="flex items-center gap-1.5 text-[11px] text-cyan-300 cursor-pointer">
-              <input type="checkbox" id="useImageLogoOnBack" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+              <input type="checkbox" id="useImageLogoOnBack" onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
               <span>改為顯示圖片 Logo / 主字標</span>
             </label>
           </div>
-          <input type="text" id="backHeaderTitle" value="中田數碼有限公司  |  Since 1983" placeholder="例: 中田數碼有限公司 | Since 1983" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+          <input type="text" id="backHeaderTitle" value="中田數碼有限公司  |  Since 1983" placeholder="例: 中田數碼有限公司 | Since 1983" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
 
           <div>
             <label class="block text-xs text-slate-300 mb-1">背面標語 / 核心業務列表 (支援自由修改與換行)</label>
-            <textarea id="backTaglineText" rows="5" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white font-mono leading-relaxed focus:outline-none">【個人與玩家】
+            <textarea id="backTaglineText" rows="5" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white font-mono leading-relaxed focus:outline-none">【個人與玩家】
 • 電腦硬件零售    • 高階電腦訂製    • 高階水冷組裝
 
 【企業與專業】
@@ -674,11 +706,11 @@ Kowloon, Hong Kong</textarea>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">背面底部副標 (如：深水埗門市)</label>
-              <input type="text" id="backFooterSub" value="" placeholder="例: 深水埗門市 • 網上商店" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+              <input type="text" id="backFooterSub" value="" placeholder="例: 深水埗門市 • 網上商店" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">背面 QR 下方掃碼提示字</label>
-              <input type="text" id="backQrCaption" value="" placeholder="例: 掃碼瀏覽官網 / 導航" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+              <input type="text" id="backQrCaption" value="" placeholder="例: 掃碼瀏覽官網 / 導航" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
             </div>
           </div>
         </div>
@@ -689,7 +721,7 @@ Kowloon, Hong Kong</textarea>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">左欄/上段：總公司與高登分店</label>
-              <textarea id="dirLeftText" rows="7" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-white font-mono leading-snug focus:outline-none">TITLE: Centralfield Computer Ltd.
+              <textarea id="dirLeftText" rows="7" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-white font-mono leading-snug focus:outline-none">TITLE: Centralfield Computer Ltd.
 SUB: Tablet, Notebook, DIY & BTO Computer Products
 Tel   : (852) 2387 - 0272
 Fax   : (852) 2741 - 9986
@@ -706,7 +738,7 @@ Shamshuipo, Kowloon, HK</textarea>
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">右欄/下段：黃金分店、企業部與支援</label>
-              <textarea id="dirRightText" rows="7" oninput="renderAll()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-white font-mono leading-snug focus:outline-none">[黃金電腦商場分店 (組裝機, 電腦組件, 顯示器)]
+              <textarea id="dirRightText" rows="7" oninput="requestRender()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] text-white font-mono leading-snug focus:outline-none">[黃金電腦商場分店 (組裝機, 電腦組件, 顯示器)]
 Shop 62, LG, Golden Computer Arcade,
 Shamshuipo, Kowloon, HK
 TITLE: Centralfield System Ltd.
@@ -730,28 +762,28 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
               <span>背面標題 / Logo 尺寸</span>
               <span id="val-backLogoSize" class="font-mono text-cyan-400">28 px</span>
             </div>
-            <input type="range" id="sizeBackLogo" min="20" max="140" value="28" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <input type="range" id="sizeBackLogo" min="20" max="140" value="28" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
           </div>
           <div>
             <div class="flex justify-between text-slate-300 mb-1">
               <span>背面內文字級</span>
               <span id="val-backTextSize" class="font-mono text-cyan-400">22 px</span>
             </div>
-            <input type="range" id="sizeBackText" min="13" max="36" value="22" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <input type="range" id="sizeBackText" min="13" max="36" value="22" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
           </div>
           <div>
             <div class="flex justify-between text-slate-300 mb-1">
               <span>背面行距倍數</span>
               <span id="val-backLineHeight" class="font-mono text-cyan-400">1.60×</span>
             </div>
-            <input type="range" id="sizeBackLineHeight" min="120" max="220" value="160" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <input type="range" id="sizeBackLineHeight" min="120" max="220" value="160" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
           </div>
           <div>
             <div class="flex justify-between text-slate-300 mb-1">
               <span>背面獨立 QR 尺寸</span>
               <span id="val-backQrSize" class="font-mono text-cyan-400">125 px</span>
             </div>
-            <input type="range" id="sizeBackQr" min="80" max="280" value="125" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            <input type="range" id="sizeBackQr" min="80" max="280" value="125" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
           </div>
         </div>
       </section>
@@ -932,7 +964,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
             </div>
             <div>
               <label class="block text-xs text-slate-300 font-medium mb-1">正面幾何與節慶構圖 (15選1)</label>
-              <select id="layoutStyle" onchange="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
+              <select id="layoutStyle" onchange="requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none">
                 <optgroup label="🎄 聖誕及新年節慶構圖">
                   <option value="xmas_snowflake_card">🎄 聖誕雪花結晶與鎏金雙框</option>
                   <option value="cny_lattice_frame">🧧 新春鎏金回紋窗花角飾</option>
@@ -963,21 +995,21 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">正面主題底色</label>
               <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg p-1.5">
-                <input type="color" id="colorBg" value="#FFFFFF" oninput="invalidateLogoCache(); renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="colorBg" value="#FFFFFF" oninput="invalidateLogoCache(); requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="colorBgText" class="text-xs font-mono text-slate-300">#FFFFFF</span>
               </div>
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">正面強調色</label>
               <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg p-1.5">
-                <input type="color" id="colorAccent" value="#901E23" oninput="invalidateLogoCache(); renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="colorAccent" value="#901E23" oninput="invalidateLogoCache(); requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="colorAccentText" class="text-xs font-mono text-slate-300">#901E23</span>
               </div>
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">正面文字主色</label>
               <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg p-1.5">
-                <input type="color" id="colorText" value="#262626" oninput="renderAll()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                <input type="color" id="colorText" value="#262626" oninput="requestRender()" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
                 <span id="colorTextText" class="text-xs font-mono text-slate-300">#262626</span>
               </div>
             </div>
@@ -989,14 +1021,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-semibold text-cyan-300">📱 前後 QR Code 獨立資訊與卡片同色設定</h3>
             <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-              <input type="checkbox" id="showRightTriangle" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
+              <input type="checkbox" id="showRightTriangle" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">
               <span>顯示邊緣紅三角識別</span>
             </label>
           </div>
 
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">QR Code 配色融合模式</label>
-            <select id="qrColorStyle" onchange="renderAll()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+            <select id="qrColorStyle" onchange="requestRender()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
               <option value="theme_accent" selected>✨ 與卡片顏色一致：品牌強調色碼點 + 卡片底色 (無縫融合)</option>
               <option value="theme_text">✨ 與卡片顏色一致：文字主色碼點 + 卡片底色 (無縫融合)</option>
               <option value="white_box">傳統高對比白底黑碼襯框</option>
@@ -1009,10 +1041,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
               <div class="flex items-center justify-between">
                 <label class="text-[11px] font-semibold text-indigo-300">正面 QR 顯示資訊</label>
                 <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
-                  <input type="checkbox" id="showQrFront" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">顯示
+                  <input type="checkbox" id="showQrFront" onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">顯示
                 </label>
               </div>
-              <select id="frontQrMode" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
+              <select id="frontQrMode" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
                 <option value="vcard" selected>1. vCard 通訊錄 (一掃存人名電話)</option>
                 <option value="url">2. 官方網站 URL</option>
                 <option value="whatsapp">3. WhatsApp 直接對話連結</option>
@@ -1022,7 +1054,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <option value="email">7. 發送電郵 (mailto)</option>
                 <option value="custom">8. 自訂正面 QR 文字/連結</option>
               </select>
-              <input type="text" id="frontQrCustom" placeholder="輸入正面自訂連結或文字..." oninput="renderAll()" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="frontQrCustom" placeholder="輸入正面自訂連結或文字..." oninput="requestRender()" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
             </div>
 
             <!-- 背面 QR 設定 -->
@@ -1030,10 +1062,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
               <div class="flex items-center justify-between">
                 <label class="text-[11px] font-semibold text-emerald-300">背面 QR 顯示資訊</label>
                 <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
-                  <input type="checkbox" id="showBackQrSync" checked onchange="document.getElementById('showBackQr').checked = this.checked; renderAll()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">顯示
+                  <input type="checkbox" id="showBackQrSync" checked onchange="document.getElementById('showBackQr').checked = this.checked; requestRender()" class="rounded bg-slate-900 border-slate-700 text-indigo-500">顯示
                 </label>
               </div>
-              <select id="backQrMode" onchange="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
+              <select id="backQrMode" onchange="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none">
                 <option value="url" selected>1. 官方網站 URL</option>
                 <option value="vcard">2. vCard 通訊錄 (一掃存人名電話)</option>
                 <option value="whatsapp">3. WhatsApp 直接對話連結</option>
@@ -1043,7 +1075,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <option value="email">7. 發送電郵 (mailto)</option>
                 <option value="custom">8. 自訂背面 QR 文字/連結</option>
               </select>
-              <input type="text" id="backQrCustom" placeholder="輸入背面自訂連結或文字..." oninput="renderAll()" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="backQrCustom" placeholder="輸入背面自訂連結或文字..." oninput="requestRender()" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
             </div>
           </div>
         </div>
@@ -1061,14 +1093,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <span>正面 Logo 高度 / 字級</span>
                 <span id="val-logoSize" class="font-mono text-cyan-400">72 px</span>
               </div>
-              <input type="range" id="sizeLogo" min="32" max="135" value="72" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeLogo" min="32" max="135" value="72" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
             <div>
               <div class="flex justify-between text-slate-300 mb-1">
                 <span>Since 年份字級</span>
                 <span id="val-sinceSize" class="font-mono text-cyan-400">19 px</span>
               </div>
-              <input type="range" id="sizeSince" min="12" max="32" value="19" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeSince" min="12" max="32" value="19" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
           </div>
 
@@ -1078,14 +1110,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <span>姓名主字級</span>
                 <span id="val-nameSize" class="font-mono text-cyan-400">42 px</span>
               </div>
-              <input type="range" id="sizeName" min="26" max="64" value="42" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeName" min="26" max="64" value="42" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
             <div>
               <div class="flex justify-between text-slate-300 mb-1">
                 <span>職銜字級</span>
                 <span id="val-titleSize" class="font-mono text-cyan-400">22 px</span>
               </div>
-              <input type="range" id="sizeTitle" min="14" max="36" value="22" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeTitle" min="14" max="36" value="22" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
           </div>
 
@@ -1095,14 +1127,14 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
                 <span>聯絡清單與地址字級</span>
                 <span id="val-contactSize" class="font-mono text-cyan-400">19 px</span>
               </div>
-              <input type="range" id="sizeContact" min="14" max="26" value="19" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeContact" min="14" max="26" value="19" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
             <div>
               <div class="flex justify-between text-slate-300 mb-1">
                 <span>正面 QR Code 尺寸</span>
                 <span id="val-qrSize" class="font-mono text-cyan-400">125 px</span>
               </div>
-              <input type="range" id="sizeQr" min="85" max="280" value="125" oninput="renderAll()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+              <input type="range" id="sizeQr" min="85" max="280" value="125" oninput="requestRender()" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
             </div>
           </div>
         </div>
@@ -1152,7 +1184,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
             <button type="button" onclick="clearFpsQr()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700">清除</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <select id="fpsApplyTarget" onchange="renderAll()" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200 focus:outline-none">
+            <select id="fpsApplyTarget" onchange="requestRender()" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200 focus:outline-none">
               <option value="none">名片使用一般動態 QR</option>
               <option value="back" selected>背面 QR 顯示 FPS 轉數快</option>
               <option value="front">正面 QR 顯示 FPS 轉數快</option>
@@ -1164,7 +1196,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           </div>
           <div class="flex items-center justify-between pt-1 text-xs">
             <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
-              <input type="checkbox" id="showFpsLabel" checked onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-amber-500">
+              <input type="checkbox" id="showFpsLabel" checked onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-amber-500">
               <span>頂部顯示「FPS 轉數快」膠囊標籤</span>
             </label>
             <button type="button" onclick="exportStandalone2cmFpsPNG()" class="text-[11px] text-emerald-300 hover:underline">⬇ 下載 2×2cm PNG</button>
@@ -1183,31 +1215,31 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
           <div class="pt-2 border-t border-slate-800 space-y-1.5">
             <label class="flex items-center gap-2 text-amber-300 font-medium cursor-pointer">
-              <input type="checkbox" id="qrCenterBadge" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-amber-500">
+              <input type="checkbox" id="qrCenterBadge" onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-amber-500">
               <span>🔲 QR Code 中央嵌入品牌徽章 (Level-H 高容錯)</span>
             </label>
             <div class="grid grid-cols-2 gap-2">
-              <select id="qrBadgeType" onchange="renderAll()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <select id="qrBadgeType" onchange="requestRender()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
                 <option value="text" selected>文字徽章 (如 CF)</option>
                 <option value="logo">已上傳之公司 Logo</option>
               </select>
-              <input type="text" id="qrBadgeText" value="CF" maxlength="4" oninput="renderAll()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+              <input type="text" id="qrBadgeText" value="CF" maxlength="4" oninput="requestRender()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
             </div>
           </div>
 
           <div class="pt-2 border-t border-slate-800 space-y-1.5">
             <div class="flex items-center justify-between">
               <label class="flex items-center gap-2 text-emerald-300 font-medium cursor-pointer">
-                <input type="checkbox" id="showTechBadges" onchange="renderAll()" class="rounded bg-slate-900 border-slate-700 text-emerald-500">
+                <input type="checkbox" id="showTechBadges" onchange="requestRender()" class="rounded bg-slate-900 border-slate-700 text-emerald-500">
                 <span>🏅 底部硬件 / 企業認證角標列</span>
               </label>
-              <select id="techBadgeSide" onchange="renderAll()" class="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-300">
+              <select id="techBadgeSide" onchange="requestRender()" class="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-300">
                 <option value="back" selected>背面</option>
                 <option value="front">正面</option>
                 <option value="both">雙面</option>
               </select>
             </div>
-            <input type="text" id="techBadgeString" value="NVIDIA RTX AI Partner | Custom Liquid Cooling | Enterprise IT" oninput="renderAll()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
+            <input type="text" id="techBadgeString" value="NVIDIA RTX AI Partner | Custom Liquid Cooling | Enterprise IT" oninput="requestRender()" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none">
           </div>
 
           <!-- 自由圖片層 / 代理品牌牆 -->
@@ -1298,43 +1330,76 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         </div>
       </section>
 
-      <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3 text-xs text-slate-400 flex items-center justify-between">
-        <span>✋ 支援滑鼠/觸控拖曳 · 方向鍵微調 1px (Shift+方向鍵 10px)</span>
+      <!-- 快捷鍵與座標狀態列 -->
+      <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-3 text-xs text-slate-400 flex items-center justify-between">
+        <span>✋ 拖曳區塊 · 方向鍵微調 1px (Shift+方向鍵 10px) · Ctrl+Z 復原</span>
         <span id="dragCoordHint" class="font-mono text-[11px] text-cyan-400 shrink-0 ml-2">就緒</span>
       </div>
     </div>
 
-    <!-- 右側即時雙面預覽區 (7 Cols) -->
-    <div class="lg:col-span-7 flex flex-col items-center justify-start space-y-6">
+    <!-- 右側即時雙面預覽工作室 (7 Cols) -->
+    <div class="lg:col-span-7 flex flex-col space-y-4">
       
-      <!-- 正面預覽 -->
-      <div class="w-full max-w-2xl space-y-2">
-        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-          <span class="font-medium text-slate-200 flex items-center gap-2">
-            正面預覽 (PDF 第 1 頁)
-            <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">滑鼠移上可直接拖曳各區塊</span>
-          </span>
-          <span id="frontCanvasDimText">成品 90 × 54 mm (1240 × 744 px @ 350 DPI · 1:1)</span>
+      <!-- 工作室頂部檢視與快速導出工具條 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="flex items-center gap-1.5 text-rose-300 bg-slate-950 px-2.5 py-1 rounded-lg cursor-pointer border border-rose-500/40 hover:border-rose-400 transition" title="顯示裁切線內 3 mm 安全範圍框">
+            <input type="checkbox" id="showBleed" checked class="rounded bg-slate-900 border-slate-600 text-rose-500 focus:ring-0" onchange="requestRender()">
+            <span>3mm 安全框</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-amber-300 bg-slate-950 px-2.5 py-1 rounded-lg cursor-pointer border border-amber-500/40 hover:border-amber-400 transition" title="即時模擬 RGB 轉 CMYK 四色印刷後的色彩表現">
+            <input type="checkbox" id="previewCmykProof" class="rounded bg-slate-900 border-slate-600 text-amber-500 focus:ring-0" onchange="requestRender()">
+            <span>CMYK 軟打樣</span>
+          </label>
         </div>
-        <div id="frontCanvasWrapper" class="relative w-full aspect-[90/54] rounded-xl overflow-hidden canvas-shadow border border-slate-800 bg-slate-900 select-none flex items-center justify-center mx-auto">
-          <canvas id="canvasFront" width="1240" height="744" class="w-full h-full object-contain cursor-default touch-none"></canvas>
+
+        <!-- 畫布檢視縮放與單面圖檔導出 -->
+        <div class="flex items-center gap-2">
+          <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg p-0.5 text-[11px]">
+            <button type="button" onclick="setStageZoom(0.8)" id="zoomBtn-0.8" class="px-2 py-0.5 rounded text-slate-400 hover:text-white transition">80%</button>
+            <button type="button" onclick="setStageZoom(1)" id="zoomBtn-1" class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-semibold transition">100%</button>
+            <button type="button" onclick="setStageZoom(1.15)" id="zoomBtn-1.15" class="px-2 py-0.5 rounded text-slate-400 hover:text-white transition">115%</button>
+          </div>
+          <button type="button" onclick="downloadCard('front')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-2.5 py-1 rounded-lg transition">正面 PNG</button>
+          <button type="button" onclick="downloadCard('back')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-2.5 py-1 rounded-lg transition">背面 PNG</button>
         </div>
       </div>
 
-      <!-- 背面預覽 -->
-      <div class="w-full max-w-2xl space-y-2">
-        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-          <span class="font-medium text-slate-200 flex items-center gap-2">
-            背面預覽 (PDF 第 2 頁)
-            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">獨立字體 · 客服地圖 · 18款版型</span>
-          </span>
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="switchTab('style')" class="text-xs text-indigo-400 hover:underline">🔤 切換字體</button>
-            <button type="button" onclick="switchTab('back')" class="text-xs text-cyan-400 hover:underline">⚙ 切換背面版型</button>
+      <!-- 畫布網格工作台容器 -->
+      <div class="studio-grid-bg border border-slate-800/80 rounded-2xl p-4 sm:p-6 flex flex-col items-center space-y-6 overflow-x-auto">
+        <div id="canvasStageScaler" class="w-full max-w-2xl flex flex-col items-center space-y-6 transition-transform duration-200 origin-top">
+          
+          <!-- 正面預覽 -->
+          <div class="w-full space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+              <span class="font-medium text-slate-200 flex items-center gap-2">
+                正面預覽 (PDF 第 1 頁)
+                <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">滑鼠移上可直接拖曳各區塊</span>
+              </span>
+              <span id="frontCanvasDimText" class="font-mono text-[11px]">成品 90 × 54 mm (1240 × 744 px @ 350 DPI · 1:1)</span>
+            </div>
+            <div id="frontCanvasWrapper" class="relative w-full aspect-[90/54] rounded-xl overflow-hidden canvas-shadow border border-slate-700/80 bg-slate-900 select-none flex items-center justify-center mx-auto">
+              <canvas id="canvasFront" width="1240" height="744" class="w-full h-full object-contain cursor-default touch-none"></canvas>
+            </div>
           </div>
-        </div>
-        <div id="backCanvasWrapper" class="relative w-full aspect-[90/54] rounded-xl overflow-hidden canvas-shadow border border-slate-800 bg-slate-900 select-none flex items-center justify-center mx-auto">
-          <canvas id="canvasBack" width="1240" height="744" class="w-full h-full object-contain cursor-default touch-none"></canvas>
+
+          <!-- 背面預覽 -->
+          <div class="w-full space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+              <span class="font-medium text-slate-200 flex items-center gap-2">
+                背面預覽 (PDF 第 2 頁)
+                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">獨立字體 · 客服地圖 · 18款版型</span>
+              </span>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="switchTab('style')" class="text-xs text-indigo-400 hover:underline">🔤 切換字體</button>
+                <button type="button" onclick="switchTab('back')" class="text-xs text-cyan-400 hover:underline">⚙ 切換背面版型</button>
+              </div>
+            </div>
+            <div id="backCanvasWrapper" class="relative w-full aspect-[90/54] rounded-xl overflow-hidden canvas-shadow border border-slate-700/80 bg-slate-900 select-none flex items-center justify-center mx-auto">
+              <canvas id="canvasBack" width="1240" height="744" class="w-full h-full object-contain cursor-default touch-none"></canvas>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1503,7 +1568,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     </div>
   </div>
 
-  <!-- ==================== 核心整合渲染與印刷引擎腳本 ==================== -->
+  <!-- ==================== 核心整合渲染、歷史紀錄與商業印刷引擎腳本 ==================== -->
   <script>
     // 1. Canvas roundRect 兼容性補丁
     if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
@@ -1521,15 +1586,15 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     }
 
     // 2. 常數與儲存鍵值
-    const STORAGE_KEY_STATE = 'CF_BRANDCARD_STUDIO_V23_STATE';
-    const STORAGE_KEY_LOGO  = 'CF_BRANDCARD_STUDIO_V23_LOGO';
-    const STORAGE_KEY_FPS   = 'CF_BRANDCARD_STUDIO_V23_FPS';
-    const LEGACY_STATE_KEYS = ['CF_BRANDCARD_STUDIO_V21_STATE', 'CF_BRANDCARD_STUDIO_V14_STATE', 'CF_BRANDCARD_STUDIO_V13_STATE'];
-    const LEGACY_LOGO_KEYS  = ['CF_BRANDCARD_STUDIO_V21_LOGO', 'CF_BRANDCARD_STUDIO_V14_LOGO', 'CF_BRANDCARD_STUDIO_V13_LOGO'];
+    const STORAGE_KEY_STATE = 'CF_BRANDCARD_STUDIO_V24_STATE';
+    const STORAGE_KEY_LOGO  = 'CF_BRANDCARD_STUDIO_V24_LOGO';
+    const STORAGE_KEY_FPS   = 'CF_BRANDCARD_STUDIO_V24_FPS';
+    const LEGACY_STATE_KEYS = ['CF_BRANDCARD_STUDIO_V23_STATE', 'CF_BRANDCARD_STUDIO_V21_STATE', 'CF_BRANDCARD_STUDIO_V14_STATE'];
+    const LEGACY_LOGO_KEYS  = ['CF_BRANDCARD_STUDIO_V23_LOGO', 'CF_BRANDCARD_STUDIO_V21_LOGO', 'CF_BRANDCARD_STUDIO_V14_LOGO'];
     const PRINT_DPI = 350;
     const FPS_2CM_PX_AT_300DPI = 236;
 
-    // 3. 提示通知系統 (取代原生 alert/confirm)
+    // 3. 提示通知系統
     let toastTimer = null;
     function showToast(msg, icon = 'ℹ️') {
       const box = document.getElementById('studioToast');
@@ -1566,7 +1631,50 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       location.reload();
     }
 
-    // 4. 字體配搭與 24 款主題預設庫
+    // 4. 歷史紀錄堆疊 (Undo / Redo)
+    const historyStack = { past: [], future: [], max: 30, isApplying: false };
+
+    function pushHistorySnapshot() {
+      if (historyStack.isApplying || isRestoringState) return;
+      const snap = JSON.stringify(collectFullState());
+      if (historyStack.past.length && historyStack.past[historyStack.past.length - 1] === snap) return;
+      historyStack.past.push(snap);
+      if (historyStack.past.length > historyStack.max) historyStack.past.shift();
+      historyStack.future = [];
+      updateHistoryButtons();
+    }
+
+    function updateHistoryButtons() {
+      const uBtn = document.getElementById('btnUndo');
+      const rBtn = document.getElementById('btnRedo');
+      if (uBtn) uBtn.disabled = historyStack.past.length <= 1;
+      if (rBtn) rBtn.disabled = historyStack.future.length === 0;
+    }
+
+    function undoHistory() {
+      if (historyStack.past.length <= 1) return;
+      historyStack.isApplying = true;
+      const current = historyStack.past.pop();
+      historyStack.future.push(current);
+      const prev = historyStack.past[historyStack.past.length - 1];
+      applyStateObject(JSON.parse(prev), true);
+      historyStack.isApplying = false;
+      updateHistoryButtons();
+      showAutoSaveFeedback('↩ 已復原上一步操作');
+    }
+
+    function redoHistory() {
+      if (!historyStack.future.length) return;
+      historyStack.isApplying = true;
+      const next = historyStack.future.pop();
+      historyStack.past.push(next);
+      applyStateObject(JSON.parse(next), true);
+      historyStack.isApplying = false;
+      updateHistoryButtons();
+      showAutoSaveFeedback('↪ 已重做操作');
+    }
+
+    // 5. 字體配搭與 24 款主題預設庫
     const FONT_PAIR_PRESETS = {
       classic_cf:     { frontBrand: "'Libre Baskerville', Georgia, serif", frontEn: "'Inter', sans-serif", frontZh: "'Noto Sans TC', sans-serif", backHeader: "'Noto Sans TC', sans-serif", backEn: "'Inter', sans-serif", backZh: "'Noto Sans TC', sans-serif" },
       ai_tech_modern: { frontBrand: "'Space Grotesk', sans-serif", frontEn: "'Space Grotesk', sans-serif", frontZh: "'Noto Sans TC', sans-serif", backHeader: "'Space Grotesk', sans-serif", backEn: "'Space Grotesk', sans-serif", backZh: "'Noto Sans TC', sans-serif" },
@@ -1627,7 +1735,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       tpl_ny_fireworks_gold:    { frontPreset: 'ny_fireworks_gold', layout: 'ny_fireworks_star', backTheme: 'sync', backLayout: 'ny_fireworks_glow', backContent: 'preset_xmas_greeting', fontPreset: 'luxe_serif' }
     };
 
-    // 5. 預設座標生成器 (邏輯畫布 1063×638 橫式 / 638×1063 直式)
+    // 6. 預設座標生成器
     function getDefaultLandscapeFront() {
       return {
         profile:      { x: 68,  y: 56,  w: 440, h: 215, label: '左上公司與姓名職銜', centered: false },
@@ -1709,7 +1817,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       };
     }
 
-    // 6. 全局核心狀態
+    // 7. 全局核心狀態與渲染排程器
     let landscapeFrontPos = getDefaultLandscapeFront();
     let portraitFrontPos  = getDefaultPortraitFront('classic_left');
     let landscapeBackPos  = getDefaultLandscapeBack('segmented_groups');
@@ -1726,6 +1834,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
     let isExportingClean = false;
     let isRestoringState = false;
+    let rafRenderPending = false;
+    let pendingSkipSave = false;
 
     let uploadedLogo = null, uploadedLogoDataUrl = '';
     let processedLogoCache = {};
@@ -1742,7 +1852,39 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     let walletPreviewMode = 'pass';
     let is3DFlipped = false;
 
-    // 7. 尺寸與方向計算 (350 DPI 1:1 比例 · 標準 90×54mm / 自訂 40×40–210×297mm)
+    // 請求節流渲染 (60fps RAF 排程)
+    function requestRender(skipSave = false) {
+      if (isExportingClean) {
+        renderAll(true);
+        return;
+      }
+      pendingSkipSave = pendingSkipSave && skipSave;
+      if (rafRenderPending) return;
+      rafRenderPending = true;
+      requestAnimationFrame(() => {
+        rafRenderPending = false;
+        renderAll(pendingSkipSave);
+        pendingSkipSave = false;
+      });
+    }
+
+    // 畫布工作室檢視縮放控制
+    function setStageZoom(zoomVal) {
+      const scaler = document.getElementById('canvasStageScaler');
+      if (scaler) {
+        scaler.style.transform = `scale(${zoomVal})`;
+      }
+      [0.8, 1, 1.15].forEach(z => {
+        const btn = document.getElementById(`zoomBtn-${z}`);
+        if (btn) {
+          btn.className = z === zoomVal
+            ? 'px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-semibold transition'
+            : 'px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
+        }
+      });
+    }
+
+    // 8. 尺寸與方向計算
     function getTrimDimensionsMm() {
       const wEl = document.getElementById('customTrimW');
       const hEl = document.getElementById('customTrimH');
@@ -1858,8 +2000,8 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const portrait = trimH > trimW;
       const aspectStr = `${trimW}/${trimH}`;
       const baseWrapClass = portrait
-        ? 'relative w-full max-w-[390px] rounded-xl overflow-hidden canvas-shadow border border-slate-800 bg-slate-900 select-none flex items-center justify-center mx-auto'
-        : 'relative w-full rounded-xl overflow-hidden canvas-shadow border border-slate-800 bg-slate-900 select-none flex items-center justify-center mx-auto';
+        ? 'relative w-full max-w-[390px] rounded-xl overflow-hidden canvas-shadow border border-slate-700/80 bg-slate-900 select-none flex items-center justify-center mx-auto'
+        : 'relative w-full rounded-xl overflow-hidden canvas-shadow border border-slate-700/80 bg-slate-900 select-none flex items-center justify-center mx-auto';
       if (wrapF) { wrapF.className = baseWrapClass; wrapF.style.aspectRatio = aspectStr; }
       if (wrapB) { wrapB.className = baseWrapClass; wrapB.style.aspectRatio = aspectStr; }
 
@@ -1905,7 +2047,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       });
     }
 
-    // 8. 分頁與方向切換
+    // 9. 分頁與方向切換
     function switchTab(tabName) {
       ['content', 'back', 'style', 'pro', 'batch'].forEach(t => {
         const section = document.getElementById(`tab-${t}`);
@@ -1948,7 +2090,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       else renderAll();
     }
 
-    // 9. 防抖自動保存與記憶槽系統
+    // 10. 防抖自動保存與記憶槽系統
     const FORM_FIELD_IDS = [
       'fontPairPreset', 'fontFrontBrand', 'fontFrontEn', 'fontFrontZh', 'fontBackHeader', 'fontBackEn', 'fontBackZh',
       'cardOrientation', 'portraitAlignStyle', 'sizePresetSelect', 'customTrimW', 'customTrimH', 'pdfSpecMode', 'frontLogoPosPreset', 'sinceYear',
@@ -1978,7 +2120,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         fields[id] = el.type === 'checkbox' ? el.checked : el.value;
       });
       return {
-        version: '23.0',
+        version: '24.0',
         timestamp: Date.now(),
         fields,
         landscapeFrontPos, portraitFrontPos, landscapeBackPos, portraitBackPos,
@@ -1994,14 +2136,17 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     function scheduleSaveState() {
       if (isRestoringState) return;
       clearTimeout(saveDebounceTimer);
-      saveDebounceTimer = setTimeout(saveStateToStorage, 260);
+      saveDebounceTimer = setTimeout(() => {
+        saveStateToStorage();
+        pushHistorySnapshot();
+      }, 280);
     }
 
     function saveStateToStorage() {
       if (isRestoringState) return;
       try {
         localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(collectFullState()));
-        showAutoSaveFeedback(uploadedLogo ? '💾 已自動保存 (含 Logo 與設定)' : '💾 已自動保存設定');
+        showAutoSaveFeedback(uploadedLogo ? '💾 已自動保存 (含 Logo)' : '💾 已自動保存設定');
       } catch (e) {}
     }
 
@@ -2014,7 +2159,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 transition';
       clearTimeout(saveBadgeTimer);
       saveBadgeTimer = setTimeout(() => {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700 flex items-center gap-1 transition';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800/90 text-cyan-300 border border-slate-700/80 flex items-center gap-1 transition';
       }, 1600);
     }
 
@@ -2032,7 +2177,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       return out;
     }
 
-    function applyStateObject(stateObj) {
+    function applyStateObject(stateObj, skipHistoryPush = false) {
       if (!stateObj || !stateObj.fields) return;
       isRestoringState = true;
       Object.keys(stateObj.fields).forEach(id => {
@@ -2077,6 +2222,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
       setOrientation(document.getElementById('cardOrientation').value || 'landscape');
       isRestoringState = false;
+      if (!skipHistoryPush) pushHistorySnapshot();
     }
 
     function loadSavedStateFromStorage() {
@@ -2088,7 +2234,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
             if (legacyS) { rawState = legacyS; break; }
           }
         }
-        if (rawState) applyStateObject(JSON.parse(rawState));
+        if (rawState) applyStateObject(JSON.parse(rawState), true);
 
         let rawLogo = localStorage.getItem(STORAGE_KEY_LOGO);
         if (!rawLogo) {
@@ -2167,7 +2313,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'BrandCard_Project_v23.json';
+      link.download = 'BrandCard_Project_v24.json';
       link.click();
     }
 
@@ -2198,7 +2344,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       reader.readAsText(file, 'UTF-8');
     }
 
-    // 10. 字體、模板與主題切換
+    // 11. 字體、模板與主題切換
     function applyFontPairPreset(presetKey) {
       const fp = FONT_PAIR_PRESETS[presetKey];
       if (!fp) return;
@@ -2518,7 +2664,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       applyPreset();
     }
 
-    // 11. 色彩工具與真透明零白邊 Logo 處理器
+    // 12. 色彩工具與真透明零白邊 Logo 處理器
     function invalidateLogoCache() { processedLogoCache = {}; }
 
     function hexToRgb(hex) {
@@ -2532,7 +2678,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       if (!uploadedLogo) return null;
       if (!blendEnabled && !brightenDarkEnabled && !forceWhiteEnabled) return uploadedLogo;
 
-      const cacheKey = `V23_ALPHA_${targetBgHex}_${blendEnabled}_${tolerance}_${brightenDarkEnabled}_${forceWhiteEnabled}`;
+      const cacheKey = `V24_ALPHA_${targetBgHex}_${blendEnabled}_${tolerance}_${brightenDarkEnabled}_${forceWhiteEnabled}`;
       if (processedLogoCache[cacheKey]) return processedLogoCache[cacheKey];
 
       const offCanvas = document.createElement('canvas');
@@ -2646,7 +2792,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       link.click();
     }
 
-    // 12. 紙張材質離屏快取與 HK FPS 2×2cm 高清銳化引擎
+    // 13. 紙張材質離屏快取與 HK FPS 2×2cm 高清銳化引擎
     function updatePaperTexture() {
       const target = document.getElementById('textureTarget').value;
       const style = document.getElementById('textureStyle').value;
@@ -2790,7 +2936,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         bPos.backQr.y = Math.min(bPos.backQr.y, H - FPS_2CM_PX_AT_300DPI - 52);
       }
       renderAll();
-      showAutoSaveFeedback('🎯 已鎖定 2cm × 2cm (0.8" / 236px) FPS 標準尺寸');
+      showAutoSaveFeedback('🎯 已鎖定 2cm × 2cm (236px) FPS 標準尺寸');
     }
 
     function clearFpsQr() {
@@ -2803,7 +2949,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
 
     function exportStandalone2cmFpsPNG() {
       if (!fpsCrispCanvas) return showToast('請先上傳你的 FPS 轉數快 QR 圖檔！', '⚠️');
-      const px2cm = Math.round((20 / 25.4) * PRINT_DPI); // 276px @ 350DPI
+      const px2cm = Math.round((20 / 25.4) * PRINT_DPI);
       const c = document.createElement('canvas');
       c.width = px2cm; c.height = px2cm;
       const ctx = c.getContext('2d');
@@ -2816,7 +2962,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       link.click();
     }
 
-    // 13. 收集表單數據
+    // 14. 收集表單數據
     function getFormData() {
       const bg = document.getElementById('colorBg').value || '#FFFFFF';
       const accent = document.getElementById('colorAccent').value || '#901E23';
@@ -2935,7 +3081,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       };
     }
 
-    // 14. 節慶向量裝飾與正面幾何科技繪圖引擎
+    // 15. 節慶向量裝飾與正面幾何科技繪圖引擎
     function drawSnowflakeVector(ctx, cx, cy, r, color) {
       ctx.save(); ctx.translate(cx, cy);
       ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.3, r * 0.085); ctx.lineCap = 'round';
@@ -3098,7 +3244,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.restore();
     }
 
-    // 15. 通訊圖示、Logo 標誌與 QR Code 繪製器
+    // 16. 通訊圖示、Logo 標誌與 QR Code 繪製器
     function drawContactIcon(ctx, type, x, y, size, accentColor) {
       ctx.save();
       const r = size / 2, cx = x + r, cy = y + r;
@@ -3302,7 +3448,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.restore();
     }
 
-    // 16. 客戶服務中心 300/350 DPI 向量導航地圖 (深水埗高登一樓 37 至 38 號舖)
+    // 17. 客戶服務中心 350 DPI 向量導航地圖
     function drawServiceCenterVectorMap(ctx, x, y, mapW, data, backBg, backBrandColor, backTextColor) {
       const mapH = Math.round(mapW * 0.88);
       const mapStyle = data.backMapStyle || 'sync_theme';
@@ -3330,7 +3476,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(x, y, mapW, mapH, 16); ctx.fill(); ctx.stroke();
 
-      // 頂部地圖標題條
       const headerH = Math.max(32, Math.round(mapH * 0.11));
       ctx.fillStyle = pinCol;
       ctx.beginPath();
@@ -3345,7 +3490,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(`📍 ${data.backMapTitle || '客戶服務中心 · 位置導航'}`, x + 14, y + headerH / 2 + 0.5, mapW - 28);
 
-      // 地圖區域
       const footerH = Math.max(54, Math.round(mapH * 0.19));
       const areaX = x + 12, areaY = y + headerH + 10;
       const areaW = mapW - 24, areaH = mapH - headerH - footerH - 18;
@@ -3366,7 +3510,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillRect(areaX, fukY - rW / 2, areaW, rW);
       ctx.fillRect(areaX, cswY - rW / 2, areaW, rW);
 
-      // 道路名稱
       const stFont = Math.max(10, Math.round(mapW * 0.025));
       ctx.fillStyle = labelCol;
       ctx.font = `600 ${stFont}px ${data.fontBackZh}`;
@@ -3379,20 +3522,17 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.save(); ctx.translate(kweiX, areaY + areaH * 0.56); ctx.rotate(-Math.PI / 2);
       ctx.fillText('桂林街 Kweilin St.', 0, 0); ctx.restore();
 
-      // 港鐵深水埗站 D2 出口
       const mtrX = kweiX - rW * 0.65, mtrY = cswY - rW * 0.85;
       ctx.fillStyle = '#E11D48';
       ctx.beginPath(); ctx.roundRect(mtrX - 42, mtrY - 11, 84, 22, 5); ctx.fill();
       ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${Math.max(10, Math.round(mapW * 0.024))}px ${data.fontBackZh}`;
       ctx.fillText('🚇 深水埗站 D2', mtrX, mtrY + 0.5);
 
-      // 目標建築：高登電腦中心 (一樓 37-38 號舖)
       const bldX = yenX + rW / 2 + 12;
       const bldY = areaY + 12;
       const bldW = (kweiX - rW / 2) - bldX - 12;
       const bldH = (fukY - rW / 2) - bldY - 10;
 
-      // 虛線步行路線 D2 -> 高登
       ctx.strokeStyle = pinCol; ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]);
       ctx.beginPath();
       ctx.moveTo(mtrX, mtrY - 12);
@@ -3405,7 +3545,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillStyle = pinCol + '28'; ctx.strokeStyle = pinCol; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.roundRect(bldX, bldY, bldW, bldH, 8); ctx.fill(); ctx.stroke();
 
-      // 發光定位針與樓層徽章
       const pinX = bldX + bldW * 0.5, pinY = bldY + bldH * 0.42;
       ctx.fillStyle = pinCol;
       ctx.beginPath(); ctx.arc(pinX, pinY, 10, 0, Math.PI * 2); ctx.fill();
@@ -3417,7 +3556,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillText('高登電腦中心 1/F 37-38號舖', pinX, bldY + bldH - 12, bldW - 8);
       ctx.restore();
 
-      // 底部詳細地址與出口說明欄
       const footY = y + mapH - footerH + 6;
       ctx.fillStyle = mapStyle === 'classic_nav' ? '#0F172A' : (mapStyle === 'blueprint' ? '#F8FAFC' : backTextColor);
       ctx.font = `700 ${Math.max(12, Math.round(mapW * 0.031))}px ${data.fontBackZh}`;
@@ -3432,7 +3570,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       return { w: mapW, h: mapH };
     }
 
-    // 17. 安全框、磁吸線、認證角標與自由圖層繪製器
+    // 18. 安全框、磁吸線、認證角標與自由圖層繪製器
     function drawBleedGuide(ctx, w, h) {
       const { trimW, trimH } = getTrimDimensionsMm();
       const safeInsetX = Math.round((3 / trimW) * w);
@@ -3677,7 +3815,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       showAutoSaveFeedback('🎯 區塊已水平置中');
     }
 
-    // 18. Calibrated RGB <-> CMYK 四色轉換與軟打樣引擎
+    // 19. Calibrated RGB <-> CMYK 四色轉換與軟打樣引擎
     function rgbToCmykBytes(R, G, B) {
       if (R >= 254 && G >= 254 && B >= 254) return [0, 0, 0, 0];
       if (R <= 2 && G <= 2 && B <= 2) return [0, 0, 0, 255];
@@ -3730,7 +3868,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.restore();
     }
 
-    // 19. 正面與背面完整渲染管線
+    // 20. 正面與背面完整渲染管線
     function renderFront(data) {
       const canvas = document.getElementById('canvasFront');
       const ctx = canvas.getContext('2d');
@@ -3810,7 +3948,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       pPos.drawX = pCenter ? pPos.x - maxProfileW / 2 : pPos.x;
       ctx.restore();
 
-      // 3. 8 列通訊圖示清單 (智能行距適應)
+      // 3. 8 列通訊圖示清單
       const cPos = pos.contacts;
       const contactRows = [
         { type: 'email', val: data.email },
@@ -3967,7 +4105,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillRect(0, 0, W, H);
       drawPaperTextureOverlay(ctx, textureState.back, textureState.opacity);
 
-      // 背景品牌浮水印
       if (data.showBackWatermark) {
         ctx.save();
         ctx.globalAlpha = isDark ? 0.055 : 0.045;
@@ -4024,7 +4161,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         ctx.restore();
       }
 
-      // 繪製背面幾何與節慶背景
+      // 背面幾何與節慶背景
       ctx.save();
       if (data.backLayout === 'segmented_groups' || data.backLayout === 'service_center_map') {
         drawBackDividerLine(60, bPos.backBrand.y + data.sizeBackLogo + 26, W - 120);
@@ -4118,7 +4255,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         }
       }
 
-      // 2. 背面業務標語區 (支援單欄 / 雙欄矩陣 / 向量項目符號)
+      // 2. 背面業務標語區
       if (data.showBackTagline && data.backTaglineText.trim()) {
         const tp = bPos.backTagline;
         const alignOverride = data.backTextAlign;
@@ -4205,7 +4342,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         mp.w = mapDim.w; mp.h = mapDim.h; mp.drawX = mp.x;
       }
 
-      // 4. 背面底部網址與副標 (可拖曳)
+      // 4. 背面底部網址與副標
       if (!bPos.backFooter) {
         bPos.backFooter = { x: portrait ? Math.round(W / 2) : 76, y: H - 86, w: 420, h: 50, label: '底部網址與副標', centered: portrait };
       }
@@ -4277,7 +4414,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       } catch (err) { console.error('Render error:', err); }
     }
 
-    // 20. 統一滑鼠與觸控互動引擎 (含客服地圖、底部網址與智能磁吸)
+    // 21. 統一滑鼠與觸控互動引擎
     const frontCanvas = document.getElementById('canvasFront');
     const backCanvas = document.getElementById('canvasBack');
 
@@ -4384,7 +4521,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           dragOffset.x = pt.x - pos[hit].x;
           dragOffset.y = pt.y - pos[hit].y;
           canvasEl.style.cursor = 'grabbing';
-          renderAll(true);
+          requestRender(true);
         }
       } else {
         const hit = hitTestBack(pt.x, pt.y);
@@ -4397,7 +4534,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           dragOffset.x = pt.x - bPos[hit].x;
           dragOffset.y = pt.y - bPos[hit].y;
           canvasEl.style.cursor = 'grabbing';
-          renderAll(true);
+          requestRender(true);
         }
       }
     }
@@ -4411,7 +4548,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           l.x = Math.round(pt.x - customLayerDragOffset.x);
           l.y = Math.round(pt.y - customLayerDragOffset.y);
           document.getElementById('dragCoordHint').textContent = `${l.name} (X:${l.x}, Y:${l.y})`;
-          renderAll(true);
+          requestRender(true);
         }
         return;
       }
@@ -4426,10 +4563,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           b.y = Math.round(Math.max(10, Math.min(logicalH - 30, pt.y - dragOffset.y)));
           computeSnapLines(canvasEl, draggingFrontKey, pos, true);
           document.getElementById('dragCoordHint').textContent = `${b.label} (X:${b.x}, Y:${b.y})`;
-          renderAll(true);
+          requestRender(true);
         } else if (!e.touches) {
           const hit = hitTestFront(pt.x, pt.y);
-          if (hit !== hoveredFrontKey) { hoveredFrontKey = hit; canvasEl.style.cursor = hit ? 'grab' : 'default'; renderAll(true); }
+          if (hit !== hoveredFrontKey) { hoveredFrontKey = hit; canvasEl.style.cursor = hit ? 'grab' : 'default'; requestRender(true); }
         }
       } else {
         if (draggingBackKey) {
@@ -4441,10 +4578,10 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
           b.y = Math.round(Math.max(10, Math.min(logicalH - 30, pt.y - dragOffset.y)));
           computeSnapLines(canvasEl, draggingBackKey, bPos, false);
           document.getElementById('dragCoordHint').textContent = `${b.label} (X:${b.x}, Y:${b.y})`;
-          renderAll(true);
+          requestRender(true);
         } else if (!e.touches) {
           const hit = hitTestBack(pt.x, pt.y);
-          if (hit !== hoveredBackKey) { hoveredBackKey = hit; canvasEl.style.cursor = hit ? 'grab' : 'default'; renderAll(true); }
+          if (hit !== hoveredBackKey) { hoveredBackKey = hit; canvasEl.style.cursor = hit ? 'grab' : 'default'; requestRender(true); }
         }
       }
     }
@@ -4472,9 +4609,21 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
     window.addEventListener('mouseup', handlePointerEnd);
     window.addEventListener('touchend', handlePointerEnd);
 
+    // 全局鍵盤快捷鍵 (方向鍵微調 + Ctrl+Z / Ctrl+Y 復原重做)
     window.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const isEditingText = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT');
+
+      if ((e.ctrlKey || e.metaKey) && !isEditingText) {
+        if (e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          e.preventDefault(); undoHistory(); return;
+        }
+        if (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey)) {
+          e.preventDefault(); redoHistory(); return;
+        }
+      }
+
+      if (isEditingText) return;
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       const targetMap = lastSelectedSide === 'front' ? getActiveFrontPos() : getActiveBackPos();
       const block = targetMap ? targetMap[lastSelectedKey] : null;
@@ -4490,7 +4639,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       renderAll(false);
     });
 
-    // 21. 原生 4 通道 DeviceCMYK 350 DPI PDF/X-1a 印刷級輸出引擎
+    // 22. 原生 4 通道 DeviceCMYK 350 DPI PDF/X-1a 印刷級輸出引擎
     function createFullBleedCanvas(sourceCanvas, side, data, bleedMm = 3) {
       const bleedPx = Math.round((bleedMm / 25.4) * PRINT_DPI);
       const bleedW = sourceCanvas.width + bleedPx * 2;
@@ -4607,11 +4756,9 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
         pushStr(`\nendobj\n`);
       }
 
-      // Header + Binary Marker
       pushStr(`%PDF-1.4\n`);
       pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
 
-      // 1: Catalog, 2: Pages, 3: OutputIntent, 4: Info
       const pageObjIds = [];
       let nextObjId = 5;
       const preparedPages = [];
@@ -4640,7 +4787,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       endObj();
 
       beginObj(4);
-      pushStr(`<< /Title (BrandCard 350DPI DeviceCMYK Print Ready) /Creator (AI BrandCard Studio Pro v23.0) /Producer (Pure DeviceCMYK 350DPI Outlined Engine) /GTS_PDFXVersion (PDF/X-1:2001) /GTS_PDFXConformance (PDF/X-1a:2001) /Trapped /False >>`);
+      pushStr(`<< /Title (BrandCard 350DPI DeviceCMYK Print Ready) /Creator (AI BrandCard Studio Pro v24.0) /Producer (Pure DeviceCMYK 350DPI Outlined Engine) /GTS_PDFXVersion (PDF/X-1:2001) /GTS_PDFXConformance (PDF/X-1a:2001) /Trapped /False >>`);
       endObj();
 
       for (const p of preparedPages) {
@@ -4932,7 +5079,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       showAutoSaveFeedback('✨ 已導出 350 DPI 局部 UV / 燙金黑稿');
     }
 
-    // 22. 3D 實體翻轉預覽引擎
+    // 23. 3D 實體翻轉預覽引擎
     function open3DModal() {
       isExportingClean = true; renderAll(true);
       document.getElementById('img3DFront').src = frontCanvas.toDataURL('image/png', 1.0);
@@ -4981,7 +5128,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       document.getElementById('glareBack').style.opacity = '1';
     });
 
-    // 23. Apple / Google Wallet 電子錢包中心引擎
+    // 24. Apple / Google Wallet 電子錢包中心引擎
     function getPassColorPalette(data) {
       const mode = document.getElementById('passColorMode')?.value || 'sync_card';
       let bg = data.bg || '#FFFFFF', accent = data.accent || '#901E23', text = data.text || '#1E293B';
@@ -5109,7 +5256,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       ctx.fillStyle = palette.text; ctx.font = `500 18px ${data.fontFrontZh}`;
       ctx.fillText((data.address || data.addressEn || '').replace(/\r?\n/g, ' '), col1X, curY, W - padX * 2);
 
-      // 底部 QR 卡座
       const qrBoxW = 360, qrBoxH = 360;
       const qrBoxX = Math.round((W - qrBoxW) / 2), qrBoxY = 665;
       ctx.fillStyle = '#FFFFFF';
@@ -5155,7 +5301,6 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       bgGrad.addColorStop(0, '#040711'); bgGrad.addColorStop(0.5, '#0F172A'); bgGrad.addColorStop(1, '#040711');
       wctx.fillStyle = bgGrad; wctx.fillRect(0, 0, WW, WH);
 
-      // 模擬鎖定畫面時間顯示
       wctx.fillStyle = 'rgba(255,255,255,0.88)';
       wctx.font = `700 165px 'Inter', sans-serif`;
       wctx.textAlign = 'center'; wctx.textBaseline = 'top';
@@ -5285,7 +5430,7 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       showAutoSaveFeedback('🌐 已導出互動電子名片網頁 (.HTML)');
     }
 
-    // 24. 團隊 CSV 批量匯入與 350 DPI DeviceCMYK / ZIP 導出
+    // 25. 團隊 CSV 批量匯入與 350 DPI DeviceCMYK / ZIP 導出
     function downloadCSVTemplate() {
       const csvContent = '\uFEFF' + [
         '英文姓名,中文姓名,英文職銜,中文職銜,電郵地址,公司電話,傳真號碼,WhatsApp1,WhatsApp2,Instagram',
@@ -5454,10 +5599,11 @@ Sha Wan Rd, Shamshuipo, Kowloon, HK</textarea>
       }
     }
 
-    // 25. 初始化啟動
+    // 26. 初始化啟動
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedStateFromStorage();
       renderAll(true);
+      pushHistorySnapshot();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => { renderAll(true); });
       }
